@@ -93,6 +93,16 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
   gap:28px;
   container-type:inline-size;
  }
+ .method-page .example-content:has(>.example-code[data-code-expanded]) > .example-visual {
+  --animation-pin-top:76px;
+  position:sticky;
+  inset-block-start:var(--animation-pin-top);
+  align-self:start;
+ }
+ .method-page .example-content:has(>.example-code[data-code-expanded]) > .example-visual
+  :is(.animation-panel > svg,.animation-panel > img,.example-player > img) {
+  max-block-size:max(4rem, calc(100dvh - var(--animation-pin-top) - 15rem));
+ }
  .method-page .example-visual-heading,
  .method-page .example-content:has(>.example-visual) .example-code-toolbar {
   display:flex;
