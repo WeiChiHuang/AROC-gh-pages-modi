@@ -35,9 +35,7 @@
 <div class="method-intro">
 <div class="feature-intro">
 <h1>Model Predictive Control</h1>
-<p>
-                Reachset MPC
-                AROC provides a reachset-based model predictive control (MPC) implementation for nonlinear systems affected by disturbances and measurement errors. The algorithm stabilizes the system over an infinite horizon by driving it into a predefined terminal region using a cost-optimal tracking controller. Reachability analysis ensures satisfaction of input and state constraints during the control computation. The implementation supports tightened input constraints, contraction constraints for finite-time convergence, and integrates with CORA for set-based computations.
+<p>AROC provides a reachset-based model predictive control (MPC) implementation for nonlinear systems affected by disturbances and measurement errors. The algorithm stabilizes the system over an infinite horizon by driving it into a predefined terminal region using a cost-optimal tracking controller. Reachability analysis ensures satisfaction of input and state constraints during the control computation. The implementation supports tightened input constraints, contraction constraints for finite-time convergence, and integrates with CORA for set-based computations.
             </p>
 <p><a href="../lin-sys-mpc/index.html">Model predictive control for linear systems</a></p><p>See the <a href="../../manual/index.html">AROC manual</a> for the method and its options.</p></div>
 </div>
@@ -50,8 +48,8 @@
 </nav>
 <section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Nonlinear system example</h2>
-<p>The animation shows reachable sets and sample trajectories as reachset MPC controls a nonlinear system.</p>
-<div class="example-content"><div class="example-visual"><h3 class="example-visual-heading">Animation</h3><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_reachsetMPC_artificialSystem1.json?v=88afc749fd1f"><img alt="Nonlinear system example" loading="lazy" src="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/figure-01.png?v=48d5af141e5d"/></div></div><div class="example-code"><div class="example-code-header"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><button aria-controls="matlab-code-animation" aria-expanded="false" class="btn btn-sm btn-outline-secondary expand-matlab-code" hidden="" type="button">Expand code</button><p class="example-source"><a download="example_reachsetMPC_artificialSystem1.m" href="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/source.m?v=aa25447767be">Download .m</a></p></div></div><span class="copy-status" role="status"></span></div><pre aria-label="MATLAB source code" id="matlab-code-animation" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrates the Reachset Model Predictive Control algorithm</span></span>
+<p>The animation shows one simulated trajectory, reachable sets, and the terminal region for a nonlinear benchmark with two states.</p>
+<div class="example-content"><div class="example-visual"><h3 class="example-visual-heading">Animation</h3><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_reachsetMPC_artificialSystem1.json?v=13b07a6c2a33"><img alt="Nonlinear system example" loading="lazy" src="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/figure-01.png?v=48d5af141e5d"/></div></div><div class="example-code"><div class="example-code-header"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><button aria-controls="matlab-code-animation" aria-expanded="false" class="btn btn-sm btn-outline-secondary expand-matlab-code" hidden="" type="button">Expand code</button><p class="example-source"><a download="example_reachsetMPC_artificialSystem1.m" href="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/source.m?v=aa25447767be">Download .m</a></p></div></div><span class="copy-status" role="status"></span></div><pre aria-label="MATLAB source code" id="matlab-code-animation" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrates the Reachset Model Predictive Control algorithm</span></span>
 <span class="matlab-line" data-line="2"><span class="matlab-comment">% for the artificial system benchmark</span></span>
 <span class="matlab-line" data-line="3"></span>
 <span class="matlab-line" data-line="4"><span class="matlab-comment">% load benchmark parameter</span></span>
@@ -96,7 +94,7 @@
 <section aria-labelledby="stirred-tank-title" class="method-example" id="stirredtankreactor">
 <h2 id="stirred-tank-title">Stirred tank reactor example</h2>
 <p>Reachset MPC regulates the concentration and temperature of a reactor with an exothermic reaction. The animation shows both quantities relative to their equilibrium values.</p>
-<div class="example-content"><div class="example-visual"><h3 class="example-visual-heading">Animation</h3><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_reachsetMPC_stirredTankReactor1.json?v=604eb106c4b8">
+<div class="example-content"><div class="example-visual"><h3 class="example-visual-heading">Animation</h3><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_reachsetMPC_stirredTankReactor1.json?v=fca96ae4a994">
 <img alt="Reachable sets and sample trajectories for concentration and temperature in a stirred tank reactor" loading="lazy" src="../../data/results/full-suite/example_reachsetMPC_stirredTankReactor1/figure-01.png?v=a16d10e72aba"/>
 </div></div><div class="example-code"><div class="example-code-header"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><button aria-controls="matlab-code-stirredtankreactor" aria-expanded="false" class="btn btn-sm btn-outline-secondary expand-matlab-code" hidden="" type="button">Expand code</button><p class="example-source"><a download="example_reachsetMPC_stirredTankReactor1.m" href="../../data/results/full-suite/example_reachsetMPC_stirredTankReactor1/source.m?v=5fcdc9c34ff7">Download .m</a></p></div></div><span class="copy-status" role="status"></span></div><pre aria-label="MATLAB source code" id="matlab-code-stirredtankreactor" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrates the Reachset Model Predictive Control algorithm</span></span>
 <span class="matlab-line" data-line="2"><span class="matlab-comment">% for the stirred tank reactor benchmark</span></span>
@@ -141,7 +139,7 @@
 <details class="method-formulation"><summary>Reactor model and parameters</summary>
 <figure>
 <img alt="Visualization of the stirred tank reactor benchmark system" decoding="async" height="925" loading="lazy" src="../../data/images/SirredTankReactor.png" style="width:50%;" width="1225"/>
-<figcaption>Figure 11: Visualization of the stirred tank reactor benchmark system.</figcaption>
+<figcaption>Schematic of the stirred tank reactor benchmark.</figcaption>
 </figure>
 <p>The system dynamics for the stirred tank reactor is as follows AROC Manual §6.4:</p>
 <p style="text-align: center;">

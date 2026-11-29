@@ -32,15 +32,11 @@
 <div class="method-intro-layout">
 <div class="feature-intro">
 <h1>Motion Primitive Based Control</h1>
-<p>
-                The <strong><span style="color:DodgerBlue;">motion primitive based control</span></strong> algorithms described
-                automatically synthesize feasible and close-to-optimal controllers for single motion primitives offline.
-                These motion primitives can be used to construct a maneuver automaton (see  <a href="../../manual/index.html" rel="noopener noreferrer" target="_blank"><i class="bi bi-file-earmark-pdf-fill"></i> AROC manual</a> Sec. 3),
-                which is then applied for online control (see  <a href="../../manual/index.html" rel="noopener noreferrer" target="_blank"><i class="bi bi-file-earmark-pdf-fill"></i> AROC manual</a> Sec. 3.5).
-            </p>
+<p>AROC provides six methods to synthesize controllers for individual motion primitives offline. Verified primitives can be assembled into a maneuver automaton for online control.</p>
+<p>See Section 3.5 of the <a href="../../manual/index.html">AROC manual</a> for online control.</p>
 </div>
 <div class="method-illustration">
-<img alt="MotionPrimitiveBasedControl" class="img-fluid" decoding="async" height="1050" loading="lazy" src="../../data/images/MotionPrimitiveBasedControl.svg" width="1400"/>
+<img alt="Reachable set for one motion primitive, from its initial set to its final set" class="img-fluid" decoding="async" height="980" loading="lazy" src="../../data/images/MotionPrimitiveBasedControl.png" width="1177"/>
 </div>
 </div>
 <!-- Version Section -->
@@ -53,8 +49,8 @@
 </div>
 </div><section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Car turning example</h2>
-<p>A single turn illustrates a motion primitive synthesized with optimization-based control.</p>
-<div class="example-content"><div class="example-visual"><h3 class="example-visual-heading">Animation</h3><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_optBasedContr_car.json?v=0241fa79a5c0"><img alt="Car turning example" loading="lazy" src="../../data/results/full-suite/example_optBasedContr_car/figure-02.png?v=7b30f0effa46"/></div></div><div class="example-code"><div class="example-code-header"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><button aria-controls="matlab-code-animation" aria-expanded="false" class="btn btn-sm btn-outline-secondary expand-matlab-code" hidden="" type="button">Expand code</button><p class="example-source"><a download="example_optBasedContr_car.m" href="../../data/results/full-suite/example_optBasedContr_car/source.m?v=4ec9f5dc4b1e">Download .m</a></p></div></div><span class="copy-status" role="status"></span></div><pre aria-label="MATLAB source code" id="matlab-code-animation" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrates the control algorithm that is based on the</span></span>
+<p>The animation shows reachable sets and simulated car trajectories for a single right-turn primitive synthesized with optimization-based control.</p>
+<div class="example-content"><div class="example-visual"><h3 class="example-visual-heading">Animation</h3><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_optBasedContr_car.json?v=4bf01cc03a3b"><img alt="Car turning example" loading="lazy" src="../../data/results/full-suite/example_optBasedContr_car/figure-02.png?v=7b30f0effa46"/></div></div><div class="example-code"><div class="example-code-header"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><button aria-controls="matlab-code-animation" aria-expanded="false" class="btn btn-sm btn-outline-secondary expand-matlab-code" hidden="" type="button">Expand code</button><p class="example-source"><a download="example_optBasedContr_car.m" href="../../data/results/full-suite/example_optBasedContr_car/source.m?v=4ec9f5dc4b1e">Download .m</a></p></div></div><span class="copy-status" role="status"></span></div><pre aria-label="MATLAB source code" id="matlab-code-animation" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrates the control algorithm that is based on the</span></span>
 <span class="matlab-line" data-line="2"><span class="matlab-comment">% optimization over reachable sets for the turn right maneuver of a car</span></span>
 <span class="matlab-line" data-line="3"></span>
 <span class="matlab-line" data-line="4"><span class="matlab-comment">% load benchmark parameter</span></span>
