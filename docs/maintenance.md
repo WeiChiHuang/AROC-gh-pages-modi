@@ -10,20 +10,10 @@ Use paths relative to each page so deployment under `/AROC/` works.
 
 ## Numerical figures
 
-Use actual MATLAB output for numerical results. Put plots and MAT data in
-`data/results/`, alongside the reproduction script, source commit IDs,
-parameters, solver versions, random seed, and validation outcomes. Export PNG
-for inline reading and SVG for enlargement. Label conceptual diagrams as
-schematics. Do not describe sampled tests as a proof for all disturbances.
-
-The current SeDuMi substitution is documented in `data/results/README-results.txt`.
-The stock AROC terminal-region implementation selects MOSEK internally. Merely
-adding another solver to the MATLAB path does not change that selection.
-The expanded record at `pages/reproduction/index.html` combines three isolated
-execution groups. Its first six controller examples used the initial SeDuMi
-environment; terminal-region and remaining cases used the renewed MOSEK
-environment. Preserve each case's execution group and diagnostic warnings.
-The separate MOSEK page repeats the terminal subset; do not count it twice.
+Use MATLAB output for plots and animation data. Store figures and their source
+data in `data/results/`. Describe the system, axes, and plotted quantities,
+and label conceptual diagrams as schematics. Keep execution records with the
+underlying data. The public pages present the toolbox and its examples.
 
 ## Examples
 
@@ -59,17 +49,15 @@ development log, not automatically a set of release notes.
 
 Check local paths and case-sensitive file names, anchor targets, image alt text,
 iframe titles, desktop/mobile layouts, and the currently offered download links.
-Ensure there are no placeholder publications, descriptions, or fixed CI badges.
-Preserve the numerical execution records and clearly state what was actually run.
+Use the same navigation and section hierarchy on the homepage and method pages.
 
 ## Recorded animations
 
-The homepage animation selector covers the 18 executed examples. Five compact
-previews accompany the feature overview, and the method pages have their own
-player. `scripts/result-animation.js` provides play/pause, reset, seek, speed,
-and loop controls. It pauses outside the viewport or in a hidden tab and starts
-paused when the visitor requests reduced motion. Static MATLAB plots remain
-available if JavaScript or data loading fails.
+The Examples section lists the available animations. The feature previews show
+only the play/pause button. The example players also provide reset, seek, speed,
+and loop controls. Playback pauses outside the viewport or in a hidden tab.
+Visitors who request reduced motion can start playback manually. Each player
+has a static MATLAB plot as a fallback.
 
 Keep source data in `data/animations/<case-id>.json`. Include actual simulation
 timestamps, projection dimensions, axis units, geometry notes, and the source
@@ -79,22 +67,18 @@ trajectory. A result-comparison sequence must not be labelled as convergence
 or physical time. Fitting-data playback must retain its validation limitation.
 
 After numerical integration, run `tools/refine_animations.py`, then
-`tools/render_animation_assets.py`. The first connects the players and refreshes
-asset hashes; the second produces the standalone SVG downloads. The finalizer
+`tools/render_animation_assets.py`. The first refreshes the existing player data
+and asset URLs. The second builds standalone SVG assets. The finalizer
 does this automatically when animation data exist. `research/export_website_animations.m`
 exports saved results without rerunning algorithms; see the bundle's
 `ANIMATIONS.txt`. Recheck the links and run `node tools/test_result_animation.cjs`
 after changing the player. A DOM/event unit test does not replace a browser
 layout check on desktop and mobile.
 
-The 2026-11-02 browser review covers 1440, 390 and 360 pixel widths. Keep
-`styles/cora-theme.css` last in the stylesheet list; `apply_cora_theme.py`
-handles this after animation integration. Preserve the fixed poster aspect
-ratio and immediate anchor navigation: lazy-loading figures must not displace
-the requested anchor. The navigation collapse has no transition so a quick
-link tap closes it reliably. Long MathJax expressions scroll within their
-own container rather than widening the page. Data notes stay available on
-method pages, and playback controls precede the plot on every screen size.
+Keep `styles/cora-theme.css` last in the stylesheet list. Preserve the poster
+aspect ratio so lazy loading does not displace the requested anchor. Long
+MathJax expressions scroll within their own container. Playback controls
+precede the plot on every screen size.
 
 For a local preview, serve the website folder over HTTP, for example:
 `python -m http.server 8766 --bind 127.0.0.1 --directory website`.

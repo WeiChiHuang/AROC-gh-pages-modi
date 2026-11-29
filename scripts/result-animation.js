@@ -6,6 +6,7 @@
   document.querySelectorAll('.result-animation').forEach(host=>{
     const poster=host.querySelector('img');
     const autoplay=host.dataset.autoplay==='true';
+    const preview=host.dataset.preview==='true';
     let data, frame, playing=false, visible=false, progress=0, origin=0, start=0, generation=0, ready=false, loading=false;
     // A temporary visibility pause must not cancel the requested playback.
     let playRequested=autoplay, motionOverride=false;
@@ -20,8 +21,12 @@
     output.setAttribute('aria-live','off');
     const loop=document.createElement('input');loop.type='checkbox';loop.checked=true;loop.setAttribute('aria-label','Loop animation');
     const loopLabel=document.createElement('label');loopLabel.className='animation-loop';loopLabel.append(loop,document.createTextNode('Loop'));
-    controls.append(play,reset,seek,speed,loopLabel,output);
-    const note=document.createElement('p'); note.className='animation-note';
+    controls.append(play);
+    if(!preview)controls.append(reset,seek,speed,loopLabel,output);
+    const errorMessage=document.createElement('p');
+    errorMessage.className='animation-error';
+    errorMessage.setAttribute('role','status');
+    errorMessage.textContent='Animation unavailable.';
     let draw=()=>{};
     const pause=()=>{playing=false;cancelAnimationFrame(frame);play.textContent='Play';play.setAttribute('aria-pressed','false');};
     const paint=p=>{progress=Math.max(0,Math.min(1,p));seek.value=Math.round(progress*1000);draw(progress);};
@@ -38,6 +43,7 @@
       const own=++generation;pause();ready=false;loading=true;host.dataset.state='loading';
       host.setAttribute('aria-busy','true');
       host.querySelector('.animation-current-links')?.remove();
+      errorMessage.remove();
       play.disabled=true;seek.disabled=true;reset.disabled=true;
       try{
         const response=await fetch(url);if(!response.ok)throw Error('data');
@@ -78,28 +84,31 @@
             seek.setAttribute('aria-valuetext',output.textContent);
           };
         }
-        note.textContent=data.note;
-        host.querySelector('.animation-diagnostic')?.remove();
-        let diagnostic;
-        if(data.diagnostics?.length){diagnostic=document.createElement('p');diagnostic.className='animation-diagnostic';diagnostic.textContent=data.diagnostics.join(' ');}
-        host.querySelector('.animation-data-notes')?.remove();
-        const details=document.createElement('details');details.className='animation-data-notes';
-        const summary=document.createElement('summary');summary.textContent='About these data';details.append(summary);
-        const description=document.createElement('p');description.textContent=[data.geometryNote,...(data.alignmentNotes||[])].filter(Boolean).join(' ');details.append(description);
         let legend=host.querySelector('.animation-legend');if(legend)legend.remove();legend=document.createElement('div');legend.className='animation-legend';
         for(const item of data.legend||[]){const label=document.createElement('span');const swatch=document.createElement('i');swatch.style.background=item.color;label.append(swatch,document.createTextNode(item.label));legend.append(label);}
-        host.append(heading,controls,panel,legend,note,details);if(poster)poster.hidden=true;host.dataset.state='ready';host.setAttribute('aria-busy','false');ready=true;play.disabled=false;seek.disabled=false;reset.disabled=false;paint(0);
-        if(diagnostic)host.append(diagnostic);
-        host.querySelector('.animation-current-links')?.remove();
+        host.append(heading,controls,panel,legend);if(poster)poster.hidden=true;host.dataset.state='ready';host.setAttribute('aria-busy','false');ready=true;play.disabled=false;seek.disabled=false;reset.disabled=false;paint(0);
         if(host.dataset.showLinks==='true'){
-          const links=document.createElement('p');links.className='animation-links animation-current-links';const base=new URL(url,location.href);
-          const svgUrl=new URL(base.href);svgUrl.pathname=svgUrl.pathname.replace(/\.json$/,'.svg');
-          for(const [title,href] of [['Run record & checks','../../pages/reproduction/index.html'+base.search+'#'+data.caseId],['MATLAB source','../results/full-suite/'+data.caseId+'/source.m'+base.search],['Animated SVG',svgUrl.href],['Animation data',base.href]]){const a=document.createElement('a');a.textContent=title;a.href=new URL(href,base).href;if(title==='Animated SVG'||title==='Animation data')a.download='';links.append(a);}
+          const links=document.createElement('p');
+          links.className='animation-links animation-current-links';
+          const base=new URL(url,location.href),source=document.createElement('a');
+          source.textContent='MATLAB source';
+          source.href=new URL('../results/full-suite/'+data.caseId+'/source.m'+base.search,base).href;
+          links.append(source);
           host.append(links);
         }
         host.dispatchEvent(new CustomEvent('animationready',{detail:{caseId:data.caseId}}));
         syncPlayback();
-      }catch(error){if(own!==generation)return;host.dataset.state='error';host.setAttribute('aria-busy','false');panel.hidden=true;controls.hidden=true;host.querySelector('.animation-caption')?.remove();host.querySelector('.animation-legend')?.remove();host.querySelector('.animation-data-notes')?.remove();host.querySelector('.animation-diagnostic')?.remove();if(poster)poster.hidden=false;note.textContent='Animation unavailable. The static MATLAB result and source data remain available.';host.append(note);}
+      }catch(error){
+        if(own!==generation)return;
+        host.dataset.state='error';
+        host.setAttribute('aria-busy','false');
+        panel.hidden=true;
+        controls.hidden=true;
+        host.querySelector('.animation-caption')?.remove();
+        host.querySelector('.animation-legend')?.remove();
+        if(poster)poster.hidden=false;
+        host.append(errorMessage);
+      }
       finally{if(own===generation)loading=false;}
     }
     const select=host.closest('section')?.querySelector('[data-animation-select]');

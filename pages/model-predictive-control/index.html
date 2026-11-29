@@ -23,34 +23,36 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=de9fdccf75" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=3256942f65" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=bb6e58d047" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=1c48c6c385" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
 <button aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarToggler" data-bs-toggle="collapse" type="button"><span class="navbar-toggler-icon"></span></button>
 <div class="collapse navbar-collapse" id="navbarToggler"><ul class="navbar-nav me-auto"><li class="nav-item dropdown"><a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Features</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="../../index.html#motion-primitive-based-control">Motion Primitive Based Control</a></li><li><a class="dropdown-item" href="../../index.html#model-predictive-control">Model Predictive Control</a></li><li><a class="dropdown-item" href="../../index.html#motion-planning">Motion Planning</a></li><li><a class="dropdown-item" href="../../index.html#safe-terminal-regions">Safe Terminal Regions</a></li><li><a class="dropdown-item" href="../../index.html#conformant-synthesis">Conformant Synthesis</a></li></ul></li>
-<li class="nav-item"><a class="nav-link" href="../../index.html#get-started">Get Started</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#examples">Examples</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#contact">Contact</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#animations">Animations</a></li></ul>
+<li class="nav-item"><a class="nav-link" href="../../index.html#get-started">Get Started</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#examples">Examples</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#contact">Contact</a></li></ul>
 <ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="https://github.com/TUMcps/AROC"><i aria-hidden="true" class="bi bi-github"></i>GitHub</a></li><li class="nav-item"><a class="nav-link" href="../../manual/index.html"><i aria-hidden="true" class="bi bi-file-earmark-text-fill"></i>Manual</a></li><li class="nav-item"><a class="nav-link" href="../../pages/publications/index.html"><i aria-hidden="true" class="bi bi-journal-text"></i>Publications</a></li><li class="nav-item"><a class="nav-link" href="../../pages/archive/index.html"><i aria-hidden="true" class="bi bi-archive-fill"></i>Archive</a></li></ul></div></div></nav>
-<div class="container" id="model-predictive-control">
-<p class="breadcrumbs"><a href="../../index.html">AROC</a> / <a href="../../index.html#animations">Animations</a> / Model Predictive Control</p><div class="feature-hero">
+<main class="container method-page" id="model-predictive-control">
+<div class="method-intro">
 <div class="feature-intro">
-<p class="eyebrow">METHOD · RECORDED ANIMATION</p><h1>Model Predictive Control</h1>
+<h1>Model Predictive Control</h1>
 <p>
                 Reachset MPC
                 AROC provides a reachset-based model predictive control (MPC) implementation for nonlinear systems affected by disturbances and measurement errors. The algorithm stabilizes the system over an infinite horizon by driving it into a predefined terminal region using a cost-optimal tracking controller. Reachability analysis ensures satisfaction of input and state constraints during the control computation. The implementation supports tightened input constraints, contraction constraints for finite-time convergence, and integrates with CORA for set-based computations.
             </p>
-</div>
-<div class="feature-visual" id="animation"><div class="result-animation animation-compact" data-autoplay="true" data-source="../../data/animations/example_reachsetMPC_artificialSystem1.json?v=88afc749fd1f"><img alt="Recorded MATLAB result: Nonlinear MPC: artificial system" loading="lazy" src="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/figure-01.png?v=48d5af141e5d"/></div><p class="animation-links"><a href="../../pages/reproduction/index.html?v=901d6004cd02#example_reachsetMPC_artificialSystem1">Run record &amp; checks</a><a href="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/source.m?v=aa25447767be">MATLAB source</a><a download="" href="../../data/animations/example_reachsetMPC_artificialSystem1.json?v=88afc749fd1f">Animation data</a><a download="" href="../../data/animations/example_reachsetMPC_artificialSystem1.svg?v=88afc749fd1f">Animated SVG</a></p></div>
-</div>
+<p><a href="../lin-sys-mpc/index.html">Model predictive control for linear systems</a></p><p>See the <a href="../../manual/index.html">AROC manual</a> for the method and its options.</p></div>
+</div><section aria-labelledby="example-title" class="method-example" id="animation">
+<h2 id="example-title">Nonlinear system example</h2>
+<p>The animation shows reachable sets and sample trajectories as reachset MPC controls a nonlinear system.</p>
+<p class="example-source"><a download="example_reachsetMPC_artificialSystem1.m" href="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/source.m?v=aa25447767be">Download MATLAB script</a></p>
+<div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_reachsetMPC_artificialSystem1.json?v=88afc749fd1f"><img alt="Nonlinear system example" loading="lazy" src="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/figure-01.png?v=48d5af141e5d"/></div></section>
 <!-- Stirred Tank Reactor Section -->
 <!-- ID for navigation reference -->
 <hr id="stirredtankreactor"/>
 <div class="row space-before">
 <div class="col-12">
 <!-- Section title -->
-<h4>Stirred Tank Reactor</h4>
-<p>The next benchmark is taken from the AROC manual, §6.4 and considers an exothermic, irreversible reaction<br/>
-                A → B of the reactant A to the product B inside a stirred tank reactor (see Fig. 11).</p>
+<h2>Stirred tank reactor example</h2>
+<p>The example controls the concentration and temperature of a stirred tank reactor with an exothermic reaction. See Section 6.4 of the AROC manual for the model.</p>
 <figure>
 <img alt="Visualization of the stirred tank reactor benchmark system" decoding="async" height="925" loading="lazy" src="../../data/images/SirredTankReactor.png" style="width:50%;" width="1225"/>
 <figcaption>Figure 11: Visualization of the stirred tank reactor benchmark system.</figcaption>
@@ -83,20 +85,14 @@
 <p>The differential equation describing the stirred tank reactor is implemented in the file <code>/benchmarks/dynamics/stirredTankReactor.m</code>, and the parameters for the system are specified in the file <code>/benchmarks/parameter/param_stirredTankReactor.m</code>. The name of the benchmark is <code>'stirredTankReactor'</code>.</p>
 </div>
 <div class="col-12">
-<h5>Example</h5><p>Additional benchmark source. The animation above links to its own executed example, result data, and checks.</p>
-<details class="source-disclosure"><summary>Additional MATLAB benchmark</summary><div class="position-relative">
-<iframe class="code code-lg" loading="lazy" src="../../data/examples/example_reachsetMPC_stirredTankReactor1.html" title="model predictive control example source"></iframe>
-<div class="position-absolute top-0 end-0 translate-middle-x">
-<div class="code-btn-box">
-<a class="btn btn-outline-secondary btn-sm" download="" href="../../data/examples/example_reachsetMPC_stirredTankReactor1.m" title="Download MATLAB source (.m)"><i class="bi bi-download"></i></a>
-</div>
-</div>
+<p class="example-source"><a download="" href="../../data/examples/example_reachsetMPC_stirredTankReactor1.m" title="Download MATLAB source (.m)">Download MATLAB script</a></p><details class="source-disclosure"><summary>View MATLAB code</summary><div class="position-relative">
+<iframe class="code code-lg" loading="lazy" src="../../data/examples/example_reachsetMPC_stirredTankReactor1.html" title="MATLAB code for the stirred tank reactor example"></iframe>
 </div></details>
 </div>
 </div>
-</div>
+</main>
 <!-- footer -->
-<section data-case-id="example_reachsetMPC_artificialSystem1" data-execution-group="licensed-remaining (MOSEK available)" id="full-suite-result"><h2>Reproduction files</h2><details class="static-result"><summary>Static result and vector figure</summary><figure><a href="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/figure-01.svg?v=c88282e101a1"><img alt="Reproduced output of example_reachsetMPC_artificialSystem1" loading="lazy" src="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/figure-01.png?v=48d5af141e5d"/></a><figcaption>Output from example_reachsetMPC_artificialSystem1, with its original benchmark parameters. The listed sampled checks passed.</figcaption></figure></details><p><a href="../reproduction/index.html?v=901d6004cd02#example_reachsetMPC_artificialSystem1">Execution record and original test outcomes</a> · <a href="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/source.m?v=aa25447767be">Example source</a> · <a href="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/plot-data.mat?v=5f972650c18b">Plot data (.mat)</a></p></section><footer class="site-footer"><p>AROC · Technische Universität München</p><p>Website by Niklas Kochdumper, Yongkuan Zhang, and Wei-Chi Huang. Original template: <a href="https://www.os-templates.com/">OS Templates</a>.</p><a href="https://www.tum.de/en/">Technische Universität München</a></footer>
+<footer class="site-footer"><p>AROC · Technische Universität München</p><p>Website by Niklas Kochdumper, Yongkuan Zhang, and Wei-Chi Huang. Original template: <a href="https://www.os-templates.com/">OS Templates</a>.</p><a href="https://www.tum.de/en/">Technische Universität München</a></footer>
 <!-- Load Bootstrap at the very end -->
 <script crossorigin="anonymous" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <!--        const obj = document.getElementById("mpc-svg");-->
@@ -107,5 +103,5 @@
 <!--        }, 20);-->
 <!--    }, 5500);-->
 <!--</script>-->
-<script src="../../scripts/site.js"></script><script defer="" src="../../scripts/result-animation.js?v=70abc91da0"></script></body>
+<script src="../../scripts/site.js"></script><script defer="" src="../../scripts/result-animation.js?v=8106e0243c"></script></body>
 </html>

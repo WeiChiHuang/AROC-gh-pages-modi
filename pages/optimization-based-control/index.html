@@ -22,44 +22,41 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=de9fdccf75" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=3256942f65" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=bb6e58d047" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=1c48c6c385" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
 <button aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarToggler" data-bs-toggle="collapse" type="button"><span class="navbar-toggler-icon"></span></button>
 <div class="collapse navbar-collapse" id="navbarToggler"><ul class="navbar-nav me-auto"><li class="nav-item dropdown"><a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Features</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="../../index.html#motion-primitive-based-control">Motion Primitive Based Control</a></li><li><a class="dropdown-item" href="../../index.html#model-predictive-control">Model Predictive Control</a></li><li><a class="dropdown-item" href="../../index.html#motion-planning">Motion Planning</a></li><li><a class="dropdown-item" href="../../index.html#safe-terminal-regions">Safe Terminal Regions</a></li><li><a class="dropdown-item" href="../../index.html#conformant-synthesis">Conformant Synthesis</a></li></ul></li>
-<li class="nav-item"><a class="nav-link" href="../../index.html#get-started">Get Started</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#examples">Examples</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#contact">Contact</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#animations">Animations</a></li></ul>
+<li class="nav-item"><a class="nav-link" href="../../index.html#get-started">Get Started</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#examples">Examples</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#contact">Contact</a></li></ul>
 <ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="https://github.com/TUMcps/AROC"><i aria-hidden="true" class="bi bi-github"></i>GitHub</a></li><li class="nav-item"><a class="nav-link" href="../../manual/index.html"><i aria-hidden="true" class="bi bi-file-earmark-text-fill"></i>Manual</a></li><li class="nav-item"><a class="nav-link" href="../../pages/publications/index.html"><i aria-hidden="true" class="bi bi-journal-text"></i>Publications</a></li><li class="nav-item"><a class="nav-link" href="../../pages/archive/index.html"><i aria-hidden="true" class="bi bi-archive-fill"></i>Archive</a></li></ul></div></div></nav>
-<div class="container" id="optimization-based-control">
-<p class="breadcrumbs"><a href="../../index.html">AROC</a> / <a href="../../index.html#animations">Animations</a> / Optimization-Based Control</p><div class="feature-hero">
+<main class="container method-page" id="optimization-based-control">
+<div class="method-intro">
 <div class="feature-intro">
-<p class="eyebrow">METHOD · RECORDED ANIMATION</p><h1>Optimization-Based Control</h1>
+<h1>Optimization-Based Control</h1>
 <p>Optimize a reference trajectory and a feedback controller, then use reachability analysis to verify the resulting motion primitive for the specified initial set and disturbances.</p>
-</div>
-<div class="feature-visual" id="animation"><div class="result-animation animation-compact" data-autoplay="true" data-source="../../data/animations/example_optBasedContr_car.json?v=0241fa79a5c0"><img alt="Recorded MATLAB result: Optimization-based car control" loading="lazy" src="../../data/results/full-suite/example_optBasedContr_car/figure-01.png?v=463fa448040f"/></div><p class="animation-links"><a href="../../pages/reproduction/index.html?v=901d6004cd02#example_optBasedContr_car">Run record &amp; checks</a><a href="../../data/results/full-suite/example_optBasedContr_car/source.m?v=4ec9f5dc4b1e">MATLAB source</a><a download="" href="../../data/animations/example_optBasedContr_car.json?v=0241fa79a5c0">Animation data</a><a download="" href="../../data/animations/example_optBasedContr_car.svg?v=0241fa79a5c0">Animated SVG</a></p></div>
-</div>
+<p><a href="../motion-primitive-based-control/index.html">Motion primitive based control methods</a></p><p>See the <a href="../../manual/index.html">AROC manual</a> for the method and its options.</p></div>
+</div><section aria-labelledby="example-title" class="method-example" id="animation">
+<h2 id="example-title">Car turning maneuver</h2>
+<p>The controller steers the car through a right turn. The plot shows sample trajectories and reachable sets for the maneuver.</p>
+<p class="example-source"><a download="example_optBasedContr_car.m" href="../../data/results/full-suite/example_optBasedContr_car/source.m?v=4ec9f5dc4b1e">Download MATLAB script</a></p>
+<div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_optBasedContr_car.json?v=0241fa79a5c0"><img alt="Car turning maneuver" loading="lazy" src="../../data/results/full-suite/example_optBasedContr_car/figure-01.png?v=463fa448040f"/></div></section>
 <!-- Stirred Tank Reactor Section -->
 <!-- ID for navigation reference -->
 <hr/>
-<div class="row space-before">
+<div class="method-example">
 <div class="col-12">
 <!-- Section title -->
 <div class="col-12">
-<h5>Example</h5><p>Additional benchmark source. The animation above links to its own executed example, result data, and checks.</p>
-<details class="source-disclosure"><summary>Additional MATLAB benchmark</summary><div class="position-relative">
-<iframe class="code code-lg" loading="lazy" src="../../data/examples/example_optBasedContr_cart.html" title="optimization based control example source"></iframe>
-<div class="position-absolute top-0 end-0 translate-middle-x">
-<div class="code-btn-box">
-<a class="btn btn-outline-secondary btn-sm" download="" href="../../data/examples/example_optBasedContr_cart.m" title="Download MATLAB source (.m)"><i class="bi bi-download"></i></a>
-</div>
-</div>
+<p class="example-source"><a download="" href="../../data/examples/example_optBasedContr_cart.m" title="Download MATLAB source (.m)">Download MATLAB script</a></p><h2>Cart example</h2><details class="source-disclosure"><summary>View MATLAB code</summary><div class="position-relative">
+<iframe class="code code-lg" loading="lazy" src="../../data/examples/example_optBasedContr_cart.html" title="MATLAB code for cart example"></iframe>
 </div></details>
 </div>
 </div>
 </div>
 <!-- footer -->
-<section data-case-id="example_optBasedContr_car" data-execution-group="warning-optimizer" id="full-suite-result"><h2>Reproduction files</h2><details class="static-result"><summary>Static result and vector figure</summary><figure><a href="../../data/results/full-suite/example_optBasedContr_car/figure-01.svg?v=45ea91534ad4"><img alt="Reproduced output of example_optBasedContr_car" loading="lazy" src="../../data/results/full-suite/example_optBasedContr_car/figure-01.png?v=463fa448040f"/></a><figcaption>Output from example_optBasedContr_car, with the original physical benchmark and documented warning-resolution settings. The listed sampled checks passed. Verified warning-resolution rerun; see the execution record for the source patch and solver settings.</figcaption></figure></details><p><a href="../reproduction/index.html?v=901d6004cd02#example_optBasedContr_car">Execution record and original test outcomes</a> · <a href="../../data/results/full-suite/example_optBasedContr_car/source.m?v=4ec9f5dc4b1e">Example source</a> · <a href="../../data/results/full-suite/example_optBasedContr_car/plot-data.mat?v=d3984ade0169">Plot data (.mat)</a></p></section><footer class="site-footer"><p>AROC · Technische Universität München</p><p>Website by Niklas Kochdumper, Yongkuan Zhang, and Wei-Chi Huang. Original template: <a href="https://www.os-templates.com/">OS Templates</a>.</p><a href="https://www.tum.de/en/">Technische Universität München</a></footer>
-</div>
+<footer class="site-footer"><p>AROC · Technische Universität München</p><p>Website by Niklas Kochdumper, Yongkuan Zhang, and Wei-Chi Huang. Original template: <a href="https://www.os-templates.com/">OS Templates</a>.</p><a href="https://www.tum.de/en/">Technische Universität München</a></footer>
+</main>
 <!-- Load Bootstrap at the very end -->
 <script crossorigin="anonymous" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <!--        const obj = document.getElementById("mpc-svg");-->
@@ -70,5 +67,5 @@
 <!--        }, 20);-->
 <!--    }, 5500);-->
 <!--</script>-->
-<script src="../../scripts/site.js"></script><script defer="" src="../../scripts/result-animation.js?v=70abc91da0"></script></body>
+<script src="../../scripts/site.js"></script><script defer="" src="../../scripts/result-animation.js?v=8106e0243c"></script></body>
 </html>

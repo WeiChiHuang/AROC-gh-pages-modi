@@ -20,18 +20,18 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=de9fdccf75" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=3256942f65" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=bb6e58d047" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=1c48c6c385" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
 <button aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarToggler" data-bs-toggle="collapse" type="button"><span class="navbar-toggler-icon"></span></button>
 <div class="collapse navbar-collapse" id="navbarToggler"><ul class="navbar-nav me-auto"><li class="nav-item dropdown"><a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Features</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="../../index.html#motion-primitive-based-control">Motion Primitive Based Control</a></li><li><a class="dropdown-item" href="../../index.html#model-predictive-control">Model Predictive Control</a></li><li><a class="dropdown-item" href="../../index.html#motion-planning">Motion Planning</a></li><li><a class="dropdown-item" href="../../index.html#safe-terminal-regions">Safe Terminal Regions</a></li><li><a class="dropdown-item" href="../../index.html#conformant-synthesis">Conformant Synthesis</a></li></ul></li>
-<li class="nav-item"><a class="nav-link" href="../../index.html#get-started">Get Started</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#examples">Examples</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#contact">Contact</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#animations">Animations</a></li></ul>
+<li class="nav-item"><a class="nav-link" href="../../index.html#get-started">Get Started</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#examples">Examples</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#contact">Contact</a></li></ul>
 <ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="https://github.com/TUMcps/AROC"><i aria-hidden="true" class="bi bi-github"></i>GitHub</a></li><li class="nav-item"><a class="nav-link" href="../../manual/index.html"><i aria-hidden="true" class="bi bi-file-earmark-text-fill"></i>Manual</a></li><li class="nav-item"><a class="nav-link" href="../../pages/publications/index.html"><i aria-hidden="true" class="bi bi-journal-text"></i>Publications</a></li><li class="nav-item"><a class="nav-link" href="../../pages/archive/index.html"><i aria-hidden="true" class="bi bi-archive-fill"></i>Archive</a></li></ul></div></div></nav>
-<div class="container" id="motion-planning">
-<p class="breadcrumbs"><a href="../../index.html">AROC</a> / <a href="../../index.html#animations">Animations</a> / Motion Planning</p><div class="feature-hero">
+<main class="container method-page" id="motion-planning">
+<div class="method-intro-layout">
 <div class="feature-intro">
-<p class="eyebrow">METHOD · RECORDED ANIMATION</p><h1>Motion Planning</h1>
+<h1>Motion Planning</h1>
 <p>
                 Given an offline constructed maneuver automaton,
                 <strong><span style="color:DodgerBlue;">motion planning</span></strong>
@@ -40,19 +40,23 @@
                 In AROC, online <strong><span style="color:DodgerBlue;">motion planning</span></strong>
                 with a maneuver automaton is implemented in the function <code>motionPlanner</code>:
             </p>
-</div>
-<div class="col-12 col-lg-6 col-xl-4 order-0 order-lg-1 text-center">
+<p>See the <a href="../../manual/index.html">AROC manual</a> for the method and its options.</p></div>
+<div class="method-illustration">
 <img alt="MotionPlanning" class="img-fluid" decoding="async" height="740" loading="lazy" src="../../data/images/MotionPlanning.svg" width="1385"/>
 </div>
-<div class="feature-visual" id="animation"><div class="result-animation animation-compact" data-autoplay="true" data-source="../../data/animations/example_maneuverAutomaton_car1.json?v=f40fe0c67a42"><img alt="Recorded MATLAB result: Traffic planning with a maneuver automaton" loading="lazy" src="../../data/results/full-suite/example_maneuverAutomaton_car1/website-figure.png?v=0e4cab42b049"/></div><p class="animation-links"><a href="../../pages/reproduction/index.html?v=901d6004cd02#example_maneuverAutomaton_car1">Run record &amp; checks</a><a href="../../data/results/full-suite/example_maneuverAutomaton_car1/source.m?v=a6ef4420768e">MATLAB source</a><a download="" href="../../data/animations/example_maneuverAutomaton_car1.json?v=f40fe0c67a42">Animation data</a><a download="" href="../../data/animations/example_maneuverAutomaton_car1.svg?v=f40fe0c67a42">Animated SVG</a></p></div></div>
+</div>
 <!-- Version Section -->
 <!-- ID for navigation reference -->
 <hr id="versions"/>
-<div class="row space-before"><div class="col-12"><h2>Plan a traffic scenario</h2><ol><li>Construct motion primitives and a maneuver automaton offline.</li><li>Load a scenario using CORA’s <code>commonroad2cora</code> or <code>commonocean2cora</code> interface.</li><li>Use AROC’s <code>motionPlanner</code> to search for compatible primitives and check occupancy sets against obstacles.</li></ol><p><a href="../maneuver-automaton/index.html">Maneuver automaton and example source</a> · <a href="../../manual/index.html">Manual §§1.7 and 3.5</a></p><figure><a href="../../data/images/MotionPlanningAutomaton.png"><img alt="Motion primitives composed into a road traffic maneuver" height="544" src="../../data/images/motion-planning.webp" width="1800"/><figcaption>Planning schematic. Click to inspect the original illustration.</figcaption></a></figure></div></div>
+<div class="row space-before"><div class="col-12"><h2>Plan a traffic scenario</h2><ol><li>Construct motion primitives and a maneuver automaton offline.</li><li>Load a scenario using CORA’s <code>commonroad2cora</code> or <code>commonocean2cora</code> interface.</li><li>Use AROC’s <code>motionPlanner</code> to search for compatible primitives and check occupancy sets against obstacles.</li></ol><p><a href="../maneuver-automaton/index.html">Maneuver automata</a> · <a href="../../manual/index.html">Manual §§1.7 and 3.5</a></p><figure><a href="../../data/images/MotionPlanningAutomaton.png"><img alt="Motion primitives composed into a road traffic maneuver" height="544" src="../../data/images/motion-planning.webp" width="1800"/><figcaption>Planning schematic. Click to inspect the original illustration.</figcaption></a></figure></div></div><section aria-labelledby="example-title" class="method-example" id="animation">
+<h2 id="example-title">Car planning example</h2>
+<p>The plot shows successive occupancy sets along a route assembled from motion primitives.</p>
+<p class="example-source"><a download="example_maneuverAutomaton_car1.m" href="../../data/results/full-suite/example_maneuverAutomaton_car1/source.m?v=a6ef4420768e">Download MATLAB script</a></p>
+<div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_maneuverAutomaton_car1.json?v=f40fe0c67a42"><img alt="Car planning example" loading="lazy" src="../../data/results/full-suite/example_maneuverAutomaton_car1/website-figure.png?v=0e4cab42b049"/></div></section>
 <!-- footer -->
-<section data-case-id="example_maneuverAutomaton_car1" data-execution-group="licensed-remaining (MOSEK available)" id="full-suite-result"><h2>Reproduction files</h2><details class="static-result"><summary>Static result and vector figure</summary><figure><a href="../../data/results/full-suite/example_maneuverAutomaton_car1/website-figure.svg?v=27b386f4568d"><img alt="Reproduced output of example_maneuverAutomaton_car1" loading="lazy" src="../../data/results/full-suite/example_maneuverAutomaton_car1/website-figure.png?v=0e4cab42b049"/></a><figcaption>Output from example_maneuverAutomaton_car1, with its original benchmark parameters. See the separate original algorithm tests for validation; this example records script execution.</figcaption></figure></details><p><a href="../reproduction/index.html?v=901d6004cd02#example_maneuverAutomaton_car1">Execution record and original test outcomes</a> · <a href="../../data/results/full-suite/example_maneuverAutomaton_car1/source.m?v=a6ef4420768e">Example source</a> · <a href="../../data/results/full-suite/example_maneuverAutomaton_car1/plot-data.mat?v=eac9a839eff2">Plot data (.mat)</a></p></section><footer class="site-footer"><p>AROC · Technische Universität München</p><p>Website by Niklas Kochdumper, Yongkuan Zhang, and Wei-Chi Huang. Original template: <a href="https://www.os-templates.com/">OS Templates</a>.</p><a href="https://www.tum.de/en/">Technische Universität München</a></footer>
-</div>
+<footer class="site-footer"><p>AROC · Technische Universität München</p><p>Website by Niklas Kochdumper, Yongkuan Zhang, and Wei-Chi Huang. Original template: <a href="https://www.os-templates.com/">OS Templates</a>.</p><a href="https://www.tum.de/en/">Technische Universität München</a></footer>
+</main>
 <!-- Load Bootstrap at the very end -->
 <script crossorigin="anonymous" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="../../scripts/site.js"></script><script defer="" src="../../scripts/result-animation.js?v=70abc91da0"></script></body>
+<script src="../../scripts/site.js"></script><script defer="" src="../../scripts/result-animation.js?v=8106e0243c"></script></body>
 </html>
