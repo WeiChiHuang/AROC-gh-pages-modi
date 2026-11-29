@@ -48,7 +48,7 @@ development log, not automatically a set of release notes.
 ## Before publishing
 
 Check local paths and case-sensitive file names, anchor targets, image alt text,
-iframe titles, desktop/mobile layouts, and the currently offered download links.
+iframe titles, desktop layouts, and the currently offered download links.
 Use the same navigation and section hierarchy on the homepage and method pages.
 
 ## Recorded animations
@@ -79,7 +79,8 @@ does this automatically when animation data exist. `research/export_website_anim
 exports saved results without rerunning algorithms; see the bundle's
 `ANIMATIONS.txt`. Recheck the links and run `node tools/test_result_animation.cjs`
 after changing the player. A DOM/event unit test does not replace a browser
-layout check on desktop and mobile.
+layout check on desktop. Verify that the animation and MATLAB code headings
+align and that long listings still expand and scroll within the code panel.
 
 Keep `styles/cora-theme.css` last in the stylesheet list. Preserve the poster
 aspect ratio so lazy loading does not displace the requested anchor. Long

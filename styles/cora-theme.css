@@ -54,6 +54,7 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .method-page>.method-example { border-top:1px solid #dee2e6; padding:28px 0 0; margin:28px 0; }
 .example-content { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:20px; margin:16px 0; }
 .example-content>* { min-width:0; }
+.example-visual-heading { display:none; }
 .example-code-toolbar { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; margin-bottom:8px; }
 .example-code-toolbar h3 { font-size:1.125rem; margin:0; }
 .example-code-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; }
@@ -86,7 +87,47 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .example-code .matlab-number { color:#824509; }
 .example-code:only-child { max-width:52rem; }
 @media(min-width:992px) {
- .example-content:has(.example-player) { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; }
+ .method-page hr:not([id]):has(+.method-example) { display:none; }
+ .method-page .example-content:has(>.example-visual) {
+  grid-template-columns:minmax(0,11fr) minmax(0,14fr);
+  gap:28px;
+  container-type:inline-size;
+ }
+ .method-page .example-visual-heading,
+ .method-page .example-content:has(>.example-visual) .example-code-toolbar {
+  display:flex;
+  align-items:center;
+  min-block-size:36px;
+  margin:0 0 10px;
+ }
+ .method-page .example-visual-heading { font-size:1.125rem; }
+ .method-page .example-visual .animation-caption { margin-bottom:8px; }
+ .method-page .example-visual .animation-controls:not([hidden]) {
+  display:grid;
+  grid-template-columns:repeat(4,max-content) minmax(0,1fr);
+  gap:6px 8px;
+  margin:0 0 8px;
+ }
+ .method-page .example-visual .animation-controls input[type="range"] {
+  grid-area:2 / 1 / 3 / -1;
+  width:100%;
+  min-width:0;
+  margin:0;
+ }
+ .method-page .example-visual .animation-time {
+  min-width:0;
+  justify-self:end;
+  text-align:end;
+ }
+ .method-page .example-visual .animation-panel>img { aspect-ratio:760/450; }
+ .method-page .example-content:has(>.example-visual) .example-code:not([data-code-expanded]) pre {
+  max-height:clamp(20rem, calc(26cqw + 8rem), min(32rem, 60vh));
+ }
+ .method-page .example-content:has(>.example-visual) .matlab-line::before {
+  inline-size:5ch;
+  padding-inline:.6ch;
+  margin-inline-end:1.25ch;
+ }
 }
 .result-animation { background:white; border:1px solid #dee2e6; border-radius:3px; padding:12px; }
 .result-animation.animation-compact { border:0; padding:0; }
