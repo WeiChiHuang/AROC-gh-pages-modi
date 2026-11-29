@@ -52,7 +52,31 @@ async function copyCode(text) {
   return copyWithSelection(text);
 }
 
+function enableCodeExpansion(example, pre) {
+  const button = example.querySelector('button.expand-matlab-code');
+  if (!pre || !button) return;
+
+  const updateVisibility = () => {
+    button.hidden = !example.hasAttribute('data-code-expanded') && pre.scrollHeight <= pre.clientHeight + 1;
+  };
+  button.addEventListener('click', () => {
+    const expanded = !example.hasAttribute('data-code-expanded');
+    example.toggleAttribute('data-code-expanded', expanded);
+    button.setAttribute('aria-expanded', String(expanded));
+    button.textContent = expanded ? 'Collapse code' : 'Expand code';
+    updateVisibility();
+    button.focus({preventScroll: true});
+  });
+  updateVisibility();
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(updateVisibility).observe(pre);
+  } else {
+    window.addEventListener('resize', updateVisibility);
+  }
+}
+
 document.querySelectorAll('.example-code').forEach(example => {
+  enableCodeExpansion(example, example.querySelector('pre'));
   const code = example.querySelector('pre > code');
   const button = example.querySelector('button.copy-matlab-code');
   const status = example.querySelector('.copy-status');

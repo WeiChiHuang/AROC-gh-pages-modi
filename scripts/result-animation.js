@@ -2,6 +2,22 @@
 (() => {
   const ns='http://www.w3.org/2000/svg';
   const svgNode=(tag,attrs={})=>{const n=document.createElementNS(ns,tag); for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v); return n;};
+  // Saved samples and reachable sets are ordered by time.
+  function countThroughTime(entries, time) {
+    let first = 0;
+    let last = entries.length;
+    while (first < last) {
+      const middle = Math.floor((first + last) / 2);
+      if (entries[middle].time <= time + 1e-9) first = middle + 1;
+      else last = middle;
+    }
+    return first;
+  }
+  function markEnvelope(envelope, active) {
+    envelope.setAttribute('fill-opacity', active ? '.25' : '.025');
+    envelope.setAttribute('stroke-opacity', active ? '1' : '.12');
+    envelope.setAttribute('stroke-width', active ? '1.8' : '.6');
+  }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.result-animation').forEach(host=>{
     const poster=host.querySelector('img');
@@ -19,6 +35,11 @@
     for(const rate of [.5,1,2]){const option=document.createElement('option'); option.value=rate;option.textContent=rate+'×';option.selected=rate===1;speed.append(option);}
     const output=document.createElement('output'); output.className='animation-time';
     output.setAttribute('aria-live','off');
+    function showTime(label) {
+      if (output.textContent === label) return;
+      output.textContent = label;
+      seek.setAttribute('aria-valuetext', label);
+    }
     const loop=document.createElement('input');loop.type='checkbox';loop.checked=true;loop.setAttribute('aria-label','Loop animation');
     const loopLabel=document.createElement('label');loopLabel.className='animation-loop';loopLabel.append(loop,document.createTextNode('Loop'));
     controls.append(play);
@@ -54,7 +75,15 @@
         const heading=document.createElement('p');heading.className='animation-caption';heading.textContent=data.title;
         if(data.frames){
           const image=document.createElement('img');image.alt=data.title+' — recorded snapshot';panel.append(image);
-          draw=p=>{const i=Math.min(data.frames.length-1,Math.floor(p*data.frames.length));image.src=new URL(data.frames[i],new URL(url,location.href)).href;output.textContent=`t = ${data.times[i].toFixed(2)} s · snapshot ${i+1}/${data.frames.length}`;};
+          const frameBase = new URL(url, location.href);
+          let frameIndex = -1;
+          draw = p => {
+            const index = Math.min(data.frames.length - 1, Math.floor(p * data.frames.length));
+            if (index === frameIndex) return;
+            frameIndex = index;
+            image.src = new URL(data.frames[index], frameBase).href;
+            showTime(`t = ${data.times[index].toFixed(2)} s · snapshot ${index + 1}/${data.frames.length}`);
+          };
         }else{
           const svg=svgNode('svg',{viewBox:'0 0 760 450',role:'img','aria-label':data.title});
           const [xmin,xmax,ymin,ymax]=data.bounds;
@@ -70,17 +99,55 @@
           const xlabel=svgNode('text',{x:405,y:442,'text-anchor':'middle'});xlabel.textContent=data.xLabel;
           const ylabel=svgNode('text',{x:24,y:212,transform:'rotate(-90 24 212)','text-anchor':'middle'});ylabel.textContent=data.yLabel;svg.append(xlabel,ylabel);
           for(const shape of data.staticSets||[])svg.append(svgNode('polygon',{points:points(shape.points),fill:shape.color||'#91c58b','fill-opacity':'.2',stroke:shape.color||'#43814b','stroke-width':1.2}));
-          const envelopes=(data.sets||[]).map(shape=>{const n=svgNode('polygon',{points:points(shape.points),fill:shape.color||'#397cce','fill-opacity':'.025',stroke:shape.color||'#397cce','stroke-opacity':'.12','stroke-width':.6});svg.append(n);return n;});
-          const traces=(data.series||[]).map((series,index)=>{const line=svgNode('polyline',{fill:'none',stroke:series.color||'#c64b29','stroke-width':index?1.2:2,'stroke-opacity':index?.45:1,'vector-effect':'non-scaling-stroke'});const dot=svgNode('circle',{r:index?2:4,fill:series.color||'#c64b29'});svg.append(line,dot);return {line,dot,series};});
+          const sets = data.sets || [];
+          const envelopes = sets.map(shape => {
+            const polygon = svgNode('polygon', {
+              points: points(shape.points), fill: shape.color || '#397cce', stroke: shape.color || '#397cce'
+            });
+            markEnvelope(polygon, false);
+            svg.append(polygon);
+            return polygon;
+          });
+          const traces = (data.series || []).map((series, index) => {
+            const color = series.color || '#c64b29';
+            const line = svgNode('polyline', {
+              fill: 'none', stroke: color, 'stroke-width': index ? 1.2 : 2,
+              'stroke-opacity': index ? .45 : 1, 'vector-effect': 'non-scaling-stroke'
+            });
+            const dot = svgNode('circle', {r: index ? 2 : 4, fill: color});
+            svg.append(line, dot);
+            const samples = series.samples.map(([time, x, y]) => ({time, x: X(x), y: Y(y)}));
+            const pointStrings = samples.map(({x, y}) => `${x},${y}`);
+            return {line, dot, samples, pointStrings, shown: -1};
+          });
+          let activeEnvelope = -1;
           panel.append(svg);
-          draw=p=>{
-            const sequenceIndex=Math.min(data.times.length-1,Math.floor(p*data.times.length));
-            const t=data.timeKind==='sequence'?data.times[sequenceIndex]:data.times[0]+p*(data.times.at(-1)-data.times[0]);
-            let active=-1;for(let i=0;i<(data.sets||[]).length;i++)if(data.sets[i].time<=t+1e-9)active=i;
-            envelopes.forEach((n,i)=>{n.setAttribute('fill-opacity',i===active?'.25':'.025');n.setAttribute('stroke-opacity',i===active?'1':'.12');n.setAttribute('stroke-width',i===active?'1.8':'.6');});
-            for(const {line,dot,series} of traces){const pts=series.samples.filter(q=>q[0]<=t+1e-9);line.setAttribute('points',points(pts.map(q=>q.slice(1))));dot.setAttribute('visibility',pts.length?'visible':'hidden');if(pts.length){dot.setAttribute('cx',X(pts.at(-1)[1]));dot.setAttribute('cy',Y(pts.at(-1)[2]));}}
-            output.textContent=data.timeKind==='sequence'?(data.stepLabels?.[sequenceIndex]||`Set ${sequenceIndex+1}/${data.times.length}`):`t = ${t.toFixed(2)} s`;
-            seek.setAttribute('aria-valuetext',output.textContent);
+          draw = p => {
+            const sequenceIndex = Math.min(data.times.length - 1, Math.floor(p * data.times.length));
+            const t = data.timeKind === 'sequence'
+              ? data.times[sequenceIndex]
+              : data.times[0] + p * (data.times.at(-1) - data.times[0]);
+            const nextEnvelope = countThroughTime(sets, t) - 1;
+            if (nextEnvelope !== activeEnvelope) {
+              if (activeEnvelope >= 0) markEnvelope(envelopes[activeEnvelope], false);
+              if (nextEnvelope >= 0) markEnvelope(envelopes[nextEnvelope], true);
+              activeEnvelope = nextEnvelope;
+            }
+            for (const trace of traces) {
+              const count = countThroughTime(trace.samples, t);
+              if (count === trace.shown) continue;
+              trace.shown = count;
+              trace.line.setAttribute('points', trace.pointStrings.slice(0, count).join(' '));
+              trace.dot.setAttribute('visibility', count ? 'visible' : 'hidden');
+              if (count) {
+                const {x, y} = trace.samples[count - 1];
+                trace.dot.setAttribute('cx', x);
+                trace.dot.setAttribute('cy', y);
+              }
+            }
+            showTime(data.timeKind === 'sequence'
+              ? (data.stepLabels?.[sequenceIndex] || `Set ${sequenceIndex + 1}/${data.times.length}`)
+              : `t = ${t.toFixed(2)} s`);
           };
         }
         const legend=document.createElement('div');legend.className='animation-legend';

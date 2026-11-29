@@ -59,7 +59,9 @@ the relevant method page. The homepage previews have a play/pause button.
 Method page players also provide reset, seek, speed, and loop controls.
 Playback pauses outside the viewport or in a hidden tab. Visitors who request
 reduced motion can start playback manually. Each player has a static MATLAB
-plot as a fallback.
+plot as a fallback. Match the plot's state projection and controller variant
+to the animation. On a method page with multiple examples, add each example
+to the page index in the same order as the sections.
 
 Keep source data in `data/animations/<case-id>.json`. Include actual simulation
 timestamps, projection dimensions, axis units, geometry notes, and the source

@@ -13,6 +13,9 @@ a { color:#0d6efd; } a:hover { color:#0a58ca; }
 .navbar .collapsing { transition:none!important; }
 .navbar-brand { width:25px; }
 .nav-link .bi { margin-right:4px; }
+.skip-link { position:fixed; top:8px; left:8px; z-index:1100; padding:8px 14px; transform:translateY(calc(-100% - 12px)); background:#fff; color:#0a58ca; border-radius:3px; }
+.skip-link:focus { transform:none; }
+main[tabindex="-1"]:focus { outline:0; }
 .hero { max-width:none; margin:8px 0 42px; text-align:center; }
 .hero-logo { width:360px; max-width:80%; margin:0 auto 10px; }
 .hero h1 { font:400 16px/1.5 var(--bs-body-font-family); margin:0 auto; }
@@ -27,7 +30,8 @@ main>.site-features { padding:0; margin-bottom:0; }
 .feature-row figure>img { display:block; width:100%; height:auto; }
 main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .home-section h2,.method-example h2 { margin-bottom:14px; }
-#get-started pre { max-width:50rem; margin-bottom:0; }
+#get-started .setup-code { max-width:46rem; margin:20px 0 16px; }
+#get-started pre { padding-inline-start:16px; }
 #get-started li+li { margin-top:6px; }
 .featured-examples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; margin:24px 0; }
 .featured-example { display:flex; flex-direction:column; border-top:1px solid #dee2e6; padding-top:16px; min-width:0; }
@@ -38,7 +42,10 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .example-resources,.example-index .list-inline { display:flex; flex-wrap:wrap; gap:8px 20px; }
 .example-resources { margin:26px 0 0; }
 .example-resources .list-inline-item,.example-index .list-inline-item { margin-right:0; }
-.example-index { margin:22px 0; }
+.example-index { margin:22px 0; padding:12px 0; border-block:1px solid #dee2e6; }
+.example-index-label { margin:0 0 8px; color:#343a40; font-weight:600; }
+.method-trail { margin-bottom:18px; font-size:.875rem; }
+.method-trail .breadcrumb { margin:0; row-gap:4px; }
 .method-intro { max-width:58rem; }
 .method-intro-layout { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:40px; align-items:center; }
 .method-illustration { text-align:center; min-width:0; }
@@ -50,12 +57,14 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .example-code-toolbar { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; margin-bottom:8px; }
 .example-code-toolbar h3 { font-size:1.125rem; margin:0; }
 .example-code-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; }
-.copy-matlab-code { min-inline-size:6.25rem; min-height:36px; }
-.copy-matlab-code[hidden] { display:none; }
+.copy-matlab-code,.expand-matlab-code { min-height:36px; }
+.copy-matlab-code { min-inline-size:6.25rem; }
+.copy-matlab-code[hidden],.expand-matlab-code[hidden] { display:none; }
 .copy-status:not([data-state="error"]) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .copy-status[data-state="error"] { display:block; color:#8a2626; font-size:.875rem; margin-bottom:8px; }
 .example-source { font-size:.875rem; margin:0; }
 .example-code pre { max-height:27rem; margin:0; padding:14px 16px 14px 0; font-size:.875rem; line-height:1.5; tab-size:4; }
+.example-code[data-code-expanded] pre { max-height:none; }
 .example-code .matlab-line::before {
  content:attr(data-line);
  content:attr(data-line) / "";
@@ -114,7 +123,9 @@ mjx-container.MathJax { display:inline-block!important; max-width:100%; overflow
  .method-page h1 { font-size:1.8rem; }
  .result-animation { padding:8px; }
  .animation-controls button,.animation-controls select { min-height:42px; }
- .copy-matlab-code { min-height:42px; }
+ .copy-matlab-code,.expand-matlab-code,.example-source a { min-height:42px; }
+ .example-source a { display:inline-flex; align-items:center; }
+ .example-index .list-inline a { display:inline-flex; min-height:40px; align-items:center; }
  .animation-loop { min-height:42px; }
  .animation-controls input[type=range] { min-height:32px; margin:0; }
  .animation-legend { font-size:.75rem; }

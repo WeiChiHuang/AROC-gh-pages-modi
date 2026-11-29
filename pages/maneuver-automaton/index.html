@@ -22,24 +22,32 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=fe6dbff961" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=aaf8ece886" rel="stylesheet"/></head>
 <body>
-<nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
+<a class="skip-link" href="#maneuver-automaton">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
 <button aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarToggler" data-bs-toggle="collapse" type="button"><span class="navbar-toggler-icon"></span></button>
-<div class="collapse navbar-collapse" id="navbarToggler"><ul class="navbar-nav me-auto"><li class="nav-item dropdown"><a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Features</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="../../index.html#motion-primitive-based-control">Motion Primitive Based Control</a></li><li><a class="dropdown-item" href="../../index.html#model-predictive-control">Model Predictive Control</a></li><li><a class="dropdown-item" href="../../index.html#motion-planning">Motion Planning</a></li><li><a class="dropdown-item" href="../../index.html#safe-terminal-regions">Safe Terminal Regions</a></li><li><a class="dropdown-item" href="../../index.html#conformant-synthesis">Conformant Synthesis</a></li></ul></li>
+<div class="collapse navbar-collapse" id="navbarToggler"><ul class="navbar-nav me-auto"><li class="nav-item dropdown"><a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Features</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="../../index.html#features">Features overview</a></li><li><hr class="dropdown-divider"/></li><li><a class="dropdown-item" href="../../pages/motion-primitive-based-control/index.html">Motion Primitive Based Control</a></li><li><a class="dropdown-item" href="../../pages/model-predictive-control/index.html">Model Predictive Control</a></li><li><a class="dropdown-item" href="../../pages/motion-planning/index.html">Motion Planning</a></li><li><a class="dropdown-item" href="../../pages/safe-terminal-regions/index.html">Safe Terminal Regions</a></li><li><a class="dropdown-item" href="../../pages/conformant-synthesis/index.html">Conformant Synthesis</a></li></ul></li>
 <li class="nav-item"><a class="nav-link" href="../../index.html#get-started">Get Started</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#examples">Examples</a></li><li class="nav-item"><a class="nav-link" href="../../index.html#contact">Contact</a></li></ul>
 <ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="https://github.com/TUMcps/AROC"><i aria-hidden="true" class="bi bi-github"></i>GitHub</a></li><li class="nav-item"><a class="nav-link" href="../../manual/index.html"><i aria-hidden="true" class="bi bi-file-earmark-text-fill"></i>Manual</a></li><li class="nav-item"><a class="nav-link" href="../../pages/publications/index.html"><i aria-hidden="true" class="bi bi-journal-text"></i>Publications</a></li><li class="nav-item"><a class="nav-link" href="../../pages/archive/index.html"><i aria-hidden="true" class="bi bi-archive-fill"></i>Archive</a></li></ul></div></div></nav>
-<main class="container method-page" id="maneuver-automaton">
+<main class="container method-page" id="maneuver-automaton" tabindex="-1"><nav aria-label="Breadcrumb" class="method-trail"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../index.html#features">Features</a></li><li class="breadcrumb-item"><a href="../motion-planning/index.html">Motion Planning</a></li><li aria-current="page" class="breadcrumb-item active">Maneuver Automaton</li></ol></nav>
 <div class="method-intro">
 <div class="feature-intro">
 <h1>Maneuver Automaton</h1>
 <p>Represent compatible motion primitives as a graph and search for a sequence that solves a planning problem. Primitives store controller and occupancy information, allowing the planner to check transitions and avoid obstacles.</p>
-<p><a href="../motion-planning/index.html">Motion planning</a></p><p>See the <a href="../../manual/index.html">AROC manual</a> for the method and its options.</p></div>
-</div><section aria-labelledby="example-title" class="method-example" id="animation">
+<p>See the <a href="../../manual/index.html">AROC manual</a> for the method and its options.</p></div>
+</div>
+<nav aria-labelledby="example-index-title" class="example-index">
+<p class="example-index-label" id="example-index-title">Examples on this page</p>
+<ul class="list-inline mb-0">
+<li class="list-inline-item"><a href="#animation">Car planning</a></li>
+<li class="list-inline-item"><a href="#truck-example">Truck</a></li>
+</ul>
+</nav>
+<section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Car planning example</h2>
 <p>This example constructs a maneuver automaton and uses it to plan a route for a car.</p>
-<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_maneuverAutomaton_car1.json?v=f40fe0c67a42"><img alt="Car planning example" loading="lazy" src="../../data/results/full-suite/example_maneuverAutomaton_car1/website-figure.png?v=0e4cab42b049"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_maneuverAutomaton_car1.m" href="../../data/results/full-suite/example_maneuverAutomaton_car1/source.m?v=a6ef4420768e">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This example demonstrate how a Maneuver Automaton can be constructed and</span></span>
+<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_maneuverAutomaton_car1.json?v=f40fe0c67a42"><img alt="Car planning example" loading="lazy" src="../../data/results/full-suite/example_maneuverAutomaton_car1/website-figure.png?v=0e4cab42b049"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><button aria-controls="matlab-code-animation" aria-expanded="false" class="btn btn-sm btn-outline-secondary expand-matlab-code" hidden="" type="button">Expand code</button><p class="example-source"><a download="example_maneuverAutomaton_car1.m" href="../../data/results/full-suite/example_maneuverAutomaton_car1/source.m?v=a6ef4420768e">Download .m</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" id="matlab-code-animation" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This example demonstrate how a Maneuver Automaton can be constructed and</span></span>
 <span class="matlab-line" data-line="2"><span class="matlab-comment">% applied to solve an online control task for an autonomous car.</span></span>
 <span class="matlab-line" data-line="3"></span>
 <span class="matlab-line" data-line="4"></span>
@@ -157,11 +165,11 @@
 <!-- Stirred Tank Reactor Section -->
 <!-- ID for navigation reference -->
 <hr/>
-<div class="method-example">
+<section aria-labelledby="truck-example-title" class="method-example" id="truck-example">
 <div class="col-12">
 <!-- Section title -->
 <div class="col-12">
-<h2>Truck example</h2><div class="example-content"><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_maneuverAutomaton_truck.m" href="../../data/examples/example_maneuverAutomaton_truck.m?v=0412fd7c66a5" title="Download MATLAB source (.m)">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This example demonstrate how a Maneuver Automaton can be constructed and</span></span>
+<h2 id="truck-example-title">Truck example</h2><div class="example-content"><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><button aria-controls="matlab-code-truck-example" aria-expanded="false" class="btn btn-sm btn-outline-secondary expand-matlab-code" hidden="" type="button">Expand code</button><p class="example-source"><a download="example_maneuverAutomaton_truck.m" href="../../data/examples/example_maneuverAutomaton_truck.m?v=0412fd7c66a5" title="Download MATLAB source (.m)">Download .m</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" id="matlab-code-truck-example" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This example demonstrate how a Maneuver Automaton can be constructed and</span></span>
 <span class="matlab-line" data-line="2"><span class="matlab-comment">% applied to solve an online control task for an autonomous truck.</span></span>
 <span class="matlab-line" data-line="3"></span>
 <span class="matlab-line" data-line="4"></span>
@@ -267,7 +275,7 @@
 <span class="matlab-line" data-line="104"><span class="matlab-keyword">end</span></span></code></pre></div></div>
 </div>
 </div>
-</div>
+</section>
 <!-- footer -->
 <footer class="site-footer"><p>AROC · Technische Universität München</p><p>Website by Niklas Kochdumper, Yongkuan Zhang, and Wei-Chi Huang. Original template: <a href="https://www.os-templates.com/">OS Templates</a>.</p><a href="https://www.tum.de/en/">Technische Universität München</a></footer>
 </main>
@@ -281,5 +289,5 @@
 <!--        }, 20);-->
 <!--    }, 5500);-->
 <!--</script>-->
-<script src="../../scripts/site.js?v=16232232cc"></script><script defer="" src="../../scripts/result-animation.js?v=66b77da59b"></script></body>
+<script src="../../scripts/site.js?v=07e780f217"></script><script defer="" src="../../scripts/result-animation.js?v=c158bb6b36"></script></body>
 </html>
