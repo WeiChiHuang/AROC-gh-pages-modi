@@ -21,6 +21,7 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.result-animation').forEach(host=>{
     const poster=host.querySelector('img');
+    const plotContainer=host.querySelector('.feature-animation-link')||host;
     const autoplay=host.dataset.autoplay==='true';
     const preview=host.dataset.preview==='true';
     let frame, playing=false, visible=false, progress=0, origin=0, start=0, loopDeadline=0, ready=false, loading=false;
@@ -168,7 +169,10 @@
         const legend=document.createElement('div');legend.className='animation-legend';
         for(const item of data.legend||[]){const label=document.createElement('span');const swatch=document.createElement('i');swatch.style.background=item.color;label.append(swatch,document.createTextNode(item.label));legend.append(label);}
         paint(0);
-        host.append(heading,controls,panel,legend);if(poster)poster.hidden=true;host.dataset.state='ready';host.setAttribute('aria-busy','false');ready=true;play.disabled=false;seek.disabled=false;reset.disabled=false;
+        host.append(heading,controls);
+        plotContainer.append(panel);
+        host.append(legend);
+        if(poster)poster.hidden=true;host.dataset.state='ready';host.setAttribute('aria-busy','false');ready=true;play.disabled=false;seek.disabled=false;reset.disabled=false;
         host.dispatchEvent(new CustomEvent('animationready',{detail:{caseId:data.caseId}}));
         syncPlayback();
       }catch(error){
