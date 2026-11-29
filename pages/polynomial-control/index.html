@@ -22,7 +22,7 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=75d8827ae6" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=2704a7230e" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -39,10 +39,43 @@
 </div><section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Car control with a polynomial controller</h2>
 <p>This example uses a polynomial control law to steer a car through a motion primitive.</p>
-<p class="example-source"><a download="example_polyContr_car.m" href="../../data/results/full-suite/example_polyContr_car/source.m?v=f10f90ab4a1a">Download MATLAB script</a></p>
-<div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_polyContr_car.json?v=b5779b76cb25"><img alt="Car control with a polynomial controller" loading="lazy" src="../../data/results/full-suite/example_polyContr_car/figure-01.png?v=43f74ed37a65"/></div><details class="source-disclosure"><summary>View MATLAB code</summary><div class="position-relative">
-<iframe class="code code-lg" loading="lazy" src="../../data/examples/example_polyContr_car.html" title="MATLAB code for car control with a polynomial controller"></iframe>
-</div></details></section>
+<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_polyContr_car.json?v=b5779b76cb25"><img alt="Car control with a polynomial controller" loading="lazy" src="../../data/results/full-suite/example_polyContr_car/figure-01.png?v=43f74ed37a65"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><p class="example-source"><a download="example_polyContr_car.m" href="../../data/results/full-suite/example_polyContr_car/source.m?v=f10f90ab4a1a">Download MATLAB script</a></p></div><pre aria-label="MATLAB source code" tabindex="0"><code>% This script demonstrates the controller synthesis algorithm using a
+% polynomial control law on the turn right maneuver of a car
+
+% load benchmark parameters
+Param = param_car();
+
+% define algorithm options
+Opts = [];
+
+Opts.N = 5;                 % number of time steps
+Opts.Ninter = 5;            % number of intermediate time steps
+Opts.ctrlOrder = 1;         % polynomial order of the controller
+Opts.Q = diag([1,2,1,1]);   % state weighting matrix
+
+clock = tic;
+[objContr,res] = polynomialControl('car',Param,Opts);
+tComp = toc(clock);
+
+disp([newline,'Computation time: ',num2str(tComp),'s']);
+
+% simulation&#32;
+[resSim,~,~] = simulateRandom(objContr);
+
+% visualization
+figure; hold on; box on
+plotReach(res,[1,2],[.7 .7 .7]);
+plotReachTimePoint(res,[1,2],'b');
+plot(Param.R0,[1,2],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[1,2],'k');
+xlabel('v'); ylabel('\phi');
+
+figure; hold on; box on
+plotReach(res,[3,4],[.7 .7 .7]);
+plotReachTimePoint(res,[3,4],'b');
+plot(Param.R0,[3,4],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[3,4],'k');
+xlabel('x'); ylabel('y');</code></pre></div></div></section>
 <!-- Stirred Tank Reactor Section -->
 <!-- ID for navigation reference -->
 <hr/>

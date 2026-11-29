@@ -22,7 +22,7 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=75d8827ae6" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=2704a7230e" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -39,8 +39,45 @@
 </div><section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Car control in generator space</h2>
 <p>This example uses a zonotope-based control law for a car maneuver.</p>
-<p class="example-source"><a download="example_genSpaceContr_car.m" href="../../data/results/full-suite/example_genSpaceContr_car/source.m?v=ac8b0289f177">Download MATLAB script</a></p>
-<div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_genSpaceContr_car.json?v=7ae730a727fc"><img alt="Car control in generator space" loading="lazy" src="../../data/results/full-suite/example_genSpaceContr_car/figure-01.png?v=d70195451feb"/></div></section>
+<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_genSpaceContr_car.json?v=7ae730a727fc"><img alt="Car control in generator space" loading="lazy" src="../../data/results/full-suite/example_genSpaceContr_car/figure-01.png?v=d70195451feb"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><p class="example-source"><a download="example_genSpaceContr_car.m" href="../../data/results/full-suite/example_genSpaceContr_car/source.m?v=ac8b0289f177">Download MATLAB script</a></p></div><pre aria-label="MATLAB source code" tabindex="0"><code>% This script demonstrates the controller synthesis algorithm that is based
+% on optimal control in generator space on the turn right maneuver of a car
+
+% load benchmark parameters
+Param = param_car();
+
+% define algorithm options
+Opts = [];
+
+Opts.N = 5;                                                         % number of time steps
+Opts.Ninter = 5;                                                    % number of intermediate time steps
+Opts.extHorizon.active = 1;                                         % use extended optimization horizon
+Opts.extHorizon.horizon = 5;                                        % time steps for ext. horizon
+Opts.extHorizon.weightingFunction = extendedHorizonWeights.fall;    % weighting function for ext. horizon&#32;&#32;&#32;
+
+% controller synthesis
+clock = tic;
+[objContr,res] = generatorSpaceControl('car',Param, Opts);
+tComp = toc(clock);
+
+disp([newline,'Computation time: ',num2str(tComp),'s']);
+
+% simulation&#32;
+[resSim,~,~] = simulateRandom(objContr);
+
+% visualization
+figure; hold on; box on
+plotReach(res,[1,2],[.7 .7 .7]);
+plotReachTimePoint(res,[1,2],'b');
+plot(Param.R0,[1,2],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[1,2],'k');
+xlabel('v'); ylabel('\phi');
+
+figure; hold on; box on
+plotReach(res,[3,4],[.7 .7 .7]);
+plotReachTimePoint(res,[3,4],'b');
+plot(Param.R0,[3,4],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[3,4],'k');
+xlabel('x'); ylabel('y');</code></pre></div></div></section>
 <!-- Stirred Tank Reactor Section -->
 <!-- ID for navigation reference -->
 <hr/>
@@ -48,9 +85,60 @@
 <div class="col-12">
 <!-- Section title -->
 <div class="col-12">
-<p class="example-source"><a download="" href="../../data/examples/example_genSpaceContr_ship.m" title="Download MATLAB source (.m)">Download MATLAB script</a></p><h2>Ship example</h2><details class="source-disclosure"><summary>View MATLAB code</summary><div class="position-relative">
-<iframe class="code code-lg" loading="lazy" src="../../data/examples/example_genSpaceContr_ship.html" title="MATLAB code for ship example"></iframe>
-</div></details>
+<h2>Ship example</h2><div class="example-content"><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><p class="example-source"><a download="example_genSpaceContr_ship.m" href="../../data/examples/example_genSpaceContr_ship.m?v=e69f8eeca567" title="Download MATLAB source (.m)">Download MATLAB script</a></p></div><pre aria-label="MATLAB source code" tabindex="0"><code>% This script demonstrates the controller synthesis algorithm that is based
+% on optimal control in generator space on the turn left maneuver of a
+% ship
+
+% load benchmark parameters
+Param = param_ship();
+
+% define algorithm options
+Opts = [];
+
+Opts.N = 1;                               % number of time steps
+Opts.Ninter = 35;                         % number of intermediate steps
+Opts.reachSteps = 30;                     % number of reachability steps
+Opts.Q = diag([1,1,110,10,10,20]);        % state weighting matrix
+Opts.R = 0*eye(3);                        % input weighting matrix
+Opts.refTraj.Q = diag([1 1 100 50 1 1]);  % state weighting mat. (ref traj)
+Opts.cora.alg = 'poly';                   % reachability algorithm
+Opts.cora.tensorOrder = 3;                % tensor order for reachability
+
+% controller synthesis
+clock = tic;
+[objContr,res] = generatorSpaceControl('ship',Param, Opts);
+tComp = toc(clock);
+
+disp([newline,'Computation time: ',num2str(tComp),'s']);
+
+% simulation&#32;
+[resSim,~,~] = simulateRandom(objContr);
+
+% animation
+speedUp = 5;
+animate(resSim,'ship',[],[],[],speedUp);
+
+% visualization
+figure; hold on; box on
+plotReach(res,[1,2],[.7 .7 .7]);
+plotReachTimePoint(res,[1,2],'b');
+plot(Param.R0,[1,2],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[1,2],'k');
+xlabel('x'); ylabel('y');
+
+figure; hold on; box on
+plotReach(res,[3,6],[.7 .7 .7]);
+plotReachTimePoint(res,[3,6],'b');
+plot(Param.R0,[3,6],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[3,6],'k');
+xlabel('\phi'); ylabel('v_\phi');
+
+figure; hold on; box on
+plotReach(res,[4,5],[.7 .7 .7]);
+plotReachTimePoint(res,[4,5],'b');
+plot(Param.R0,[4,5],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[4,5],'k');
+xlabel('v_x'); ylabel('v_y');</code></pre></div></div>
 </div>
 </div>
 </div>

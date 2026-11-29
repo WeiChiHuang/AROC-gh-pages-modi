@@ -22,7 +22,7 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=75d8827ae6" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=2704a7230e" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -39,10 +39,50 @@
 </div><section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Double-integrator example</h2>
 <p>The controller steers a double integrator toward its terminal region. The axes show position and velocity.</p>
-<p class="example-source"><a download="example_linSysMPC_doubleIntegrator.m" href="../../data/results/full-suite/example_linSysMPC_doubleIntegrator/source.m?v=eb1f957b3311">Download MATLAB script</a></p>
-<div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_linSysMPC_doubleIntegrator.json?v=38ab300f8bb3"><img alt="Double-integrator example" loading="lazy" src="../../data/results/full-suite/example_linSysMPC_doubleIntegrator/figure-01.png?v=651da14f2ae1"/></div><details class="source-disclosure"><summary>View MATLAB code</summary><div class="position-relative">
-<iframe class="code code-lg" loading="lazy" src="../../data/examples/example_linSysMPC_doubleIntegrator.html" title="MATLAB code for double-integrator example"></iframe>
-</div></details></section>
+<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_linSysMPC_doubleIntegrator.json?v=38ab300f8bb3"><img alt="Double-integrator example" loading="lazy" src="../../data/results/full-suite/example_linSysMPC_doubleIntegrator/figure-01.png?v=651da14f2ae1"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><p class="example-source"><a download="example_linSysMPC_doubleIntegrator.m" href="../../data/results/full-suite/example_linSysMPC_doubleIntegrator/source.m?v=eb1f957b3311">Download MATLAB script</a></p></div><pre aria-label="MATLAB source code" tabindex="0"><code>% This script demonstrates linear model predictive control for the
+% double integrator benchmark
+
+% load system parameter
+ParamTerm = param_doubleIntegrator();
+ParamTerm = rmfield(ParamTerm,'R0');
+
+Param = ParamTerm;
+Param.xf = zeros(2,1);
+Param.x0 = [3;-3];
+
+% compute terminal region
+OptsTerm = [];
+OptsTerm.Tdomain = interval(-ones(2,1),ones(2,1));
+OptsTerm.timeStep = 0.1;
+OptsTerm.N = 30;
+OptsTerm.Q = eye(2);
+OptsTerm.R = eye(1);
+OptsTerm.terminalRegionType = 'fixed';
+OptsTerm.terminalRegionSet = 'zonotope';
+OptsTerm.genMethod = 'spherical';
+OptsTerm.nGenerators = 10;
+
+T = computeTerminalRegion('doubleIntegrator','linSys', ...
+                                                    ParamTerm,OptsTerm);
+
+% controller settings
+Opts = [];
+Opts.termReg = T;           % terminal region&#32;
+Opts.tOpt = 8;              % prediction horizon
+Opts.N = 40;                % number of time steps
+Opts.realTime = true;       % require that computations run in real time
+
+% model predictive control
+res = linSysMPC('doubleIntegrator',Param,Opts);
+
+% visualization
+figure; hold on; box on
+plot(Opts.termReg.set,[1,2],'FaceColor',[100 182 100]./255,...
+     'EdgeColor','none','FaceAlpha',0.8);
+plotReach(res,[1,2],[.7 .7 .7]);
+plotReachTimePoint(res,[1,2],'b');
+plotSimulation(res,[1,2],'r');
+xlabel('x_1'); ylabel('x_2');</code></pre></div></div></section>
 <!-- Stirred Tank Reactor Section -->
 <!-- ID for navigation reference -->
 <hr/>

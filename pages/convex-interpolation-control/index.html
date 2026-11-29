@@ -22,7 +22,7 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=75d8827ae6" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=2704a7230e" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -39,8 +39,86 @@
 </div><section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Car control with convex interpolation</h2>
 <p>The interpolated controller generates inputs for a car maneuver. The plot shows the reachable sets and sample trajectories.</p>
-<p class="example-source"><a download="example_convInterContr_car.m" href="../../data/results/full-suite/example_convInterContr_car/source.m?v=f2f9af1c15e2">Download MATLAB script</a></p>
-<div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_convInterContr_car.json?v=57b090f69802"><img alt="Car control with convex interpolation" loading="lazy" src="../../data/results/full-suite/example_convInterContr_car/figure-01.png?v=05236bd6ec99"/></div></section>
+<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_convInterContr_car.json?v=57b090f69802"><img alt="Car control with convex interpolation" loading="lazy" src="../../data/results/full-suite/example_convInterContr_car/figure-01.png?v=05236bd6ec99"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><p class="example-source"><a download="example_convInterContr_car.m" href="../../data/results/full-suite/example_convInterContr_car/source.m?v=f2f9af1c15e2">Download MATLAB script</a></p></div><pre aria-label="MATLAB source code" tabindex="0"><code>% This script demonstrates the differences between the exact control law&#32;
+% and the linear approximation for the turn right maneuver of the car
+% benchmark
+
+% load benchmark parameter
+Param = param_car();
+
+
+%% EXACT CONTROLLER
+
+% define algorithm options
+Opts = [];
+
+Opts.Q = diag([2,5,1,1]);             % state weighting matrix
+Opts.R = diag([0;0]);                 % input weighting matrix
+Opts.refTraj.Q = 10*eye(4);           % state weighting matrix (ref. traj.)
+Opts.refTraj.R = 1/10*eye(2);         % input weighting matrix (ref. traj.)
+Opts.controller = 'exact';            % controller
+
+% controller synthesis
+clock = tic;
+[objContrExact,resExact] = convexInterpolationControl('car',Param,Opts);
+tComp = toc(clock);
+
+disp([newline,'Computation time (exact controller): ', ...
+      num2str(tComp),'s', newline]);
+
+% simulation&#32;
+[resSim,~,~] = simulateRandom(objContrExact);
+
+% visualization
+figure; hold on; box on
+plotReach(resExact,[1,2],[.7 .7 .7]);
+plotReachTimePoint(resExact,[1,2],'b');
+plot(Param.R0,[1,2],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[1,2],'k');
+xlabel('v'); ylabel('\phi');
+title('Exact Controller');
+
+figure; hold on; box on
+plotReach(resExact,[3,4],[.7 .7 .7]);
+plotReachTimePoint(resExact,[3,4],'b');
+plot(Param.R0,[3,4],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[3,4],'k');
+xlabel('x'); ylabel('y');
+title('Exact Controller');
+
+%% LINEAR CONTROLLER
+
+% adapt algorithm options
+Opts.controller = 'linear';
+
+% controller synthesis
+clock = tic;
+[objContrLin,resLin] = convexInterpolationControl('car',Param,Opts);
+tComp = toc(clock);
+
+disp([newline,'Computation time (linear controller): ', ...
+      num2str(tComp),'s']);
+
+% simulation&#32;
+[resSim,~,~] = simulateRandom(objContrLin);
+
+% visualization
+figure; hold on; box on
+plotReach(resLin,[1,2],[.7 .7 .7]);
+plotReachTimePoint(resLin,[1,2],'r');
+plot(Param.R0,[1,2],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[1,2],'k');
+xlabel('v'); ylabel('\phi');
+title('Linear Controller');
+
+figure; hold on; box on
+plotReach(resLin,[3,4],[.7 .7 .7]);
+plotReachTimePoint(resLin,[3,4],'r');
+plot(Param.R0,[3,4],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[3,4],'k');
+xlabel('x'); ylabel('y');
+title('Linear Controller');
+</code></pre></div></div></section>
 <!-- Stirred Tank Reactor Section -->
 <!-- ID for navigation reference -->
 <hr/>
@@ -48,9 +126,97 @@
 <div class="col-12">
 <!-- Section title -->
 <div class="col-12">
-<p class="example-source"><a download="" href="../../data/examples/example_convInterContr_robotArm.m" title="Download MATLAB source (.m)">Download MATLAB script</a></p><h2>Robot arm example</h2><details class="source-disclosure"><summary>View MATLAB code</summary><div class="position-relative">
-<iframe class="code code-lg" loading="lazy" src="../../data/examples/example_convInterContr_robotArm.html" title="MATLAB code for robot arm example"></iframe>
-</div></details>
+<h2>Robot arm example</h2><div class="example-content"><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><p class="example-source"><a download="example_convInterContr_robotArm.m" href="../../data/examples/example_convInterContr_robotArm.m?v=51f05807cf9e" title="Download MATLAB source (.m)">Download MATLAB script</a></p></div><pre aria-label="MATLAB source code" tabindex="0"><code>% This script demonstrates the differences between the scaled linear
+% control law and the linear control law determined by solving an
+% optimization problem on the robot arm benchmark.
+
+% load benchmark parameter
+Param = param_robotArm();
+
+
+%% SCALED LINEAR CONTROL LAW
+
+% define algorithm options
+Opts = [];
+
+Opts.controller = 'linear';                 % controller&#32;
+Opts.approx.method = 'scaled';              % method to approx. contr. law
+Opts.Q = diag([10,10,1,1]);                 % state weighting matrix
+Opts.R = diag([0;0]);                       % input weighting matrix&#32;
+Opts.refTraj.Q = eye(4)./(0.05^2);          % state weighting (ref. traj.)
+Opts.refTraj.R = diag([1;1]./([3;1].^2));   % input weighting (ref. traj.)
+
+% controler synthesis
+clock = tic;
+[objContrScaled,resContrScaled] = ...
+    convexInterpolationControl('robotArm',Param,Opts);
+tComp = toc(clock);
+
+disp([newline,'Computation time (scaled linear controller): ', ...
+      num2str(tComp),'s', newline]);
+
+% simulation&#32;
+[resSim,~,~] = simulateRandom(objContrScaled);
+
+% visualization
+figure; hold on; box on
+plotReach(resContrScaled,[1,3],[.7 .7 .7]);
+plotReachTimePoint(resContrScaled,[1,3],'b');
+plot(Param.R0,[1,3],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[1,3],'k');
+xlabel('$\theta_1$','interpreter','latex');
+ylabel('$\dot\theta_1$','interpreter','latex');
+title('Scaled Linear Control Law');
+
+figure; hold on; box on
+plotReach(resContrScaled,[2,4],[.7 .7 .7]);
+plotReachTimePoint(resContrScaled,[2,4],'b');
+plot(Param.R0,[2,4],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[2,4],'k');
+xlabel('$\theta_2$','interpreter','latex');
+ylabel('$\dot\theta_2$','interpreter','latex');
+title('Scaled Linear Control Law');
+
+
+
+%% OPTIMIZED LINEAR CONTROL LAW
+
+% adapt algorithm options
+Opts.controller = 'linear';             % controller
+Opts.approx.method = 'optimized';       % method to approx. contr. law
+Opts.approx.lambda = 0.5;               % tradeoff for approx. contr. law
+
+% controller synthesis
+clock = tic;
+[objContrOptimized,resContrOptimized] = ...
+    convexInterpolationControl('robotArm',Param,Opts);
+tComp = toc(clock);
+
+disp([newline,'Computation time (optimized linear controller): ', ...
+      num2str(tComp),'s']);
+
+% simulation&#32;
+[resSim,~,~] = simulateRandom(objContrOptimized);
+
+% visualization
+figure; hold on; box on
+plotReach(resContrOptimized,[1,3],[.7 .7 .7]);
+plotReachTimePoint(resContrOptimized,[1,3],'r');
+plot(Param.R0,[1,3],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[1,3],'k');
+xlabel('$\theta_1$','interpreter','latex');
+ylabel('$\dot\theta_1$','interpreter','latex');
+title('Optimized Linear Control Law');
+
+figure; hold on; box on
+plotReach(resContrOptimized,[2,4],[.7 .7 .7]);
+plotReachTimePoint(resContrOptimized,[2,4],'r');
+plot(Param.R0,[2,4],'FaceColor','w','EdgeColor','k');
+plotSimulation(resSim,[2,4],'k');
+xlabel('$\theta_2$','interpreter','latex');
+ylabel('$\dot\theta_2$','interpreter','latex');
+title('Optimized Linear Control Law');
+</code></pre></div></div>
 </div>
 </div>
 </div>
