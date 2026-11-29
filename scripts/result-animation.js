@@ -13,17 +13,17 @@
     }
     return first;
   }
-  function markEnvelope(envelope, active) {
-    envelope.setAttribute('fill-opacity', active ? '.25' : '.025');
-    envelope.setAttribute('stroke-opacity', active ? '1' : '.12');
-    envelope.setAttribute('stroke-width', active ? '1.8' : '.6');
+  function highlightEnvelope(envelope, active) {
+    envelope.setAttribute('fill-opacity', active ? '.25' : '.05');
+    envelope.setAttribute('stroke-opacity', active ? '1' : '.72');
+    envelope.setAttribute('stroke-width', active ? '1.8' : '1.1');
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.result-animation').forEach(host=>{
     const poster=host.querySelector('img');
     const autoplay=host.dataset.autoplay==='true';
     const preview=host.dataset.preview==='true';
-    let frame, playing=false, visible=false, progress=0, origin=0, start=0, ready=false, loading=false;
+    let frame, playing=false, visible=false, progress=0, origin=0, start=0, loopDeadline=0, ready=false, loading=false;
     // A temporary visibility pause must not cancel the requested playback.
     let playRequested=autoplay, motionOverride=false;
     const panel=document.createElement('div'); panel.className='animation-panel';
@@ -49,9 +49,19 @@
     errorMessage.setAttribute('role','status');
     errorMessage.textContent='Animation unavailable.';
     let draw=()=>{};
-    const pause=()=>{playing=false;cancelAnimationFrame(frame);play.textContent='Play';play.setAttribute('aria-pressed','false');};
+    const pause=()=>{playing=false;loopDeadline=0;cancelAnimationFrame(frame);play.textContent='Play';play.setAttribute('aria-pressed','false');};
     const paint=p=>{progress=Math.max(0,Math.min(1,p));seek.value=Math.round(progress*1000);draw(progress);};
-    const tick=now=>{if(!playing)return;paint(origin+(now-start)/10000*Number(speed.value));if(progress>=1){if(loop.checked){paint(0);origin=0;start=now;frame=requestAnimationFrame(tick);}else{playRequested=false;pause();}}else frame=requestAnimationFrame(tick);};
+    const tick=now=>{
+      if(!playing)return;
+      if(!loopDeadline)paint(origin+(now-start)/10000*Number(speed.value));
+      if(progress>=1){
+        if(!loop.checked){playRequested=false;pause();return;}
+        // Show the final set and trajectory before starting a new loop.
+        if(!loopDeadline)loopDeadline=now+1000;
+        if(now>=loopDeadline){paint(0);origin=0;start=now;loopDeadline=0;}
+      }
+      frame=requestAnimationFrame(tick);
+    };
     const resume=()=>{if(!ready||playing)return;if(progress>=1)paint(0);playing=true;origin=progress;start=performance.now();play.textContent='Pause';play.setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick);};
     const syncPlayback=()=>{if(playRequested&&ready&&visible&&!document.hidden&&(!reduced.matches||motionOverride))resume();else pause();};
     play.addEventListener('click',()=>{playRequested=!playing;if(playRequested)motionOverride=true;syncPlayback();});
@@ -102,9 +112,10 @@
           const sets = data.sets || [];
           const envelopes = sets.map(shape => {
             const polygon = svgNode('polygon', {
-              points: points(shape.points), fill: shape.color || '#397cce', stroke: shape.color || '#397cce'
+              points: points(shape.points), fill: shape.color || '#397cce', stroke: shape.color || '#397cce',
+              visibility: 'hidden'
             });
-            markEnvelope(polygon, false);
+            highlightEnvelope(polygon, false);
             svg.append(polygon);
             return polygon;
           });
@@ -120,18 +131,22 @@
             const pointStrings = samples.map(({x, y}) => `${x},${y}`);
             return {line, dot, samples, pointStrings, shown: -1};
           });
-          let activeEnvelope = -1;
+          let shownEnvelopes = 0;
           panel.append(svg);
           draw = p => {
             const sequenceIndex = Math.min(data.times.length - 1, Math.floor(p * data.times.length));
             const t = data.timeKind === 'sequence'
               ? data.times[sequenceIndex]
               : data.times[0] + p * (data.times.at(-1) - data.times[0]);
-            const nextEnvelope = countThroughTime(sets, t) - 1;
-            if (nextEnvelope !== activeEnvelope) {
-              if (activeEnvelope >= 0) markEnvelope(envelopes[activeEnvelope], false);
-              if (nextEnvelope >= 0) markEnvelope(envelopes[nextEnvelope], true);
-              activeEnvelope = nextEnvelope;
+            const nextCount = countThroughTime(sets, t);
+            if (nextCount !== shownEnvelopes) {
+              if (shownEnvelopes) highlightEnvelope(envelopes[shownEnvelopes - 1], false);
+              const visibility = nextCount > shownEnvelopes ? 'visible' : 'hidden';
+              for (let i = Math.min(nextCount, shownEnvelopes); i < Math.max(nextCount, shownEnvelopes); i++) {
+                envelopes[i].setAttribute('visibility', visibility);
+              }
+              if (nextCount) highlightEnvelope(envelopes[nextCount - 1], true);
+              shownEnvelopes = nextCount;
             }
             for (const trace of traces) {
               const count = countThroughTime(trace.samples, t);
