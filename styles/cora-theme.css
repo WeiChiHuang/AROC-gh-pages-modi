@@ -24,14 +24,21 @@ main>.site-features { padding:0; margin-bottom:0; }
 .feature-row:last-child { border-bottom:0; }
 .feature-row h3 { font-size:1.25rem; }
 .feature-row figcaption { font-size:.83rem; margin-top:6px; text-align:center; }
-.feature-row .animation-controls { margin:4px 0; }
-.feature-row .animation-legend { padding:4px 0; }
+.feature-row figure>img { display:block; width:100%; height:auto; }
 main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .home-section h2,.method-example h2 { margin-bottom:14px; }
 #get-started pre { max-width:50rem; margin-bottom:0; }
 #get-started li+li { margin-top:6px; }
-.example-videos { margin-top:36px; }
-.video-grid h4 { font-size:1rem; }
+.featured-examples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; margin:24px 0; }
+.featured-example { display:flex; flex-direction:column; border-top:1px solid #dee2e6; padding-top:16px; min-width:0; }
+.featured-example h3 { margin-bottom:8px; }
+.featured-example .animation-caption { display:none; }
+.featured-example .animation-controls { margin-top:0; }
+.featured-example-link { margin:auto 0 0; padding-top:10px; }
+.example-resources,.example-index .list-inline { display:flex; flex-wrap:wrap; gap:8px 20px; }
+.example-resources { margin:26px 0 0; }
+.example-resources .list-inline-item,.example-index .list-inline-item { margin-right:0; }
+.example-index { margin:22px 0; }
 .method-intro { max-width:58rem; }
 .method-intro-layout { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:40px; align-items:center; }
 .method-illustration { text-align:center; min-width:0; }
@@ -40,9 +47,6 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .method-page>.method-example { border-top:1px solid #dee2e6; padding:28px 0 0; margin:28px 0; }
 .example-player { max-width:52rem; }
 .example-source { margin-bottom:12px; }
-.animation-showcase { border:0; padding:0; }
-.animation-showcase>label { font-size:1rem; }
-.animation-showcase>select { border-color:#adb5bd; border-radius:3px; }
 .result-animation { background:white; border:1px solid #dee2e6; border-radius:3px; padding:12px; }
 .result-animation.animation-compact { border:0; padding:0; }
 .result-animation>img { display:block; width:100%; aspect-ratio:760/450; height:auto; max-height:none; object-fit:contain; }
@@ -56,7 +60,6 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .animation-loop input { width:16px; height:16px; }
 .animation-legend,.animation-time,.animation-error { color:#596168; }
 .animation-error { margin:8px 0 0; font-size:.86rem; }
-.gallery-player { max-width:850px; }
 pre { border-radius:2px; background:#f8f9fa; border-color:#dee2e6; }
 mjx-container.MathJax { display:inline-block!important; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; }
 .source-disclosure,.static-result { border-radius:3px; border-color:#dee2e6; }
@@ -64,14 +67,18 @@ mjx-container.MathJax { display:inline-block!important; max-width:100%; overflow
 @media(min-width:1200px) { .container { max-width:1140px; } }
 @media(min-width:1400px) { .container { max-width:1320px; } }
 @media(max-width:1199px) { .navbar-collapse { max-height:calc(100dvh - 62px); overflow:auto; } }
-@media(max-width:991px) { .feature-row { grid-template-columns:1fr 1fr; } }
+@media(max-width:991px) {
+ .feature-row { grid-template-columns:1fr 1fr; }
+ .featured-examples { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
 @media(max-width:767px) {
  body { padding-top:80px; padding-bottom:40px; }
  .hero { margin:12px 0 32px; } .hero-logo { width:280px; }
  .hero .hero-abstract { margin-top:40px; }
  .feature-row { grid-template-columns:1fr; gap:20px; padding:30px 0; }
+ .featured-examples { grid-template-columns:1fr; gap:24px; }
+ .example-resources { flex-direction:column; }
  .method-intro-layout { grid-template-columns:1fr; gap:20px; }
- .feature-row .result-animation { max-width:520px; margin:auto; }
  .method-page h1 { font-size:1.8rem; }
  .result-animation { padding:8px; }
  .animation-controls button,.animation-controls select { min-height:42px; }
@@ -81,5 +88,4 @@ mjx-container.MathJax { display:inline-block!important; max-width:100%; overflow
  .animation-panel svg { font-size:26px; }
  .animation-links { font-size:.85rem; gap:10px 18px; }
  .animation-links a { padding:4px 0; }
- .animation-showcase>select { width:100%; min-height:44px; }
 }

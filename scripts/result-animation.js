@@ -7,7 +7,7 @@
     const poster=host.querySelector('img');
     const autoplay=host.dataset.autoplay==='true';
     const preview=host.dataset.preview==='true';
-    let data, frame, playing=false, visible=false, progress=0, origin=0, start=0, generation=0, ready=false, loading=false;
+    let frame, playing=false, visible=false, progress=0, origin=0, start=0, ready=false, loading=false;
     // A temporary visibility pause must not cancel the requested playback.
     let playRequested=autoplay, motionOverride=false;
     const panel=document.createElement('div'); panel.className='animation-panel';
@@ -39,19 +39,18 @@
     speed.addEventListener('change',()=>{if(playing){origin=progress;start=performance.now();}});
     document.addEventListener('visibilitychange',syncPlayback);
     reduced.addEventListener('change',()=>{motionOverride=false;syncPlayback();});
-    async function load(url){
-      const own=++generation;pause();ready=false;loading=true;host.dataset.state='loading';
+    async function load(){
+      const url=host.dataset.source;
+      loading=true;host.dataset.state='loading';
       host.setAttribute('aria-busy','true');
-      host.querySelector('.animation-current-links')?.remove();
       errorMessage.remove();
       play.disabled=true;seek.disabled=true;reset.disabled=true;
       try{
         const response=await fetch(url);if(!response.ok)throw Error('data');
-        const value=await response.json();if(own!==generation)return;
-        if(!value.title||!Array.isArray(value.times)||value.times.length<2)throw Error('schema');
-        data=value;panel.replaceChildren();panel.hidden=false;controls.hidden=false;
+        const data=await response.json();
+        if(!data.title||!Array.isArray(data.times)||data.times.length<2)throw Error('schema');
+        panel.replaceChildren();panel.hidden=false;controls.hidden=false;
         host.setAttribute('role','group');host.setAttribute('aria-label',data.title+' animation');
-        host.querySelector('.animation-caption')?.remove();
         const heading=document.createElement('p');heading.className='animation-caption';heading.textContent=data.title;
         if(data.frames){
           const image=document.createElement('img');image.alt=data.title+' — recorded snapshot';panel.append(image);
@@ -84,36 +83,27 @@
             seek.setAttribute('aria-valuetext',output.textContent);
           };
         }
-        let legend=host.querySelector('.animation-legend');if(legend)legend.remove();legend=document.createElement('div');legend.className='animation-legend';
+        const legend=document.createElement('div');legend.className='animation-legend';
         for(const item of data.legend||[]){const label=document.createElement('span');const swatch=document.createElement('i');swatch.style.background=item.color;label.append(swatch,document.createTextNode(item.label));legend.append(label);}
-        host.append(heading,controls,panel,legend);if(poster)poster.hidden=true;host.dataset.state='ready';host.setAttribute('aria-busy','false');ready=true;play.disabled=false;seek.disabled=false;reset.disabled=false;paint(0);
-        if(host.dataset.showLinks==='true'){
-          const links=document.createElement('p');
-          links.className='animation-links animation-current-links';
-          const base=new URL(url,location.href),source=document.createElement('a');
-          source.textContent='MATLAB source';
-          source.href=new URL('../results/full-suite/'+data.caseId+'/source.m'+base.search,base).href;
-          links.append(source);
-          host.append(links);
-        }
+        paint(0);
+        host.append(heading,controls,panel,legend);if(poster)poster.hidden=true;host.dataset.state='ready';host.setAttribute('aria-busy','false');ready=true;play.disabled=false;seek.disabled=false;reset.disabled=false;
         host.dispatchEvent(new CustomEvent('animationready',{detail:{caseId:data.caseId}}));
         syncPlayback();
       }catch(error){
-        if(own!==generation)return;
         host.dataset.state='error';
         host.setAttribute('aria-busy','false');
         panel.hidden=true;
         controls.hidden=true;
-        host.querySelector('.animation-caption')?.remove();
-        host.querySelector('.animation-legend')?.remove();
         if(poster)poster.hidden=false;
         host.append(errorMessage);
       }
-      finally{if(own===generation)loading=false;}
+      finally{loading=false;}
     }
-    const select=host.closest('section')?.querySelector('[data-animation-select]');
-    if(select)select.addEventListener('change',()=>{playRequested=autoplay;host.dataset.source=select.value;const option=select.options[select.selectedIndex];if(poster&&option.dataset.poster){poster.src=option.dataset.poster;poster.alt=option.textContent+' — static MATLAB result';}load(select.value);});
-    const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!data&&!ready&&!loading)load(host.dataset.source);syncPlayback();},{threshold:.15});
+    const observer=new IntersectionObserver(entries=>{
+      visible=entries[0].isIntersecting;
+      if(visible&&!ready&&!loading)load();
+      syncPlayback();
+    },{threshold:.15});
     observer.observe(host);
   });
 })();

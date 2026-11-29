@@ -53,11 +53,13 @@ Use the same navigation and section hierarchy on the homepage and method pages.
 
 ## Recorded animations
 
-The Examples section lists the available animations. The feature previews show
-only the play/pause button. The example players also provide reset, seek, speed,
-and loop controls. Playback pauses outside the viewport or in a hidden tab.
-Visitors who request reduced motion can start playback manually. Each player
-has a static MATLAB plot as a fallback.
+The homepage Examples section presents three representative animations with
+links to their method pages. Put each full example and its MATLAB script on
+the relevant method page. The homepage previews have a play/pause button.
+Method page players also provide reset, seek, speed, and loop controls.
+Playback pauses outside the viewport or in a hidden tab. Visitors who request
+reduced motion can start playback manually. Each player has a static MATLAB
+plot as a fallback.
 
 Keep source data in `data/animations/<case-id>.json`. Include actual simulation
 timestamps, projection dimensions, axis units, geometry notes, and the source

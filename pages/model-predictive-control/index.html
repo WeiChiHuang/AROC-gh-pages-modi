@@ -23,7 +23,7 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=bb6e58d047" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=1c48c6c385" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=75d8827ae6" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -45,14 +45,17 @@
 <p>The animation shows reachable sets and sample trajectories as reachset MPC controls a nonlinear system.</p>
 <p class="example-source"><a download="example_reachsetMPC_artificialSystem1.m" href="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/source.m?v=aa25447767be">Download MATLAB script</a></p>
 <div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_reachsetMPC_artificialSystem1.json?v=88afc749fd1f"><img alt="Nonlinear system example" loading="lazy" src="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/figure-01.png?v=48d5af141e5d"/></div></section>
-<!-- Stirred Tank Reactor Section -->
-<!-- ID for navigation reference -->
-<hr id="stirredtankreactor"/>
-<div class="row space-before">
-<div class="col-12">
-<!-- Section title -->
-<h2>Stirred tank reactor example</h2>
-<p>The example controls the concentration and temperature of a stirred tank reactor with an exothermic reaction. See Section 6.4 of the AROC manual for the model.</p>
+<section aria-labelledby="stirred-tank-title" class="method-example" id="stirredtankreactor">
+<h2 id="stirred-tank-title">Stirred tank reactor example</h2>
+<p>Reachset MPC regulates the concentration and temperature of a reactor with an exothermic reaction. The animation shows both quantities relative to their equilibrium values.</p>
+<p class="example-source"><a download="example_reachsetMPC_stirredTankReactor1.m" href="../../data/results/full-suite/example_reachsetMPC_stirredTankReactor1/source.m?v=5fcdc9c34ff7">Download MATLAB script</a></p>
+<div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_reachsetMPC_stirredTankReactor1.json?v=604eb106c4b8">
+<img alt="Reachable sets and sample trajectories for concentration and temperature in a stirred tank reactor" loading="lazy" src="../../data/results/full-suite/example_reachsetMPC_stirredTankReactor1/figure-01.png?v=a16d10e72aba"/>
+</div>
+<details class="source-disclosure"><summary>View MATLAB code</summary><div class="position-relative">
+<iframe class="code code-lg" loading="lazy" src="../../data/examples/example_reachsetMPC_stirredTankReactor1.html" title="MATLAB code for the stirred tank reactor example"></iframe>
+</div></details>
+<details class="method-formulation"><summary>Reactor model and parameters</summary>
 <figure>
 <img alt="Visualization of the stirred tank reactor benchmark system" decoding="async" height="925" loading="lazy" src="../../data/images/SirredTankReactor.png" style="width:50%;" width="1225"/>
 <figcaption>Figure 11: Visualization of the stirred tank reactor benchmark system.</figcaption>
@@ -83,13 +86,8 @@
 <p>The input constraint is \(u \in [-20, 70] K\) and the set of disturbances is \(w_1 \in [-0.1, 0.1] mol/l/s\) and \(w_2 \in [-2, 2] K/s\).</p>
 <p>Furthermore, we consider the initial set \(x_1(0) \in [-0.17, -0.13] mol/l\) and \(x_2(0) \in [-48, -43] K\).</p>
 <p>The differential equation describing the stirred tank reactor is implemented in the file <code>/benchmarks/dynamics/stirredTankReactor.m</code>, and the parameters for the system are specified in the file <code>/benchmarks/parameter/param_stirredTankReactor.m</code>. The name of the benchmark is <code>'stirredTankReactor'</code>.</p>
-</div>
-<div class="col-12">
-<p class="example-source"><a download="" href="../../data/examples/example_reachsetMPC_stirredTankReactor1.m" title="Download MATLAB source (.m)">Download MATLAB script</a></p><details class="source-disclosure"><summary>View MATLAB code</summary><div class="position-relative">
-<iframe class="code code-lg" loading="lazy" src="../../data/examples/example_reachsetMPC_stirredTankReactor1.html" title="MATLAB code for the stirred tank reactor example"></iframe>
-</div></details>
-</div>
-</div>
+</details>
+</section>
 </main>
 <!-- footer -->
 <footer class="site-footer"><p>AROC · Technische Universität München</p><p>Website by Niklas Kochdumper, Yongkuan Zhang, and Wei-Chi Huang. Original template: <a href="https://www.os-templates.com/">OS Templates</a>.</p><a href="https://www.tum.de/en/">Technische Universität München</a></footer>
@@ -103,5 +101,5 @@
 <!--        }, 20);-->
 <!--    }, 5500);-->
 <!--</script>-->
-<script src="../../scripts/site.js"></script><script defer="" src="../../scripts/result-animation.js?v=8106e0243c"></script></body>
+<script src="../../scripts/site.js"></script><script defer="" src="../../scripts/result-animation.js?v=66b77da59b"></script></body>
 </html>
