@@ -112,7 +112,13 @@
           }
           const xlabel=svgNode('text',{x:405,y:442,'text-anchor':'middle'});xlabel.textContent=data.xLabel;
           const ylabel=svgNode('text',{x:24,y:212,transform:'rotate(-90 24 212)','text-anchor':'middle'});ylabel.textContent=data.yLabel;svg.append(xlabel,ylabel);
-          for(const shape of data.staticSets||[])svg.append(svgNode('polygon',{points:points(shape.points),fill:shape.color||'#91c58b','fill-opacity':'.2',stroke:shape.color||'#43814b','stroke-width':1.2}));
+          for (const shape of data.staticSets || []) {
+            svg.append(svgNode('polygon', {
+              points: points(shape.points), fill: shape.color || '#91c58b', 'fill-opacity': shape.dashed ? '.08' : '.2',
+              stroke: shape.color || '#43814b', 'stroke-width': shape.dashed ? 1.7 : 1.2,
+              'stroke-dasharray': shape.dashed ? '5 3' : 'none'
+            }));
+          }
           const sets = data.sets || [];
           const envelopes = sets.map(shape => {
             const polygon = svgNode('polygon', {
@@ -123,18 +129,26 @@
             svg.append(polygon);
             return polygon;
           });
+          const showTrajectoryStarts = data.showTrajectoryStarts === true;
           const traces = (data.series || []).map((series, index) => {
             const color = series.color || '#c64b29';
             const line = svgNode('polyline', {
-              fill: 'none', stroke: color, 'stroke-width': index ? 1.2 : 2,
-              'stroke-opacity': index ? .45 : 1, 'vector-effect': 'non-scaling-stroke'
+              fill: 'none', stroke: color, 'stroke-width': showTrajectoryStarts ? 1.45 : index ? 1.2 : 2,
+              'stroke-opacity': showTrajectoryStarts ? .78 : index ? .45 : 1, 'vector-effect': 'non-scaling-stroke'
             });
-            const dot = svgNode('circle', {r: index ? 2 : 4, fill: color});
-            svg.append(line, dot);
+            const dot = svgNode('circle', {r: showTrajectoryStarts ? 3.2 : index ? 2 : 4, fill: color});
             const samples = series.samples.map(([time, x, y]) => ({time, x: X(x), y: Y(y)}));
             const pointStrings = samples.map(({x, y}) => `${x},${y}`);
-            return {line, dot, samples, pointStrings, shown: -1};
+            svg.append(line);
+            if (!showTrajectoryStarts) svg.append(dot);
+            return {line, dot, color, samples, pointStrings, shown: -1};
           });
+          if (showTrajectoryStarts) {
+            for (const {samples: [first], color} of traces) {
+              if (first) svg.append(svgNode('circle', {cx: first.x, cy: first.y, r: 4.5, fill: '#fff', stroke: color, 'stroke-width': 1.6}));
+            }
+            svg.append(...traces.map(trace => trace.dot));
+          }
           let shownEnvelopes = 0;
           panel.append(svg);
           draw = p => {
@@ -157,11 +171,12 @@
               if (count === trace.shown) continue;
               trace.shown = count;
               trace.line.setAttribute('points', trace.pointStrings.slice(0, count).join(' '));
-              trace.dot.setAttribute('visibility', count ? 'visible' : 'hidden');
-              if (count) {
-                const {x, y} = trace.samples[count - 1];
-                trace.dot.setAttribute('cx', x);
-                trace.dot.setAttribute('cy', y);
+              const current = trace.samples[count - 1];
+              const showCurrent = current && (!showTrajectoryStarts || current.time > trace.samples[0].time);
+              trace.dot.setAttribute('visibility', showCurrent ? 'visible' : 'hidden');
+              if (current) {
+                trace.dot.setAttribute('cx', current.x);
+                trace.dot.setAttribute('cy', current.y);
               }
             }
             showTime(data.timeKind === 'sequence'
