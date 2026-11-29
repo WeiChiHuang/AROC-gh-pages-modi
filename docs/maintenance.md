@@ -70,8 +70,9 @@ or physical time. Fitting-data playback must retain its validation limitation.
 
 After numerical integration, run `tools/refine_animations.py`, then
 `tools/render_animation_assets.py`. The first refreshes player assets and the
-inline code from each example's downloadable `.m` file. The second builds
-standalone SVG assets. The finalizer
+inline code from each example's downloadable `.m` file. That helper uses the
+Pygments MATLAB lexer to generate syntax colors without changing the text.
+The second builds standalone SVG assets. The finalizer
 does this automatically when animation data exist. `research/export_website_animations.m`
 exports saved results without rerunning algorithms; see the bundle's
 `ANIMATIONS.txt`. Recheck the links and run `node tools/test_result_animation.cjs`

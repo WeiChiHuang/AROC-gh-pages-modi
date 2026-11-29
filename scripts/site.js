@@ -7,3 +7,79 @@ document.getElementById('navbarToggler')?.addEventListener('click', event => {
     window.bootstrap?.Collapse.getOrCreateInstance(menu, {toggle:false}).hide();
   }
 });
+
+function copyWithSelection(text) {
+  const focused = document.activeElement;
+  const selection = document.getSelection();
+  const ranges = [];
+  for (let i = 0; i < (selection?.rangeCount ?? 0); i++) {
+    ranges.push(selection.getRangeAt(i).cloneRange());
+  }
+
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.readOnly = true;
+  field.tabIndex = -1;
+  field.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  document.body.append(field);
+
+  try {
+    field.focus({preventScroll: true});
+    field.select();
+    field.setSelectionRange(0, field.value.length);
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    field.remove();
+    focused?.focus?.({preventScroll: true});
+    if (selection) {
+      selection.removeAllRanges();
+      for (const range of ranges) selection.addRange(range);
+    }
+  }
+}
+
+async function copyCode(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // The browser may restrict clipboard access, even over HTTPS.
+  }
+  return copyWithSelection(text);
+}
+
+document.querySelectorAll('.example-code').forEach(example => {
+  const code = example.querySelector('pre > code');
+  const button = example.querySelector('button.copy-matlab-code');
+  const status = example.querySelector('.copy-status');
+  if (!code || !button || !status) return;
+
+  const label = button.textContent;
+  let copying = false;
+  let resetLabel;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    if (copying) return;
+    copying = true;
+    clearTimeout(resetLabel);
+    button.textContent = label;
+    status.textContent = '';
+    delete status.dataset.state;
+
+    const copied = await copyCode(code.textContent);
+    if (copied) {
+      status.dataset.state = 'success';
+      status.textContent = 'Code copied.';
+      button.textContent = 'Copied';
+      resetLabel = setTimeout(() => { button.textContent = label; }, 1600);
+    } else {
+      status.dataset.state = 'error';
+      status.textContent = 'Could not copy. Select the code or download the MATLAB script.';
+    }
+    copying = false;
+  });
+});

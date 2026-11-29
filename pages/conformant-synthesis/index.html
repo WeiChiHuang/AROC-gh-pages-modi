@@ -20,7 +20,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=2704a7230e" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=32e2843ca4" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -37,95 +37,95 @@
 </div><section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Vehicle platoon example</h2>
 <p>Uncertainty bounds are fitted to platoon trajectories. The plot compares reachable sets with the supplied measurements for the first vehicle.</p>
-<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_conformantSynthesis_platoon.json?v=1d78acefa441"><img alt="Vehicle platoon example" loading="lazy" src="../../data/results/full-suite/example_conformantSynthesis_platoon/figure-02.png?v=6c4df0451bfc"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><p class="example-source"><a download="example_conformantSynthesis_platoon.m" href="../../data/results/full-suite/example_conformantSynthesis_platoon/source.m?v=9cee5eb29a80">Download MATLAB script</a></p></div><pre aria-label="MATLAB source code" tabindex="0"><code>% This script demonstrates conformance checking using measurements from a
-% platoon and compared different set representations for the model
-% uncertainties
+<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_conformantSynthesis_platoon.json?v=1d78acefa441"><img alt="Vehicle platoon example" loading="lazy" src="../../data/results/full-suite/example_conformantSynthesis_platoon/figure-02.png?v=6c4df0451bfc"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_conformantSynthesis_platoon.m" href="../../data/results/full-suite/example_conformantSynthesis_platoon/source.m?v=9cee5eb29a80">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-comment">% This script demonstrates conformance checking using measurements from a</span>
+<span class="matlab-comment">% platoon and compared different set representations for the model</span>
+<span class="matlab-comment">% uncertainties</span>
 
-benchmark = 'platoon4';
+benchmark =&#32;<span class="matlab-string">'platoon4'</span>;
 
-% load measurements from the car
-load('measurements_platoon');
+<span class="matlab-comment">% load measurements from the car</span>
+<span class="matlab-builtin">load</span>(<span class="matlab-string">'measurements_platoon'</span>);
 
-% algorithm settings
+<span class="matlab-comment">% algorithm settings</span>
 Opts = [];
-Opts.group = 6;         % number of measurement grouped together
-Opts.measErr = true;    % use measurement errors to represent uncertainty
-Opts.mu = 0.1;          % trade-off measurement error and process noise&#32;
+Opts.group =&#32;<span class="matlab-number">6</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of measurement grouped together</span>
+Opts.measErr =&#32;<span class="matlab-builtin">true</span>;&#32;&#32;&#32;&#32;<span class="matlab-comment">% use measurement errors to represent uncertainty</span>
+Opts.mu =&#32;<span class="matlab-number">0.1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% trade-off measurement error and process noise&#32;</span>
 
-% conformance checking (interval)
-clock = tic;
-Opts.set = 'interval';
+<span class="matlab-comment">% conformance checking (interval)</span>
+<span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;
+Opts.set =&#32;<span class="matlab-string">'interval'</span>;
 [Wint,Vint] = conformantSynthesis(benchmark,M,Opts);
-tComp = toc(clock);
+tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);
 
-disp(['Computation time (interval): ',num2str(tComp)]);
+<span class="matlab-builtin">disp</span>([<span class="matlab-string">'Computation time (interval): '</span>,<span class="matlab-builtin">num2str</span>(tComp)]);
 
-% conformance checking (zonotope)
-clock = tic;
-Opts.set = 'zonotope';
+<span class="matlab-comment">% conformance checking (zonotope)</span>
+<span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;
+Opts.set =&#32;<span class="matlab-string">'zonotope'</span>;
 Wzono = conformantSynthesis(benchmark,M,Opts);
-tComp = toc(clock);
+tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);
 
-disp(['Computation time (zonotope): ',num2str(tComp)]);
+<span class="matlab-builtin">disp</span>([<span class="matlab-string">'Computation time (zonotope): '</span>,<span class="matlab-builtin">num2str</span>(tComp)]);
 
-% visualization
-figure; hold on; box on;
-h1 = plot(Wint,[1,2],'b');
-h2 = plot(Wzono,[1,2],'r');
-legend([h1,h2],'interval','zonotope');
-xlabel('w_1'); ylabel('w_2');
+<span class="matlab-comment">% visualization</span>
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>;
+h1 =&#32;<span class="matlab-builtin">plot</span>(Wint,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'b'</span>);
+h2 =&#32;<span class="matlab-builtin">plot</span>(Wzono,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'r'</span>);
+<span class="matlab-builtin">legend</span>([h1,h2],<span class="matlab-string">'interval'</span>,<span class="matlab-string">'zonotope'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'w_1'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'w_2'</span>);
 
-figure; hold on; box on;
-R = reachSetConformance(benchmark,M{1},Wint,Vint);
-plot(R,[1,2],'FaceColor',[.6 .6 .6],'EdgeColor','none');
-plot(M{1}.x(1,:),M{1}.x(2,:),'k');
-xlabel('x_1 (lead-vehicle position)'); ylabel('x_2 (lead-vehicle velocity)');
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>;
+R = reachSetConformance(benchmark,M{<span class="matlab-number">1</span>},Wint,Vint);
+<span class="matlab-builtin">plot</span>(R,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,[<span class="matlab-number">.6</span>&#32;<span class="matlab-number">.6</span>&#32;<span class="matlab-number">.6</span>],<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'none'</span>);
+<span class="matlab-builtin">plot</span>(M{<span class="matlab-number">1</span>}.x(<span class="matlab-number">1</span>,:),M{<span class="matlab-number">1</span>}.x(<span class="matlab-number">2</span>,:),<span class="matlab-string">'k'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'x_1 (lead-vehicle position)'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'x_2 (lead-vehicle velocity)'</span>);
 </code></pre></div></div></section>
 <section aria-labelledby="car-example-title" class="method-example" id="car-example">
 <h2 id="car-example-title">Car example</h2>
 <p>The example fits interval and zonotope uncertainty bounds to measurements from a car. The animation shows the supplied trajectory and reachable sets in the plane.</p>
 <div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_conformantSynthesis_car.json?v=dbc1eb1e6b7c">
 <img alt="Measured car trajectory and fitted reachable sets in the plane" loading="lazy" src="../../data/results/full-suite/example_conformantSynthesis_car/figure-02.png?v=77cd8b66b97e"/>
-</div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><p class="example-source"><a download="example_conformantSynthesis_car.m" href="../../data/results/full-suite/example_conformantSynthesis_car/source.m?v=4df6e67abd10">Download MATLAB script</a></p></div><pre aria-label="MATLAB source code" tabindex="0"><code>% This script demonstrates conformance checking using measurements from an
-% autonomous car and compared different set representations for the model
-% uncertainties
+</div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_conformantSynthesis_car.m" href="../../data/results/full-suite/example_conformantSynthesis_car/source.m?v=4df6e67abd10">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-comment">% This script demonstrates conformance checking using measurements from an</span>
+<span class="matlab-comment">% autonomous car and compared different set representations for the model</span>
+<span class="matlab-comment">% uncertainties</span>
 
-% load measurements from the car
-load('measurements_car');
+<span class="matlab-comment">% load measurements from the car</span>
+<span class="matlab-builtin">load</span>(<span class="matlab-string">'measurements_car'</span>);
 
-% algorithm settings
+<span class="matlab-comment">% algorithm settings</span>
 Opts = [];
-Opts.group = 6;         % number of measurement grouped together
-Opts.measErr = true;    % use measurement errors to represent uncertainty
+Opts.group =&#32;<span class="matlab-number">6</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of measurement grouped together</span>
+Opts.measErr =&#32;<span class="matlab-builtin">true</span>;&#32;&#32;&#32;&#32;<span class="matlab-comment">% use measurement errors to represent uncertainty</span>
 
-% conformance checking (interval)
-clock = tic;
-Opts.set = 'interval';
-[Wint,Vint] = conformantSynthesis('car',M,Opts);
-tComp = toc(clock);
+<span class="matlab-comment">% conformance checking (interval)</span>
+<span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;
+Opts.set =&#32;<span class="matlab-string">'interval'</span>;
+[Wint,Vint] = conformantSynthesis(<span class="matlab-string">'car'</span>,M,Opts);
+tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);
 
-disp(['Computation time (interval): ',num2str(tComp)]);
+<span class="matlab-builtin">disp</span>([<span class="matlab-string">'Computation time (interval): '</span>,<span class="matlab-builtin">num2str</span>(tComp)]);
 
-% conformance checking (zonotope)
-clock = tic;
-Opts.set = 'zonotope';
-[Wzono,Vzono] = conformantSynthesis('car',M,Opts);
-tComp = toc(clock);
+<span class="matlab-comment">% conformance checking (zonotope)</span>
+<span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;
+Opts.set =&#32;<span class="matlab-string">'zonotope'</span>;
+[Wzono,Vzono] = conformantSynthesis(<span class="matlab-string">'car'</span>,M,Opts);
+tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);
 
-disp(['Computation time (zonotope): ',num2str(tComp)]);
+<span class="matlab-builtin">disp</span>([<span class="matlab-string">'Computation time (zonotope): '</span>,<span class="matlab-builtin">num2str</span>(tComp)]);
 
-% visualization
-figure; hold on; box on;
-h1 = plot(Wint,[1,2],'b');
-h2 = plot(Wzono,[1,2],'r');
-legend([h1,h2],'interval','zonotope');
-xlabel('w_1'); ylabel('w_2');
+<span class="matlab-comment">% visualization</span>
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>;
+h1 =&#32;<span class="matlab-builtin">plot</span>(Wint,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'b'</span>);
+h2 =&#32;<span class="matlab-builtin">plot</span>(Wzono,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'r'</span>);
+<span class="matlab-builtin">legend</span>([h1,h2],<span class="matlab-string">'interval'</span>,<span class="matlab-string">'zonotope'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'w_1'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'w_2'</span>);
 
-figure; hold on; box on;
-R = reachSetConformance('car',M{1},Wint,Vint);
-plot(R,[3,4],'FaceColor',[.6 .6 .6],'EdgeColor','none');
-plot(M{1}.x(3,:),M{1}.x(4,:),'k');
-xlabel('x'); ylabel('y');</code></pre></div></div>
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>;
+R = reachSetConformance(<span class="matlab-string">'car'</span>,M{<span class="matlab-number">1</span>},Wint,Vint);
+<span class="matlab-builtin">plot</span>(R,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'FaceColor'</span>,[<span class="matlab-number">.6</span>&#32;<span class="matlab-number">.6</span>&#32;<span class="matlab-number">.6</span>],<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'none'</span>);
+<span class="matlab-builtin">plot</span>(M{<span class="matlab-number">1</span>}.x(<span class="matlab-number">3</span>,:),M{<span class="matlab-number">1</span>}.x(<span class="matlab-number">4</span>,:),<span class="matlab-string">'k'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'x'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'y'</span>);</code></pre></div></div>
 </section>
 <!-- Version Section -->
 <!-- ID for navigation reference -->
@@ -135,5 +135,5 @@ xlabel('x'); ylabel('y');</code></pre></div></div>
 <footer class="site-footer"><p>AROC · Technische Universität München</p><p>Website by Niklas Kochdumper, Yongkuan Zhang, and Wei-Chi Huang. Original template: <a href="https://www.os-templates.com/">OS Templates</a>.</p><a href="https://www.tum.de/en/">Technische Universität München</a></footer>
 <!-- Load Bootstrap at the very end -->
 <script crossorigin="anonymous" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="../../scripts/site.js"></script><script defer="" src="../../scripts/result-animation.js?v=66b77da59b"></script></body>
+<script src="../../scripts/site.js?v=16232232cc"></script><script defer="" src="../../scripts/result-animation.js?v=66b77da59b"></script></body>
 </html>

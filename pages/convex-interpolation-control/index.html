@@ -22,7 +22,7 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=2704a7230e" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=32e2843ca4" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -39,85 +39,85 @@
 </div><section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Car control with convex interpolation</h2>
 <p>The interpolated controller generates inputs for a car maneuver. The plot shows the reachable sets and sample trajectories.</p>
-<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_convInterContr_car.json?v=57b090f69802"><img alt="Car control with convex interpolation" loading="lazy" src="../../data/results/full-suite/example_convInterContr_car/figure-01.png?v=05236bd6ec99"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><p class="example-source"><a download="example_convInterContr_car.m" href="../../data/results/full-suite/example_convInterContr_car/source.m?v=f2f9af1c15e2">Download MATLAB script</a></p></div><pre aria-label="MATLAB source code" tabindex="0"><code>% This script demonstrates the differences between the exact control law&#32;
-% and the linear approximation for the turn right maneuver of the car
-% benchmark
+<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_convInterContr_car.json?v=57b090f69802"><img alt="Car control with convex interpolation" loading="lazy" src="../../data/results/full-suite/example_convInterContr_car/figure-01.png?v=05236bd6ec99"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_convInterContr_car.m" href="../../data/results/full-suite/example_convInterContr_car/source.m?v=f2f9af1c15e2">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-comment">% This script demonstrates the differences between the exact control law&#32;</span>
+<span class="matlab-comment">% and the linear approximation for the turn right maneuver of the car</span>
+<span class="matlab-comment">% benchmark</span>
 
-% load benchmark parameter
+<span class="matlab-comment">% load benchmark parameter</span>
 Param = param_car();
 
 
-%% EXACT CONTROLLER
+<span class="matlab-comment">%% EXACT CONTROLLER</span>
 
-% define algorithm options
+<span class="matlab-comment">% define algorithm options</span>
 Opts = [];
 
-Opts.Q = diag([2,5,1,1]);             % state weighting matrix
-Opts.R = diag([0;0]);                 % input weighting matrix
-Opts.refTraj.Q = 10*eye(4);           % state weighting matrix (ref. traj.)
-Opts.refTraj.R = 1/10*eye(2);         % input weighting matrix (ref. traj.)
-Opts.controller = 'exact';            % controller
+Opts.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">2</span>,<span class="matlab-number">5</span>,<span class="matlab-number">1</span>,<span class="matlab-number">1</span>]);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix</span>
+Opts.R =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">0</span>;<span class="matlab-number">0</span>]);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix</span>
+Opts.refTraj.Q =&#32;<span class="matlab-number">10</span>*<span class="matlab-builtin">eye</span>(<span class="matlab-number">4</span>);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix (ref. traj.)</span>
+Opts.refTraj.R =&#32;<span class="matlab-number">1</span>/<span class="matlab-number">10</span>*<span class="matlab-builtin">eye</span>(<span class="matlab-number">2</span>);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix (ref. traj.)</span>
+Opts.controller =&#32;<span class="matlab-string">'exact'</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% controller</span>
 
-% controller synthesis
-clock = tic;
-[objContrExact,resExact] = convexInterpolationControl('car',Param,Opts);
-tComp = toc(clock);
+<span class="matlab-comment">% controller synthesis</span>
+<span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;
+[objContrExact,resExact] = convexInterpolationControl(<span class="matlab-string">'car'</span>,Param,Opts);
+tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);
 
-disp([newline,'Computation time (exact controller): ', ...
-      num2str(tComp),'s', newline]);
+<span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Computation time (exact controller): '</span>,&#32;<span class="matlab-keyword">...</span>
+&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-builtin">num2str</span>(tComp),<span class="matlab-string">'s'</span>,&#32;<span class="matlab-builtin">newline</span>]);
 
-% simulation&#32;
+<span class="matlab-comment">% simulation&#32;</span>
 [resSim,~,~] = simulateRandom(objContrExact);
 
-% visualization
-figure; hold on; box on
-plotReach(resExact,[1,2],[.7 .7 .7]);
-plotReachTimePoint(resExact,[1,2],'b');
-plot(Param.R0,[1,2],'FaceColor','w','EdgeColor','k');
-plotSimulation(resSim,[1,2],'k');
-xlabel('v'); ylabel('\phi');
-title('Exact Controller');
+<span class="matlab-comment">% visualization</span>
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
+plotReach(resExact,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
+plotReachTimePoint(resExact,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'b'</span>);
+<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
+plotSimulation(resSim,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'k'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'v'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'\phi'</span>);
+<span class="matlab-builtin">title</span>(<span class="matlab-string">'Exact Controller'</span>);
 
-figure; hold on; box on
-plotReach(resExact,[3,4],[.7 .7 .7]);
-plotReachTimePoint(resExact,[3,4],'b');
-plot(Param.R0,[3,4],'FaceColor','w','EdgeColor','k');
-plotSimulation(resSim,[3,4],'k');
-xlabel('x'); ylabel('y');
-title('Exact Controller');
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
+plotReach(resExact,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
+plotReachTimePoint(resExact,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'b'</span>);
+<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
+plotSimulation(resSim,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'k'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'x'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'y'</span>);
+<span class="matlab-builtin">title</span>(<span class="matlab-string">'Exact Controller'</span>);
 
-%% LINEAR CONTROLLER
+<span class="matlab-comment">%% LINEAR CONTROLLER</span>
 
-% adapt algorithm options
-Opts.controller = 'linear';
+<span class="matlab-comment">% adapt algorithm options</span>
+Opts.controller =&#32;<span class="matlab-string">'linear'</span>;
 
-% controller synthesis
-clock = tic;
-[objContrLin,resLin] = convexInterpolationControl('car',Param,Opts);
-tComp = toc(clock);
+<span class="matlab-comment">% controller synthesis</span>
+<span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;
+[objContrLin,resLin] = convexInterpolationControl(<span class="matlab-string">'car'</span>,Param,Opts);
+tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);
 
-disp([newline,'Computation time (linear controller): ', ...
-      num2str(tComp),'s']);
+<span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Computation time (linear controller): '</span>,&#32;<span class="matlab-keyword">...</span>
+&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-builtin">num2str</span>(tComp),<span class="matlab-string">'s'</span>]);
 
-% simulation&#32;
+<span class="matlab-comment">% simulation&#32;</span>
 [resSim,~,~] = simulateRandom(objContrLin);
 
-% visualization
-figure; hold on; box on
-plotReach(resLin,[1,2],[.7 .7 .7]);
-plotReachTimePoint(resLin,[1,2],'r');
-plot(Param.R0,[1,2],'FaceColor','w','EdgeColor','k');
-plotSimulation(resSim,[1,2],'k');
-xlabel('v'); ylabel('\phi');
-title('Linear Controller');
+<span class="matlab-comment">% visualization</span>
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
+plotReach(resLin,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
+plotReachTimePoint(resLin,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'r'</span>);
+<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
+plotSimulation(resSim,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'k'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'v'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'\phi'</span>);
+<span class="matlab-builtin">title</span>(<span class="matlab-string">'Linear Controller'</span>);
 
-figure; hold on; box on
-plotReach(resLin,[3,4],[.7 .7 .7]);
-plotReachTimePoint(resLin,[3,4],'r');
-plot(Param.R0,[3,4],'FaceColor','w','EdgeColor','k');
-plotSimulation(resSim,[3,4],'k');
-xlabel('x'); ylabel('y');
-title('Linear Controller');
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
+plotReach(resLin,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
+plotReachTimePoint(resLin,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'r'</span>);
+<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
+plotSimulation(resSim,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'k'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'x'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'y'</span>);
+<span class="matlab-builtin">title</span>(<span class="matlab-string">'Linear Controller'</span>);
 </code></pre></div></div></section>
 <!-- Stirred Tank Reactor Section -->
 <!-- ID for navigation reference -->
@@ -126,96 +126,96 @@ title('Linear Controller');
 <div class="col-12">
 <!-- Section title -->
 <div class="col-12">
-<h2>Robot arm example</h2><div class="example-content"><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><p class="example-source"><a download="example_convInterContr_robotArm.m" href="../../data/examples/example_convInterContr_robotArm.m?v=51f05807cf9e" title="Download MATLAB source (.m)">Download MATLAB script</a></p></div><pre aria-label="MATLAB source code" tabindex="0"><code>% This script demonstrates the differences between the scaled linear
-% control law and the linear control law determined by solving an
-% optimization problem on the robot arm benchmark.
+<h2>Robot arm example</h2><div class="example-content"><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_convInterContr_robotArm.m" href="../../data/examples/example_convInterContr_robotArm.m?v=51f05807cf9e" title="Download MATLAB source (.m)">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-comment">% This script demonstrates the differences between the scaled linear</span>
+<span class="matlab-comment">% control law and the linear control law determined by solving an</span>
+<span class="matlab-comment">% optimization problem on the robot arm benchmark.</span>
 
-% load benchmark parameter
+<span class="matlab-comment">% load benchmark parameter</span>
 Param = param_robotArm();
 
 
-%% SCALED LINEAR CONTROL LAW
+<span class="matlab-comment">%% SCALED LINEAR CONTROL LAW</span>
 
-% define algorithm options
+<span class="matlab-comment">% define algorithm options</span>
 Opts = [];
 
-Opts.controller = 'linear';                 % controller&#32;
-Opts.approx.method = 'scaled';              % method to approx. contr. law
-Opts.Q = diag([10,10,1,1]);                 % state weighting matrix
-Opts.R = diag([0;0]);                       % input weighting matrix&#32;
-Opts.refTraj.Q = eye(4)./(0.05^2);          % state weighting (ref. traj.)
-Opts.refTraj.R = diag([1;1]./([3;1].^2));   % input weighting (ref. traj.)
+Opts.controller =&#32;<span class="matlab-string">'linear'</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% controller&#32;</span>
+Opts.approx.method =&#32;<span class="matlab-string">'scaled'</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% method to approx. contr. law</span>
+Opts.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">10</span>,<span class="matlab-number">10</span>,<span class="matlab-number">1</span>,<span class="matlab-number">1</span>]);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix</span>
+Opts.R =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">0</span>;<span class="matlab-number">0</span>]);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix&#32;</span>
+Opts.refTraj.Q =&#32;<span class="matlab-builtin">eye</span>(<span class="matlab-number">4</span>)./(<span class="matlab-number">0.05</span>^<span class="matlab-number">2</span>);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting (ref. traj.)</span>
+Opts.refTraj.R =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">1</span>;<span class="matlab-number">1</span>]./([<span class="matlab-number">3</span>;<span class="matlab-number">1</span>].^<span class="matlab-number">2</span>));&#32;&#32;&#32;<span class="matlab-comment">% input weighting (ref. traj.)</span>
 
-% controler synthesis
-clock = tic;
-[objContrScaled,resContrScaled] = ...
-    convexInterpolationControl('robotArm',Param,Opts);
-tComp = toc(clock);
+<span class="matlab-comment">% controler synthesis</span>
+<span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;
+[objContrScaled,resContrScaled] =&#32;<span class="matlab-keyword">...</span>
+    convexInterpolationControl(<span class="matlab-string">'robotArm'</span>,Param,Opts);
+tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);
 
-disp([newline,'Computation time (scaled linear controller): ', ...
-      num2str(tComp),'s', newline]);
+<span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Computation time (scaled linear controller): '</span>,&#32;<span class="matlab-keyword">...</span>
+&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-builtin">num2str</span>(tComp),<span class="matlab-string">'s'</span>,&#32;<span class="matlab-builtin">newline</span>]);
 
-% simulation&#32;
+<span class="matlab-comment">% simulation&#32;</span>
 [resSim,~,~] = simulateRandom(objContrScaled);
 
-% visualization
-figure; hold on; box on
-plotReach(resContrScaled,[1,3],[.7 .7 .7]);
-plotReachTimePoint(resContrScaled,[1,3],'b');
-plot(Param.R0,[1,3],'FaceColor','w','EdgeColor','k');
-plotSimulation(resSim,[1,3],'k');
-xlabel('$\theta_1$','interpreter','latex');
-ylabel('$\dot\theta_1$','interpreter','latex');
-title('Scaled Linear Control Law');
+<span class="matlab-comment">% visualization</span>
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
+plotReach(resContrScaled,[<span class="matlab-number">1</span>,<span class="matlab-number">3</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
+plotReachTimePoint(resContrScaled,[<span class="matlab-number">1</span>,<span class="matlab-number">3</span>],<span class="matlab-string">'b'</span>);
+<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">1</span>,<span class="matlab-number">3</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
+plotSimulation(resSim,[<span class="matlab-number">1</span>,<span class="matlab-number">3</span>],<span class="matlab-string">'k'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'$\theta_1$'</span>,<span class="matlab-string">'interpreter'</span>,<span class="matlab-string">'latex'</span>);
+<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'$\dot\theta_1$'</span>,<span class="matlab-string">'interpreter'</span>,<span class="matlab-string">'latex'</span>);
+<span class="matlab-builtin">title</span>(<span class="matlab-string">'Scaled Linear Control Law'</span>);
 
-figure; hold on; box on
-plotReach(resContrScaled,[2,4],[.7 .7 .7]);
-plotReachTimePoint(resContrScaled,[2,4],'b');
-plot(Param.R0,[2,4],'FaceColor','w','EdgeColor','k');
-plotSimulation(resSim,[2,4],'k');
-xlabel('$\theta_2$','interpreter','latex');
-ylabel('$\dot\theta_2$','interpreter','latex');
-title('Scaled Linear Control Law');
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
+plotReach(resContrScaled,[<span class="matlab-number">2</span>,<span class="matlab-number">4</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
+plotReachTimePoint(resContrScaled,[<span class="matlab-number">2</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'b'</span>);
+<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">2</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
+plotSimulation(resSim,[<span class="matlab-number">2</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'k'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'$\theta_2$'</span>,<span class="matlab-string">'interpreter'</span>,<span class="matlab-string">'latex'</span>);
+<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'$\dot\theta_2$'</span>,<span class="matlab-string">'interpreter'</span>,<span class="matlab-string">'latex'</span>);
+<span class="matlab-builtin">title</span>(<span class="matlab-string">'Scaled Linear Control Law'</span>);
 
 
 
-%% OPTIMIZED LINEAR CONTROL LAW
+<span class="matlab-comment">%% OPTIMIZED LINEAR CONTROL LAW</span>
 
-% adapt algorithm options
-Opts.controller = 'linear';             % controller
-Opts.approx.method = 'optimized';       % method to approx. contr. law
-Opts.approx.lambda = 0.5;               % tradeoff for approx. contr. law
+<span class="matlab-comment">% adapt algorithm options</span>
+Opts.controller =&#32;<span class="matlab-string">'linear'</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% controller</span>
+Opts.approx.method =&#32;<span class="matlab-string">'optimized'</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% method to approx. contr. law</span>
+Opts.approx.lambda =&#32;<span class="matlab-number">0.5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% tradeoff for approx. contr. law</span>
 
-% controller synthesis
-clock = tic;
-[objContrOptimized,resContrOptimized] = ...
-    convexInterpolationControl('robotArm',Param,Opts);
-tComp = toc(clock);
+<span class="matlab-comment">% controller synthesis</span>
+<span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;
+[objContrOptimized,resContrOptimized] =&#32;<span class="matlab-keyword">...</span>
+    convexInterpolationControl(<span class="matlab-string">'robotArm'</span>,Param,Opts);
+tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);
 
-disp([newline,'Computation time (optimized linear controller): ', ...
-      num2str(tComp),'s']);
+<span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Computation time (optimized linear controller): '</span>,&#32;<span class="matlab-keyword">...</span>
+&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-builtin">num2str</span>(tComp),<span class="matlab-string">'s'</span>]);
 
-% simulation&#32;
+<span class="matlab-comment">% simulation&#32;</span>
 [resSim,~,~] = simulateRandom(objContrOptimized);
 
-% visualization
-figure; hold on; box on
-plotReach(resContrOptimized,[1,3],[.7 .7 .7]);
-plotReachTimePoint(resContrOptimized,[1,3],'r');
-plot(Param.R0,[1,3],'FaceColor','w','EdgeColor','k');
-plotSimulation(resSim,[1,3],'k');
-xlabel('$\theta_1$','interpreter','latex');
-ylabel('$\dot\theta_1$','interpreter','latex');
-title('Optimized Linear Control Law');
+<span class="matlab-comment">% visualization</span>
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
+plotReach(resContrOptimized,[<span class="matlab-number">1</span>,<span class="matlab-number">3</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
+plotReachTimePoint(resContrOptimized,[<span class="matlab-number">1</span>,<span class="matlab-number">3</span>],<span class="matlab-string">'r'</span>);
+<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">1</span>,<span class="matlab-number">3</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
+plotSimulation(resSim,[<span class="matlab-number">1</span>,<span class="matlab-number">3</span>],<span class="matlab-string">'k'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'$\theta_1$'</span>,<span class="matlab-string">'interpreter'</span>,<span class="matlab-string">'latex'</span>);
+<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'$\dot\theta_1$'</span>,<span class="matlab-string">'interpreter'</span>,<span class="matlab-string">'latex'</span>);
+<span class="matlab-builtin">title</span>(<span class="matlab-string">'Optimized Linear Control Law'</span>);
 
-figure; hold on; box on
-plotReach(resContrOptimized,[2,4],[.7 .7 .7]);
-plotReachTimePoint(resContrOptimized,[2,4],'r');
-plot(Param.R0,[2,4],'FaceColor','w','EdgeColor','k');
-plotSimulation(resSim,[2,4],'k');
-xlabel('$\theta_2$','interpreter','latex');
-ylabel('$\dot\theta_2$','interpreter','latex');
-title('Optimized Linear Control Law');
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
+plotReach(resContrOptimized,[<span class="matlab-number">2</span>,<span class="matlab-number">4</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
+plotReachTimePoint(resContrOptimized,[<span class="matlab-number">2</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'r'</span>);
+<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">2</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
+plotSimulation(resSim,[<span class="matlab-number">2</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'k'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'$\theta_2$'</span>,<span class="matlab-string">'interpreter'</span>,<span class="matlab-string">'latex'</span>);
+<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'$\dot\theta_2$'</span>,<span class="matlab-string">'interpreter'</span>,<span class="matlab-string">'latex'</span>);
+<span class="matlab-builtin">title</span>(<span class="matlab-string">'Optimized Linear Control Law'</span>);
 </code></pre></div></div>
 </div>
 </div>
@@ -233,5 +233,5 @@ title('Optimized Linear Control Law');
 <!--        }, 20);-->
 <!--    }, 5500);-->
 <!--</script>-->
-<script src="../../scripts/site.js"></script><script defer="" src="../../scripts/result-animation.js?v=66b77da59b"></script></body>
+<script src="../../scripts/site.js?v=16232232cc"></script><script defer="" src="../../scripts/result-animation.js?v=66b77da59b"></script></body>
 </html>

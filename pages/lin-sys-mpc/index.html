@@ -22,7 +22,7 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=2704a7230e" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=32e2843ca4" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -39,50 +39,50 @@
 </div><section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Double-integrator example</h2>
 <p>The controller steers a double integrator toward its terminal region. The axes show position and velocity.</p>
-<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_linSysMPC_doubleIntegrator.json?v=38ab300f8bb3"><img alt="Double-integrator example" loading="lazy" src="../../data/results/full-suite/example_linSysMPC_doubleIntegrator/figure-01.png?v=651da14f2ae1"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><p class="example-source"><a download="example_linSysMPC_doubleIntegrator.m" href="../../data/results/full-suite/example_linSysMPC_doubleIntegrator/source.m?v=eb1f957b3311">Download MATLAB script</a></p></div><pre aria-label="MATLAB source code" tabindex="0"><code>% This script demonstrates linear model predictive control for the
-% double integrator benchmark
+<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_linSysMPC_doubleIntegrator.json?v=38ab300f8bb3"><img alt="Double-integrator example" loading="lazy" src="../../data/results/full-suite/example_linSysMPC_doubleIntegrator/figure-01.png?v=651da14f2ae1"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_linSysMPC_doubleIntegrator.m" href="../../data/results/full-suite/example_linSysMPC_doubleIntegrator/source.m?v=eb1f957b3311">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-comment">% This script demonstrates linear model predictive control for the</span>
+<span class="matlab-comment">% double integrator benchmark</span>
 
-% load system parameter
+<span class="matlab-comment">% load system parameter</span>
 ParamTerm = param_doubleIntegrator();
-ParamTerm = rmfield(ParamTerm,'R0');
+ParamTerm =&#32;<span class="matlab-builtin">rmfield</span>(ParamTerm,<span class="matlab-string">'R0'</span>);
 
 Param = ParamTerm;
-Param.xf = zeros(2,1);
-Param.x0 = [3;-3];
+Param.xf =&#32;<span class="matlab-builtin">zeros</span>(<span class="matlab-number">2</span>,<span class="matlab-number">1</span>);
+Param.x0 = [<span class="matlab-number">3</span>;-<span class="matlab-number">3</span>];
 
-% compute terminal region
+<span class="matlab-comment">% compute terminal region</span>
 OptsTerm = [];
-OptsTerm.Tdomain = interval(-ones(2,1),ones(2,1));
-OptsTerm.timeStep = 0.1;
-OptsTerm.N = 30;
-OptsTerm.Q = eye(2);
-OptsTerm.R = eye(1);
-OptsTerm.terminalRegionType = 'fixed';
-OptsTerm.terminalRegionSet = 'zonotope';
-OptsTerm.genMethod = 'spherical';
-OptsTerm.nGenerators = 10;
+OptsTerm.Tdomain = interval(-<span class="matlab-builtin">ones</span>(<span class="matlab-number">2</span>,<span class="matlab-number">1</span>),<span class="matlab-builtin">ones</span>(<span class="matlab-number">2</span>,<span class="matlab-number">1</span>));
+OptsTerm.timeStep =&#32;<span class="matlab-number">0.1</span>;
+OptsTerm.N =&#32;<span class="matlab-number">30</span>;
+OptsTerm.Q =&#32;<span class="matlab-builtin">eye</span>(<span class="matlab-number">2</span>);
+OptsTerm.R =&#32;<span class="matlab-builtin">eye</span>(<span class="matlab-number">1</span>);
+OptsTerm.terminalRegionType =&#32;<span class="matlab-string">'fixed'</span>;
+OptsTerm.terminalRegionSet =&#32;<span class="matlab-string">'zonotope'</span>;
+OptsTerm.genMethod =&#32;<span class="matlab-string">'spherical'</span>;
+OptsTerm.nGenerators =&#32;<span class="matlab-number">10</span>;
 
-T = computeTerminalRegion('doubleIntegrator','linSys', ...
+T = computeTerminalRegion(<span class="matlab-string">'doubleIntegrator'</span>,<span class="matlab-string">'linSys'</span>,&#32;<span class="matlab-keyword">...</span>
                                                     ParamTerm,OptsTerm);
 
-% controller settings
+<span class="matlab-comment">% controller settings</span>
 Opts = [];
-Opts.termReg = T;           % terminal region&#32;
-Opts.tOpt = 8;              % prediction horizon
-Opts.N = 40;                % number of time steps
-Opts.realTime = true;       % require that computations run in real time
+Opts.termReg = T;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% terminal region&#32;</span>
+Opts.tOpt =&#32;<span class="matlab-number">8</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% prediction horizon</span>
+Opts.N =&#32;<span class="matlab-number">40</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span>
+Opts.realTime =&#32;<span class="matlab-builtin">true</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% require that computations run in real time</span>
 
-% model predictive control
-res = linSysMPC('doubleIntegrator',Param,Opts);
+<span class="matlab-comment">% model predictive control</span>
+res = linSysMPC(<span class="matlab-string">'doubleIntegrator'</span>,Param,Opts);
 
-% visualization
-figure; hold on; box on
-plot(Opts.termReg.set,[1,2],'FaceColor',[100 182 100]./255,...
-     'EdgeColor','none','FaceAlpha',0.8);
-plotReach(res,[1,2],[.7 .7 .7]);
-plotReachTimePoint(res,[1,2],'b');
-plotSimulation(res,[1,2],'r');
-xlabel('x_1'); ylabel('x_2');</code></pre></div></div></section>
+<span class="matlab-comment">% visualization</span>
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
+<span class="matlab-builtin">plot</span>(Opts.termReg.set,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,[<span class="matlab-number">100</span>&#32;<span class="matlab-number">182</span>&#32;<span class="matlab-number">100</span>]./<span class="matlab-number">255</span>,<span class="matlab-keyword">...</span>
+&#32;&#32;&#32;&#32;&#32;<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'none'</span>,<span class="matlab-string">'FaceAlpha'</span>,<span class="matlab-number">0.8</span>);
+plotReach(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
+plotReachTimePoint(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'b'</span>);
+plotSimulation(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'r'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'x_1'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'x_2'</span>);</code></pre></div></div></section>
 <!-- Stirred Tank Reactor Section -->
 <!-- ID for navigation reference -->
 <hr/>
@@ -99,5 +99,5 @@ xlabel('x_1'); ylabel('x_2');</code></pre></div></div></section>
 <!--        }, 20);-->
 <!--    }, 5500);-->
 <!--</script>-->
-<script src="../../scripts/site.js"></script><script defer="" src="../../scripts/result-animation.js?v=66b77da59b"></script></body>
+<script src="../../scripts/site.js?v=16232232cc"></script><script defer="" src="../../scripts/result-animation.js?v=66b77da59b"></script></body>
 </html>

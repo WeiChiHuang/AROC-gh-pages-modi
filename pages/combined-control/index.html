@@ -22,7 +22,7 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=2704a7230e" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=32e2843ca4" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -39,52 +39,52 @@
 </div><section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Car control with combined feedback and feedforward</h2>
 <p>The example applies the combined controller to a car maneuver.</p>
-<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_combinedContr_car.json?v=abf364123db1"><img alt="Car control with combined feedback and feedforward" loading="lazy" src="../../data/results/full-suite/example_combinedContr_car/figure-01.png?v=8fcb92f5512d"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><p class="example-source"><a download="example_combinedContr_car.m" href="../../data/results/full-suite/example_combinedContr_car/source.m?v=8421cab51933">Download MATLAB script</a></p></div><pre aria-label="MATLAB source code" tabindex="0"><code>% This script demonstrates the Reachset Optimal Control Algorithm on the&#32;
-% turn right maneuver of a car
+<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_combinedContr_car.json?v=abf364123db1"><img alt="Car control with combined feedback and feedforward" loading="lazy" src="../../data/results/full-suite/example_combinedContr_car/figure-01.png?v=8fcb92f5512d"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_combinedContr_car.m" href="../../data/results/full-suite/example_combinedContr_car/source.m?v=8421cab51933">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-comment">% This script demonstrates the Reachset Optimal Control Algorithm on the&#32;</span>
+<span class="matlab-comment">% turn right maneuver of a car</span>
 
-% load benchmark parameter
+<span class="matlab-comment">% load benchmark parameter</span>
 Param = param_car();
 
-% define algorithm options
+<span class="matlab-comment">% define algorithm options</span>
 Opts = [];
 
-Opts.N = 10;                  % number of time steps
-Opts.reachSteps = 5;          % number of reachability steps (optimization)
-Opts.reachStepsFin = 25;      % num. of reach. steps (final reachable set)
-Opts.maxIter = 3;             % max. number of iterations for optimization
-Opts.finStateCon = false;     % final reach. set in shifted init. set
-Opts.scale = [0.3;0.7];       % scaling factor for tightend input set
-Opts.Q = diag([0.5 1 1 1]);   % state weighting matrix
-Opts.R = 0.02*eye(2);         % input weighting matrix
-Opts.Qff = diag([1,10,1,1]);  % state weighting matrix (feedforward contr.)
-Opts.Rff = 0.01*eye(2);       % input weighting matrix (feedforward contr.)
-Opts.refTraj.Q = eye(4);      % state weighting matrix (reference traj.)
-Opts.refTraj.R = Opts.Rff;    % input weighting matrix (reference traj.)
+Opts.N =&#32;<span class="matlab-number">10</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span>
+Opts.reachSteps =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of reachability steps (optimization)</span>
+Opts.reachStepsFin =&#32;<span class="matlab-number">25</span>;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% num. of reach. steps (final reachable set)</span>
+Opts.maxIter =&#32;<span class="matlab-number">3</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% max. number of iterations for optimization</span>
+Opts.finStateCon =&#32;<span class="matlab-builtin">false</span>;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% final reach. set in shifted init. set</span>
+Opts.scale = [<span class="matlab-number">0.3</span>;<span class="matlab-number">0.7</span>];&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% scaling factor for tightend input set</span>
+Opts.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">0.5</span>&#32;<span class="matlab-number">1</span>&#32;<span class="matlab-number">1</span>&#32;<span class="matlab-number">1</span>]);&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix</span>
+Opts.R =&#32;<span class="matlab-number">0.02</span>*<span class="matlab-builtin">eye</span>(<span class="matlab-number">2</span>);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix</span>
+Opts.Qff =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">1</span>,<span class="matlab-number">10</span>,<span class="matlab-number">1</span>,<span class="matlab-number">1</span>]);&#32;&#32;<span class="matlab-comment">% state weighting matrix (feedforward contr.)</span>
+Opts.Rff =&#32;<span class="matlab-number">0.01</span>*<span class="matlab-builtin">eye</span>(<span class="matlab-number">2</span>);&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix (feedforward contr.)</span>
+Opts.refTraj.Q =&#32;<span class="matlab-builtin">eye</span>(<span class="matlab-number">4</span>);&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix (reference traj.)</span>
+Opts.refTraj.R = Opts.Rff;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix (reference traj.)</span>
 
-% offline phase computations
-clock = tic;
-[objContr,res] = combinedControl('car',Param,Opts);
-tComp = toc(clock);
+<span class="matlab-comment">% offline phase computations</span>
+<span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;
+[objContr,res] = combinedControl(<span class="matlab-string">'car'</span>,Param,Opts);
+tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);
 
-disp(['Computation time: ',num2str(tComp),' s']);
+<span class="matlab-builtin">disp</span>([<span class="matlab-string">'Computation time: '</span>,<span class="matlab-builtin">num2str</span>(tComp),<span class="matlab-string">' s'</span>]);
 
-% simulation&#32;
+<span class="matlab-comment">% simulation&#32;</span>
 [resSim,~,~] = simulateRandom(objContr);
 
-% visualization
-figure; hold on; box on
-plotReach(res,[1,2],[.7 .7 .7]);
-plotReachTimePoint(res,[1,2],'b');
-plot(Param.R0,[1,2],'FaceColor','w','EdgeColor','k');
-plotSimulation(resSim,[1,2],'k');
-xlabel('v'); ylabel('\phi');
+<span class="matlab-comment">% visualization</span>
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
+plotReach(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
+plotReachTimePoint(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'b'</span>);
+<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
+plotSimulation(resSim,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'k'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'v'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'\phi'</span>);
 
-figure; hold on; box on
-plotReach(res,[3,4],[.7 .7 .7]);
-plotReachTimePoint(res,[3,4],'b');
-plot(Param.R0,[3,4],'FaceColor','w','EdgeColor','k');
-plotSimulation(resSim,[3,4],'k');
-xlabel('x'); ylabel('y');</code></pre></div></div></section>
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
+plotReach(res,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
+plotReachTimePoint(res,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'b'</span>);
+<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
+plotSimulation(resSim,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'k'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'x'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'y'</span>);</code></pre></div></div></section>
 <!-- Stirred Tank Reactor Section -->
 <!-- ID for navigation reference -->
 <hr/>
@@ -101,5 +101,5 @@ xlabel('x'); ylabel('y');</code></pre></div></div></section>
 <!--        }, 20);-->
 <!--    }, 5500);-->
 <!--</script>-->
-<script src="../../scripts/site.js"></script><script defer="" src="../../scripts/result-animation.js?v=66b77da59b"></script></body>
+<script src="../../scripts/site.js?v=16232232cc"></script><script defer="" src="../../scripts/result-animation.js?v=66b77da59b"></script></body>
 </html>

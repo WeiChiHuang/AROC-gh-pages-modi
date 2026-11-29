@@ -22,7 +22,7 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=2704a7230e" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=32e2843ca4" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -39,43 +39,43 @@
 </div><section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Car control with a polynomial controller</h2>
 <p>This example uses a polynomial control law to steer a car through a motion primitive.</p>
-<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_polyContr_car.json?v=b5779b76cb25"><img alt="Car control with a polynomial controller" loading="lazy" src="../../data/results/full-suite/example_polyContr_car/figure-01.png?v=43f74ed37a65"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><p class="example-source"><a download="example_polyContr_car.m" href="../../data/results/full-suite/example_polyContr_car/source.m?v=f10f90ab4a1a">Download MATLAB script</a></p></div><pre aria-label="MATLAB source code" tabindex="0"><code>% This script demonstrates the controller synthesis algorithm using a
-% polynomial control law on the turn right maneuver of a car
+<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_polyContr_car.json?v=b5779b76cb25"><img alt="Car control with a polynomial controller" loading="lazy" src="../../data/results/full-suite/example_polyContr_car/figure-01.png?v=43f74ed37a65"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_polyContr_car.m" href="../../data/results/full-suite/example_polyContr_car/source.m?v=f10f90ab4a1a">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-comment">% This script demonstrates the controller synthesis algorithm using a</span>
+<span class="matlab-comment">% polynomial control law on the turn right maneuver of a car</span>
 
-% load benchmark parameters
+<span class="matlab-comment">% load benchmark parameters</span>
 Param = param_car();
 
-% define algorithm options
+<span class="matlab-comment">% define algorithm options</span>
 Opts = [];
 
-Opts.N = 5;                 % number of time steps
-Opts.Ninter = 5;            % number of intermediate time steps
-Opts.ctrlOrder = 1;         % polynomial order of the controller
-Opts.Q = diag([1,2,1,1]);   % state weighting matrix
+Opts.N =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span>
+Opts.Ninter =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of intermediate time steps</span>
+Opts.ctrlOrder =&#32;<span class="matlab-number">1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% polynomial order of the controller</span>
+Opts.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">1</span>,<span class="matlab-number">2</span>,<span class="matlab-number">1</span>,<span class="matlab-number">1</span>]);&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix</span>
 
-clock = tic;
-[objContr,res] = polynomialControl('car',Param,Opts);
-tComp = toc(clock);
+<span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;
+[objContr,res] = polynomialControl(<span class="matlab-string">'car'</span>,Param,Opts);
+tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);
 
-disp([newline,'Computation time: ',num2str(tComp),'s']);
+<span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Computation time: '</span>,<span class="matlab-builtin">num2str</span>(tComp),<span class="matlab-string">'s'</span>]);
 
-% simulation&#32;
+<span class="matlab-comment">% simulation&#32;</span>
 [resSim,~,~] = simulateRandom(objContr);
 
-% visualization
-figure; hold on; box on
-plotReach(res,[1,2],[.7 .7 .7]);
-plotReachTimePoint(res,[1,2],'b');
-plot(Param.R0,[1,2],'FaceColor','w','EdgeColor','k');
-plotSimulation(resSim,[1,2],'k');
-xlabel('v'); ylabel('\phi');
+<span class="matlab-comment">% visualization</span>
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
+plotReach(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
+plotReachTimePoint(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'b'</span>);
+<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
+plotSimulation(resSim,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'k'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'v'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'\phi'</span>);
 
-figure; hold on; box on
-plotReach(res,[3,4],[.7 .7 .7]);
-plotReachTimePoint(res,[3,4],'b');
-plot(Param.R0,[3,4],'FaceColor','w','EdgeColor','k');
-plotSimulation(resSim,[3,4],'k');
-xlabel('x'); ylabel('y');</code></pre></div></div></section>
+<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
+plotReach(res,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
+plotReachTimePoint(res,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'b'</span>);
+<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
+plotSimulation(resSim,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'k'</span>);
+<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'x'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'y'</span>);</code></pre></div></div></section>
 <!-- Stirred Tank Reactor Section -->
 <!-- ID for navigation reference -->
 <hr/>
@@ -92,5 +92,5 @@ xlabel('x'); ylabel('y');</code></pre></div></div></section>
 <!--        }, 20);-->
 <!--    }, 5500);-->
 <!--</script>-->
-<script src="../../scripts/site.js"></script><script defer="" src="../../scripts/result-animation.js?v=66b77da59b"></script></body>
+<script src="../../scripts/site.js?v=16232232cc"></script><script defer="" src="../../scripts/result-animation.js?v=66b77da59b"></script></body>
 </html>

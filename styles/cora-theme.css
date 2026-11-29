@@ -49,8 +49,17 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .example-content>* { min-width:0; }
 .example-code-toolbar { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; margin-bottom:8px; }
 .example-code-toolbar h3 { font-size:1.125rem; margin:0; }
+.example-code-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; }
+.copy-matlab-code { min-inline-size:6.25rem; min-height:36px; }
+.copy-matlab-code[hidden] { display:none; }
+.copy-status:not([data-state="error"]) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.copy-status[data-state="error"] { display:block; color:#8a2626; font-size:.875rem; margin-bottom:8px; }
 .example-source { font-size:.875rem; margin:0; }
 .example-code pre { max-height:27rem; margin:0; padding:14px 16px; font-size:.875rem; line-height:1.5; tab-size:4; }
+.example-code .matlab-comment { color:#356545; }
+.example-code .matlab-keyword,.example-code .matlab-builtin { color:#18479c; }
+.example-code .matlab-string { color:#733288; }
+.example-code .matlab-number { color:#824509; }
 .example-code:only-child { max-width:52rem; }
 @media(min-width:992px) {
  .example-content:has(.example-player) { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; }
@@ -90,6 +99,7 @@ mjx-container.MathJax { display:inline-block!important; max-width:100%; overflow
  .method-page h1 { font-size:1.8rem; }
  .result-animation { padding:8px; }
  .animation-controls button,.animation-controls select { min-height:42px; }
+ .copy-matlab-code { min-height:42px; }
  .animation-loop { min-height:42px; }
  .animation-controls input[type=range] { min-height:32px; margin:0; }
  .animation-legend { font-size:.75rem; }
