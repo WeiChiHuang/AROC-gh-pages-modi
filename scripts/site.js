@@ -55,16 +55,21 @@ async function copyCode(text) {
 function enableCodeExpansion(example, pre) {
   const button = example.querySelector('button.expand-matlab-code');
   if (!pre || !button) return;
+  const header = button.closest('.example-code-header');
+  const toolbar = button.closest('.example-code-toolbar');
 
   const updateVisibility = () => {
     button.hidden = !example.hasAttribute('data-code-expanded') && pre.scrollHeight <= pre.clientHeight + 1;
   };
   button.addEventListener('click', () => {
     const expanded = !example.hasAttribute('data-code-expanded');
+    const wasPinned = !expanded && header && toolbar && getComputedStyle(header).position === 'sticky' &&
+      toolbar.getBoundingClientRect().top > example.getBoundingClientRect().top + 1;
     example.toggleAttribute('data-code-expanded', expanded);
     button.setAttribute('aria-expanded', String(expanded));
     button.textContent = expanded ? 'Collapse code' : 'Expand code';
     updateVisibility();
+    if (wasPinned) header.scrollIntoView({block: 'start', inline: 'nearest'});
     button.focus({preventScroll: true});
   });
   updateVisibility();
