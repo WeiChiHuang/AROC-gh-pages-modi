@@ -23,7 +23,7 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=32e2843ca4" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=fe6dbff961" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -43,93 +43,93 @@
 </div><section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Nonlinear system example</h2>
 <p>The animation shows reachable sets and sample trajectories as reachset MPC controls a nonlinear system.</p>
-<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_reachsetMPC_artificialSystem1.json?v=88afc749fd1f"><img alt="Nonlinear system example" loading="lazy" src="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/figure-01.png?v=48d5af141e5d"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_reachsetMPC_artificialSystem1.m" href="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/source.m?v=aa25447767be">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-comment">% This script demonstrates the Reachset Model Predictive Control algorithm</span>
-<span class="matlab-comment">% for the artificial system benchmark</span>
-
-<span class="matlab-comment">% load benchmark parameter</span>
-Param = param_artificialSystem();
-
-<span class="matlab-comment">% define algorithm settings</span>
-Opts = [];
-
-Opts.N =&#32;<span class="matlab-number">15</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span>
-Opts.reachSteps =&#32;<span class="matlab-number">10</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of reachability steps</span>
-Opts.tOpt =&#32;<span class="matlab-number">90</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% final time for optimization horizon</span>
-Opts.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">3</span>,<span class="matlab-number">3</span>]);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix&#32;&#32;</span>
-Opts.R =&#32;<span class="matlab-number">0.1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix</span>
-Opts.Qlqr =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">10</span>;<span class="matlab-number">10</span>]);&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix (feedback control)</span>
-Opts.Rlqr =&#32;<span class="matlab-number">0.2</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix (feedback control)</span>
-Opts.scale =&#32;<span class="matlab-number">0.75</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% scaling factor for tightend input set</span>
-Opts.tComp =&#32;<span class="matlab-number">2.5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% allocated computation time</span>
-Opts.alpha =&#32;<span class="matlab-number">0.1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% contraction rate</span>
-Opts.maxIter =&#32;<span class="matlab-number">12</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% max number of iterations for opt. control</span>
-
-<span class="matlab-comment">% terminal region (see Sec.5 in Yu et al. (2013): "Tube MPC scheme based on&#32;</span>
-<span class="matlab-comment">% robust control invariant set with application to Lipschitz nonlinear&#32;</span>
-<span class="matlab-comment">% systems", Systems &amp; Control Letters)</span>
-
-E =&#32;<span class="matlab-builtin">ellipsoid</span>(<span class="matlab-builtin">inv</span>([<span class="matlab-number">7.9997</span> -<span class="matlab-number">12.2019</span>; -<span class="matlab-number">12.2019</span>&#32;<span class="matlab-number">27.0777</span>]./<span class="matlab-number">10</span>));
-Z = zonotope(E,<span class="matlab-string">'inner:norm_bnd'</span>,<span class="matlab-number">10</span>);
-
-Opts.termReg = polytope(Z);
-
-<span class="matlab-comment">% execute reachset model predictive control algorithm</span>
-res = reachsetMPC(<span class="matlab-string">'artificialSystem'</span>,Param,Opts);
-
-<span class="matlab-comment">% visualization</span>
-<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
-<span class="matlab-builtin">plot</span>(Opts.termReg,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,[<span class="matlab-number">100</span>&#32;<span class="matlab-number">182</span>&#32;<span class="matlab-number">100</span>]./<span class="matlab-number">255</span>,<span class="matlab-keyword">...</span>
-&#32;&#32;&#32;&#32;&#32;<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'none'</span>,<span class="matlab-string">'FaceAlpha'</span>,<span class="matlab-number">0.8</span>);
-plotReach(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
-plotReachTimePoint(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'b'</span>);
-plotSimulation(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'r'</span>);
-<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'x_1'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'x_2'</span>);
-<span class="matlab-builtin">xlim</span>([-<span class="matlab-number">0.6</span>,<span class="matlab-number">0.8</span>]);&#32;<span class="matlab-builtin">ylim</span>([-<span class="matlab-number">0.8</span>,-<span class="matlab-number">0.4</span>]);</code></pre></div></div></section>
+<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_reachsetMPC_artificialSystem1.json?v=88afc749fd1f"><img alt="Nonlinear system example" loading="lazy" src="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/figure-01.png?v=48d5af141e5d"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_reachsetMPC_artificialSystem1.m" href="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/source.m?v=aa25447767be">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrates the Reachset Model Predictive Control algorithm</span></span>
+<span class="matlab-line" data-line="2"><span class="matlab-comment">% for the artificial system benchmark</span></span>
+<span class="matlab-line" data-line="3"></span>
+<span class="matlab-line" data-line="4"><span class="matlab-comment">% load benchmark parameter</span></span>
+<span class="matlab-line" data-line="5">Param = param_artificialSystem();</span>
+<span class="matlab-line" data-line="6"></span>
+<span class="matlab-line" data-line="7"><span class="matlab-comment">% define algorithm settings</span></span>
+<span class="matlab-line" data-line="8">Opts = [];</span>
+<span class="matlab-line" data-line="9"></span>
+<span class="matlab-line" data-line="10">Opts.N =&#32;<span class="matlab-number">15</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span></span>
+<span class="matlab-line" data-line="11">Opts.reachSteps =&#32;<span class="matlab-number">10</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of reachability steps</span></span>
+<span class="matlab-line" data-line="12">Opts.tOpt =&#32;<span class="matlab-number">90</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% final time for optimization horizon</span></span>
+<span class="matlab-line" data-line="13">Opts.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">3</span>,<span class="matlab-number">3</span>]);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix&#32;&#32;</span></span>
+<span class="matlab-line" data-line="14">Opts.R =&#32;<span class="matlab-number">0.1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix</span></span>
+<span class="matlab-line" data-line="15">Opts.Qlqr =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">10</span>;<span class="matlab-number">10</span>]);&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix (feedback control)</span></span>
+<span class="matlab-line" data-line="16">Opts.Rlqr =&#32;<span class="matlab-number">0.2</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix (feedback control)</span></span>
+<span class="matlab-line" data-line="17">Opts.scale =&#32;<span class="matlab-number">0.75</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% scaling factor for tightend input set</span></span>
+<span class="matlab-line" data-line="18">Opts.tComp =&#32;<span class="matlab-number">2.5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% allocated computation time</span></span>
+<span class="matlab-line" data-line="19">Opts.alpha =&#32;<span class="matlab-number">0.1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% contraction rate</span></span>
+<span class="matlab-line" data-line="20">Opts.maxIter =&#32;<span class="matlab-number">12</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% max number of iterations for opt. control</span></span>
+<span class="matlab-line" data-line="21"></span>
+<span class="matlab-line" data-line="22"><span class="matlab-comment">% terminal region (see Sec.5 in Yu et al. (2013): "Tube MPC scheme based on&#32;</span></span>
+<span class="matlab-line" data-line="23"><span class="matlab-comment">% robust control invariant set with application to Lipschitz nonlinear&#32;</span></span>
+<span class="matlab-line" data-line="24"><span class="matlab-comment">% systems", Systems &amp; Control Letters)</span></span>
+<span class="matlab-line" data-line="25"></span>
+<span class="matlab-line" data-line="26">E =&#32;<span class="matlab-builtin">ellipsoid</span>(<span class="matlab-builtin">inv</span>([<span class="matlab-number">7.9997</span> -<span class="matlab-number">12.2019</span>; -<span class="matlab-number">12.2019</span>&#32;<span class="matlab-number">27.0777</span>]./<span class="matlab-number">10</span>));</span>
+<span class="matlab-line" data-line="27">Z = zonotope(E,<span class="matlab-string">'inner:norm_bnd'</span>,<span class="matlab-number">10</span>);</span>
+<span class="matlab-line" data-line="28"></span>
+<span class="matlab-line" data-line="29">Opts.termReg = polytope(Z);</span>
+<span class="matlab-line" data-line="30"></span>
+<span class="matlab-line" data-line="31"><span class="matlab-comment">% execute reachset model predictive control algorithm</span></span>
+<span class="matlab-line" data-line="32">res = reachsetMPC(<span class="matlab-string">'artificialSystem'</span>,Param,Opts);</span>
+<span class="matlab-line" data-line="33"></span>
+<span class="matlab-line" data-line="34"><span class="matlab-comment">% visualization</span></span>
+<span class="matlab-line" data-line="35"><span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span></span>
+<span class="matlab-line" data-line="36"><span class="matlab-builtin">plot</span>(Opts.termReg,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,[<span class="matlab-number">100</span>&#32;<span class="matlab-number">182</span>&#32;<span class="matlab-number">100</span>]./<span class="matlab-number">255</span>,<span class="matlab-keyword">...</span></span>
+<span class="matlab-line" data-line="37">&#32;&#32;&#32;&#32;&#32;<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'none'</span>,<span class="matlab-string">'FaceAlpha'</span>,<span class="matlab-number">0.8</span>);</span>
+<span class="matlab-line" data-line="38">plotReach(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);</span>
+<span class="matlab-line" data-line="39">plotReachTimePoint(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'b'</span>);</span>
+<span class="matlab-line" data-line="40">plotSimulation(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'r'</span>);</span>
+<span class="matlab-line" data-line="41"><span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'x_1'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'x_2'</span>);</span>
+<span class="matlab-line" data-line="42"><span class="matlab-builtin">xlim</span>([-<span class="matlab-number">0.6</span>,<span class="matlab-number">0.8</span>]);&#32;<span class="matlab-builtin">ylim</span>([-<span class="matlab-number">0.8</span>,-<span class="matlab-number">0.4</span>]);</span></code></pre></div></div></section>
 <section aria-labelledby="stirred-tank-title" class="method-example" id="stirredtankreactor">
 <h2 id="stirred-tank-title">Stirred tank reactor example</h2>
 <p>Reachset MPC regulates the concentration and temperature of a reactor with an exothermic reaction. The animation shows both quantities relative to their equilibrium values.</p>
 <div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_reachsetMPC_stirredTankReactor1.json?v=604eb106c4b8">
 <img alt="Reachable sets and sample trajectories for concentration and temperature in a stirred tank reactor" loading="lazy" src="../../data/results/full-suite/example_reachsetMPC_stirredTankReactor1/figure-01.png?v=a16d10e72aba"/>
-</div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_reachsetMPC_stirredTankReactor1.m" href="../../data/results/full-suite/example_reachsetMPC_stirredTankReactor1/source.m?v=5fcdc9c34ff7">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-comment">% This script demonstrates the Reachset Model Predictive Control algorithm</span>
-<span class="matlab-comment">% for the stirred tank reactor benchmark</span>
-
-<span class="matlab-comment">% load benchmark parameter</span>
-Param = param_stirredTankReactor();
-
-<span class="matlab-comment">% define algorithm options</span>
-Opts = [];
-
-Opts.N =&#32;<span class="matlab-number">11</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span>
-Opts.reachSteps =&#32;<span class="matlab-number">1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of reachability steps</span>
-Opts.tOpt =&#32;<span class="matlab-number">19.8</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% final time for optimization horizon</span>
-Opts.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">100</span>,<span class="matlab-number">1</span>]);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix&#32;&#32;</span>
-Opts.R =&#32;<span class="matlab-number">1e-12</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix</span>
-Opts.Qlqr =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">1</span>;<span class="matlab-number">1</span>]);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix (feedback control)</span>
-Opts.Rlqr =&#32;<span class="matlab-number">100</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix (feedback control)</span>
-Opts.scale =&#32;<span class="matlab-number">0.9556</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% scaling factor for tightend input set</span>
-Opts.tComp =&#32;<span class="matlab-number">0.54</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% allocated computation time</span>
-Opts.alpha =&#32;<span class="matlab-number">0.1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% contraction rate</span>
-Opts.maxIter =&#32;<span class="matlab-number">12</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% max number of iterations for opt. control</span>
-
-<span class="matlab-comment">% terminal region (see Sec. IV in Schuermann et al. (2018): "Reachset Model&#32;</span>
-<span class="matlab-comment">% Predictive Control for Disturbed Nonlinear Systems", CDC)</span>
-A = [-<span class="matlab-number">1.0000</span>&#32;<span class="matlab-number">0</span>;<span class="matlab-number">1.0000</span>&#32;<span class="matlab-number">0</span>;<span class="matlab-number">30.0000</span> -<span class="matlab-number">1.0000</span>;<span class="matlab-number">66.6526</span> -<span class="matlab-number">4.8603</span>;-<span class="matlab-number">66.6526</span>&#32;<span class="matlab-number">4.8603</span>];
-b = [<span class="matlab-number">0.3000</span>;<span class="matlab-number">0.0620</span>;<span class="matlab-number">11.8400</span>;<span class="matlab-number">65.0000</span>;<span class="matlab-number">15.0000</span>];
-
-Opts.termReg = polytope(A,b);
-
-<span class="matlab-comment">% execute model predictive control algorithm</span>
-res = reachsetMPC(<span class="matlab-string">'stirredTankReactor'</span>,Param,Opts);
-
-<span class="matlab-comment">% visualization</span>
-<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
-<span class="matlab-builtin">plot</span>(Opts.termReg,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,[<span class="matlab-number">100</span>&#32;<span class="matlab-number">182</span>&#32;<span class="matlab-number">100</span>]./<span class="matlab-number">255</span>,<span class="matlab-keyword">...</span>
-&#32;&#32;&#32;&#32;&#32;<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'none'</span>,<span class="matlab-string">'FaceAlpha'</span>,<span class="matlab-number">0.8</span>);
-plotReach(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
-plotReachTimePoint(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'b'</span>);
-plotSimulation(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'r'</span>);
-<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'C_A'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'T'</span>);
-<span class="matlab-builtin">xlim</span>([-<span class="matlab-number">0.2</span>,<span class="matlab-number">0.15</span>]);&#32;<span class="matlab-builtin">ylim</span>([-<span class="matlab-number">50</span>,<span class="matlab-number">5</span>]);</code></pre></div></div>
+</div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_reachsetMPC_stirredTankReactor1.m" href="../../data/results/full-suite/example_reachsetMPC_stirredTankReactor1/source.m?v=5fcdc9c34ff7">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrates the Reachset Model Predictive Control algorithm</span></span>
+<span class="matlab-line" data-line="2"><span class="matlab-comment">% for the stirred tank reactor benchmark</span></span>
+<span class="matlab-line" data-line="3"></span>
+<span class="matlab-line" data-line="4"><span class="matlab-comment">% load benchmark parameter</span></span>
+<span class="matlab-line" data-line="5">Param = param_stirredTankReactor();</span>
+<span class="matlab-line" data-line="6"></span>
+<span class="matlab-line" data-line="7"><span class="matlab-comment">% define algorithm options</span></span>
+<span class="matlab-line" data-line="8">Opts = [];</span>
+<span class="matlab-line" data-line="9"></span>
+<span class="matlab-line" data-line="10">Opts.N =&#32;<span class="matlab-number">11</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span></span>
+<span class="matlab-line" data-line="11">Opts.reachSteps =&#32;<span class="matlab-number">1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of reachability steps</span></span>
+<span class="matlab-line" data-line="12">Opts.tOpt =&#32;<span class="matlab-number">19.8</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% final time for optimization horizon</span></span>
+<span class="matlab-line" data-line="13">Opts.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">100</span>,<span class="matlab-number">1</span>]);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix&#32;&#32;</span></span>
+<span class="matlab-line" data-line="14">Opts.R =&#32;<span class="matlab-number">1e-12</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix</span></span>
+<span class="matlab-line" data-line="15">Opts.Qlqr =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">1</span>;<span class="matlab-number">1</span>]);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix (feedback control)</span></span>
+<span class="matlab-line" data-line="16">Opts.Rlqr =&#32;<span class="matlab-number">100</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix (feedback control)</span></span>
+<span class="matlab-line" data-line="17">Opts.scale =&#32;<span class="matlab-number">0.9556</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% scaling factor for tightend input set</span></span>
+<span class="matlab-line" data-line="18">Opts.tComp =&#32;<span class="matlab-number">0.54</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% allocated computation time</span></span>
+<span class="matlab-line" data-line="19">Opts.alpha =&#32;<span class="matlab-number">0.1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% contraction rate</span></span>
+<span class="matlab-line" data-line="20">Opts.maxIter =&#32;<span class="matlab-number">12</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% max number of iterations for opt. control</span></span>
+<span class="matlab-line" data-line="21"></span>
+<span class="matlab-line" data-line="22"><span class="matlab-comment">% terminal region (see Sec. IV in Schuermann et al. (2018): "Reachset Model&#32;</span></span>
+<span class="matlab-line" data-line="23"><span class="matlab-comment">% Predictive Control for Disturbed Nonlinear Systems", CDC)</span></span>
+<span class="matlab-line" data-line="24">A = [-<span class="matlab-number">1.0000</span>&#32;<span class="matlab-number">0</span>;<span class="matlab-number">1.0000</span>&#32;<span class="matlab-number">0</span>;<span class="matlab-number">30.0000</span> -<span class="matlab-number">1.0000</span>;<span class="matlab-number">66.6526</span> -<span class="matlab-number">4.8603</span>;-<span class="matlab-number">66.6526</span>&#32;<span class="matlab-number">4.8603</span>];</span>
+<span class="matlab-line" data-line="25">b = [<span class="matlab-number">0.3000</span>;<span class="matlab-number">0.0620</span>;<span class="matlab-number">11.8400</span>;<span class="matlab-number">65.0000</span>;<span class="matlab-number">15.0000</span>];</span>
+<span class="matlab-line" data-line="26"></span>
+<span class="matlab-line" data-line="27">Opts.termReg = polytope(A,b);</span>
+<span class="matlab-line" data-line="28"></span>
+<span class="matlab-line" data-line="29"><span class="matlab-comment">% execute model predictive control algorithm</span></span>
+<span class="matlab-line" data-line="30">res = reachsetMPC(<span class="matlab-string">'stirredTankReactor'</span>,Param,Opts);</span>
+<span class="matlab-line" data-line="31"></span>
+<span class="matlab-line" data-line="32"><span class="matlab-comment">% visualization</span></span>
+<span class="matlab-line" data-line="33"><span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span></span>
+<span class="matlab-line" data-line="34"><span class="matlab-builtin">plot</span>(Opts.termReg,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,[<span class="matlab-number">100</span>&#32;<span class="matlab-number">182</span>&#32;<span class="matlab-number">100</span>]./<span class="matlab-number">255</span>,<span class="matlab-keyword">...</span></span>
+<span class="matlab-line" data-line="35">&#32;&#32;&#32;&#32;&#32;<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'none'</span>,<span class="matlab-string">'FaceAlpha'</span>,<span class="matlab-number">0.8</span>);</span>
+<span class="matlab-line" data-line="36">plotReach(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);</span>
+<span class="matlab-line" data-line="37">plotReachTimePoint(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'b'</span>);</span>
+<span class="matlab-line" data-line="38">plotSimulation(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'r'</span>);</span>
+<span class="matlab-line" data-line="39"><span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'C_A'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'T'</span>);</span>
+<span class="matlab-line" data-line="40"><span class="matlab-builtin">xlim</span>([-<span class="matlab-number">0.2</span>,<span class="matlab-number">0.15</span>]);&#32;<span class="matlab-builtin">ylim</span>([-<span class="matlab-number">50</span>,<span class="matlab-number">5</span>]);</span></code></pre></div></div>
 <details class="method-formulation"><summary>Reactor model and parameters</summary>
 <figure>
 <img alt="Visualization of the stirred tank reactor benchmark system" decoding="async" height="925" loading="lazy" src="../../data/images/SirredTankReactor.png" style="width:50%;" width="1225"/>

@@ -22,7 +22,7 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=32e2843ca4" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=fe6dbff961" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -39,45 +39,45 @@
 </div><section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Car control in generator space</h2>
 <p>This example uses a zonotope-based control law for a car maneuver.</p>
-<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_genSpaceContr_car.json?v=7ae730a727fc"><img alt="Car control in generator space" loading="lazy" src="../../data/results/full-suite/example_genSpaceContr_car/figure-01.png?v=d70195451feb"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_genSpaceContr_car.m" href="../../data/results/full-suite/example_genSpaceContr_car/source.m?v=ac8b0289f177">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-comment">% This script demonstrates the controller synthesis algorithm that is based</span>
-<span class="matlab-comment">% on optimal control in generator space on the turn right maneuver of a car</span>
-
-<span class="matlab-comment">% load benchmark parameters</span>
-Param = param_car();
-
-<span class="matlab-comment">% define algorithm options</span>
-Opts = [];
-
-Opts.N =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span>
-Opts.Ninter =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of intermediate time steps</span>
-Opts.extHorizon.active =&#32;<span class="matlab-number">1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% use extended optimization horizon</span>
-Opts.extHorizon.horizon =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% time steps for ext. horizon</span>
-Opts.extHorizon.weightingFunction = extendedHorizonWeights.fall;&#32;&#32;&#32;&#32;<span class="matlab-comment">% weighting function for ext. horizon&#32;&#32;&#32;</span>
-
-<span class="matlab-comment">% controller synthesis</span>
-<span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;
-[objContr,res] = generatorSpaceControl(<span class="matlab-string">'car'</span>,Param, Opts);
-tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);
-
-<span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Computation time: '</span>,<span class="matlab-builtin">num2str</span>(tComp),<span class="matlab-string">'s'</span>]);
-
-<span class="matlab-comment">% simulation&#32;</span>
-[resSim,~,~] = simulateRandom(objContr);
-
-<span class="matlab-comment">% visualization</span>
-<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
-plotReach(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
-plotReachTimePoint(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'b'</span>);
-<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
-plotSimulation(resSim,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'k'</span>);
-<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'v'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'\phi'</span>);
-
-<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
-plotReach(res,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
-plotReachTimePoint(res,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'b'</span>);
-<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
-plotSimulation(resSim,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'k'</span>);
-<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'x'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'y'</span>);</code></pre></div></div></section>
+<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_genSpaceContr_car.json?v=7ae730a727fc"><img alt="Car control in generator space" loading="lazy" src="../../data/results/full-suite/example_genSpaceContr_car/figure-01.png?v=d70195451feb"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_genSpaceContr_car.m" href="../../data/results/full-suite/example_genSpaceContr_car/source.m?v=ac8b0289f177">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrates the controller synthesis algorithm that is based</span></span>
+<span class="matlab-line" data-line="2"><span class="matlab-comment">% on optimal control in generator space on the turn right maneuver of a car</span></span>
+<span class="matlab-line" data-line="3"></span>
+<span class="matlab-line" data-line="4"><span class="matlab-comment">% load benchmark parameters</span></span>
+<span class="matlab-line" data-line="5">Param = param_car();</span>
+<span class="matlab-line" data-line="6"></span>
+<span class="matlab-line" data-line="7"><span class="matlab-comment">% define algorithm options</span></span>
+<span class="matlab-line" data-line="8">Opts = [];</span>
+<span class="matlab-line" data-line="9"></span>
+<span class="matlab-line" data-line="10">Opts.N =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span></span>
+<span class="matlab-line" data-line="11">Opts.Ninter =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of intermediate time steps</span></span>
+<span class="matlab-line" data-line="12">Opts.extHorizon.active =&#32;<span class="matlab-number">1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% use extended optimization horizon</span></span>
+<span class="matlab-line" data-line="13">Opts.extHorizon.horizon =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% time steps for ext. horizon</span></span>
+<span class="matlab-line" data-line="14">Opts.extHorizon.weightingFunction = extendedHorizonWeights.fall;&#32;&#32;&#32;&#32;<span class="matlab-comment">% weighting function for ext. horizon&#32;&#32;&#32;</span></span>
+<span class="matlab-line" data-line="15"></span>
+<span class="matlab-line" data-line="16"><span class="matlab-comment">% controller synthesis</span></span>
+<span class="matlab-line" data-line="17"><span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;</span>
+<span class="matlab-line" data-line="18">[objContr,res] = generatorSpaceControl(<span class="matlab-string">'car'</span>,Param, Opts);</span>
+<span class="matlab-line" data-line="19">tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);</span>
+<span class="matlab-line" data-line="20"></span>
+<span class="matlab-line" data-line="21"><span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Computation time: '</span>,<span class="matlab-builtin">num2str</span>(tComp),<span class="matlab-string">'s'</span>]);</span>
+<span class="matlab-line" data-line="22"></span>
+<span class="matlab-line" data-line="23"><span class="matlab-comment">% simulation&#32;</span></span>
+<span class="matlab-line" data-line="24">[resSim,~,~] = simulateRandom(objContr);</span>
+<span class="matlab-line" data-line="25"></span>
+<span class="matlab-line" data-line="26"><span class="matlab-comment">% visualization</span></span>
+<span class="matlab-line" data-line="27"><span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span></span>
+<span class="matlab-line" data-line="28">plotReach(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);</span>
+<span class="matlab-line" data-line="29">plotReachTimePoint(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'b'</span>);</span>
+<span class="matlab-line" data-line="30"><span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);</span>
+<span class="matlab-line" data-line="31">plotSimulation(resSim,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'k'</span>);</span>
+<span class="matlab-line" data-line="32"><span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'v'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'\phi'</span>);</span>
+<span class="matlab-line" data-line="33"></span>
+<span class="matlab-line" data-line="34"><span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span></span>
+<span class="matlab-line" data-line="35">plotReach(res,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);</span>
+<span class="matlab-line" data-line="36">plotReachTimePoint(res,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'b'</span>);</span>
+<span class="matlab-line" data-line="37"><span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);</span>
+<span class="matlab-line" data-line="38">plotSimulation(resSim,[<span class="matlab-number">3</span>,<span class="matlab-number">4</span>],<span class="matlab-string">'k'</span>);</span>
+<span class="matlab-line" data-line="39"><span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'x'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'y'</span>);</span></code></pre></div></div></section>
 <!-- Stirred Tank Reactor Section -->
 <!-- ID for navigation reference -->
 <hr/>
@@ -85,60 +85,60 @@ plotSimulation(resSim,[<span class="matlab-number">3</span>,<span class="matlab-
 <div class="col-12">
 <!-- Section title -->
 <div class="col-12">
-<h2>Ship example</h2><div class="example-content"><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_genSpaceContr_ship.m" href="../../data/examples/example_genSpaceContr_ship.m?v=e69f8eeca567" title="Download MATLAB source (.m)">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-comment">% This script demonstrates the controller synthesis algorithm that is based</span>
-<span class="matlab-comment">% on optimal control in generator space on the turn left maneuver of a</span>
-<span class="matlab-comment">% ship</span>
-
-<span class="matlab-comment">% load benchmark parameters</span>
-Param = param_ship();
-
-<span class="matlab-comment">% define algorithm options</span>
-Opts = [];
-
-Opts.N =&#32;<span class="matlab-number">1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span>
-Opts.Ninter =&#32;<span class="matlab-number">35</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of intermediate steps</span>
-Opts.reachSteps =&#32;<span class="matlab-number">30</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of reachability steps</span>
-Opts.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">1</span>,<span class="matlab-number">1</span>,<span class="matlab-number">110</span>,<span class="matlab-number">10</span>,<span class="matlab-number">10</span>,<span class="matlab-number">20</span>]);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix</span>
-Opts.R =&#32;<span class="matlab-number">0</span>*<span class="matlab-builtin">eye</span>(<span class="matlab-number">3</span>);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix</span>
-Opts.refTraj.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">1</span>&#32;<span class="matlab-number">1</span>&#32;<span class="matlab-number">100</span>&#32;<span class="matlab-number">50</span>&#32;<span class="matlab-number">1</span>&#32;<span class="matlab-number">1</span>]);&#32;&#32;<span class="matlab-comment">% state weighting mat. (ref traj)</span>
-Opts.cora.alg =&#32;<span class="matlab-string">'poly'</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% reachability algorithm</span>
-Opts.cora.tensorOrder =&#32;<span class="matlab-number">3</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% tensor order for reachability</span>
-
-<span class="matlab-comment">% controller synthesis</span>
-<span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;
-[objContr,res] = generatorSpaceControl(<span class="matlab-string">'ship'</span>,Param, Opts);
-tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);
-
-<span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Computation time: '</span>,<span class="matlab-builtin">num2str</span>(tComp),<span class="matlab-string">'s'</span>]);
-
-<span class="matlab-comment">% simulation&#32;</span>
-[resSim,~,~] = simulateRandom(objContr);
-
-<span class="matlab-comment">% animation</span>
-speedUp =&#32;<span class="matlab-number">5</span>;
-animate(resSim,<span class="matlab-string">'ship'</span>,[],[],[],speedUp);
-
-<span class="matlab-comment">% visualization</span>
-<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
-plotReach(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
-plotReachTimePoint(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'b'</span>);
-<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
-plotSimulation(resSim,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'k'</span>);
-<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'x'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'y'</span>);
-
-<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
-plotReach(res,[<span class="matlab-number">3</span>,<span class="matlab-number">6</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
-plotReachTimePoint(res,[<span class="matlab-number">3</span>,<span class="matlab-number">6</span>],<span class="matlab-string">'b'</span>);
-<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">3</span>,<span class="matlab-number">6</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
-plotSimulation(resSim,[<span class="matlab-number">3</span>,<span class="matlab-number">6</span>],<span class="matlab-string">'k'</span>);
-<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'\phi'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'v_\phi'</span>);
-
-<span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>
-plotReach(res,[<span class="matlab-number">4</span>,<span class="matlab-number">5</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);
-plotReachTimePoint(res,[<span class="matlab-number">4</span>,<span class="matlab-number">5</span>],<span class="matlab-string">'b'</span>);
-<span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">4</span>,<span class="matlab-number">5</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
-plotSimulation(resSim,[<span class="matlab-number">4</span>,<span class="matlab-number">5</span>],<span class="matlab-string">'k'</span>);
-<span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'v_x'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'v_y'</span>);</code></pre></div></div>
+<h2>Ship example</h2><div class="example-content"><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_genSpaceContr_ship.m" href="../../data/examples/example_genSpaceContr_ship.m?v=e69f8eeca567" title="Download MATLAB source (.m)">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrates the controller synthesis algorithm that is based</span></span>
+<span class="matlab-line" data-line="2"><span class="matlab-comment">% on optimal control in generator space on the turn left maneuver of a</span></span>
+<span class="matlab-line" data-line="3"><span class="matlab-comment">% ship</span></span>
+<span class="matlab-line" data-line="4"></span>
+<span class="matlab-line" data-line="5"><span class="matlab-comment">% load benchmark parameters</span></span>
+<span class="matlab-line" data-line="6">Param = param_ship();</span>
+<span class="matlab-line" data-line="7"></span>
+<span class="matlab-line" data-line="8"><span class="matlab-comment">% define algorithm options</span></span>
+<span class="matlab-line" data-line="9">Opts = [];</span>
+<span class="matlab-line" data-line="10"></span>
+<span class="matlab-line" data-line="11">Opts.N =&#32;<span class="matlab-number">1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span></span>
+<span class="matlab-line" data-line="12">Opts.Ninter =&#32;<span class="matlab-number">35</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of intermediate steps</span></span>
+<span class="matlab-line" data-line="13">Opts.reachSteps =&#32;<span class="matlab-number">30</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of reachability steps</span></span>
+<span class="matlab-line" data-line="14">Opts.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">1</span>,<span class="matlab-number">1</span>,<span class="matlab-number">110</span>,<span class="matlab-number">10</span>,<span class="matlab-number">10</span>,<span class="matlab-number">20</span>]);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix</span></span>
+<span class="matlab-line" data-line="15">Opts.R =&#32;<span class="matlab-number">0</span>*<span class="matlab-builtin">eye</span>(<span class="matlab-number">3</span>);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix</span></span>
+<span class="matlab-line" data-line="16">Opts.refTraj.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">1</span>&#32;<span class="matlab-number">1</span>&#32;<span class="matlab-number">100</span>&#32;<span class="matlab-number">50</span>&#32;<span class="matlab-number">1</span>&#32;<span class="matlab-number">1</span>]);&#32;&#32;<span class="matlab-comment">% state weighting mat. (ref traj)</span></span>
+<span class="matlab-line" data-line="17">Opts.cora.alg =&#32;<span class="matlab-string">'poly'</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% reachability algorithm</span></span>
+<span class="matlab-line" data-line="18">Opts.cora.tensorOrder =&#32;<span class="matlab-number">3</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% tensor order for reachability</span></span>
+<span class="matlab-line" data-line="19"></span>
+<span class="matlab-line" data-line="20"><span class="matlab-comment">% controller synthesis</span></span>
+<span class="matlab-line" data-line="21"><span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;</span>
+<span class="matlab-line" data-line="22">[objContr,res] = generatorSpaceControl(<span class="matlab-string">'ship'</span>,Param, Opts);</span>
+<span class="matlab-line" data-line="23">tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);</span>
+<span class="matlab-line" data-line="24"></span>
+<span class="matlab-line" data-line="25"><span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Computation time: '</span>,<span class="matlab-builtin">num2str</span>(tComp),<span class="matlab-string">'s'</span>]);</span>
+<span class="matlab-line" data-line="26"></span>
+<span class="matlab-line" data-line="27"><span class="matlab-comment">% simulation&#32;</span></span>
+<span class="matlab-line" data-line="28">[resSim,~,~] = simulateRandom(objContr);</span>
+<span class="matlab-line" data-line="29"></span>
+<span class="matlab-line" data-line="30"><span class="matlab-comment">% animation</span></span>
+<span class="matlab-line" data-line="31">speedUp =&#32;<span class="matlab-number">5</span>;</span>
+<span class="matlab-line" data-line="32">animate(resSim,<span class="matlab-string">'ship'</span>,[],[],[],speedUp);</span>
+<span class="matlab-line" data-line="33"></span>
+<span class="matlab-line" data-line="34"><span class="matlab-comment">% visualization</span></span>
+<span class="matlab-line" data-line="35"><span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span></span>
+<span class="matlab-line" data-line="36">plotReach(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);</span>
+<span class="matlab-line" data-line="37">plotReachTimePoint(res,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'b'</span>);</span>
+<span class="matlab-line" data-line="38"><span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);</span>
+<span class="matlab-line" data-line="39">plotSimulation(resSim,[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'k'</span>);</span>
+<span class="matlab-line" data-line="40"><span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'x'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'y'</span>);</span>
+<span class="matlab-line" data-line="41"></span>
+<span class="matlab-line" data-line="42"><span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span></span>
+<span class="matlab-line" data-line="43">plotReach(res,[<span class="matlab-number">3</span>,<span class="matlab-number">6</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);</span>
+<span class="matlab-line" data-line="44">plotReachTimePoint(res,[<span class="matlab-number">3</span>,<span class="matlab-number">6</span>],<span class="matlab-string">'b'</span>);</span>
+<span class="matlab-line" data-line="45"><span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">3</span>,<span class="matlab-number">6</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);</span>
+<span class="matlab-line" data-line="46">plotSimulation(resSim,[<span class="matlab-number">3</span>,<span class="matlab-number">6</span>],<span class="matlab-string">'k'</span>);</span>
+<span class="matlab-line" data-line="47"><span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'\phi'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'v_\phi'</span>);</span>
+<span class="matlab-line" data-line="48"></span>
+<span class="matlab-line" data-line="49"><span class="matlab-builtin">figure</span>; hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span></span>
+<span class="matlab-line" data-line="50">plotReach(res,[<span class="matlab-number">4</span>,<span class="matlab-number">5</span>],[<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>&#32;<span class="matlab-number">.7</span>]);</span>
+<span class="matlab-line" data-line="51">plotReachTimePoint(res,[<span class="matlab-number">4</span>,<span class="matlab-number">5</span>],<span class="matlab-string">'b'</span>);</span>
+<span class="matlab-line" data-line="52"><span class="matlab-builtin">plot</span>(Param.R0,[<span class="matlab-number">4</span>,<span class="matlab-number">5</span>],<span class="matlab-string">'FaceColor'</span>,<span class="matlab-string">'w'</span>,<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);</span>
+<span class="matlab-line" data-line="53">plotSimulation(resSim,[<span class="matlab-number">4</span>,<span class="matlab-number">5</span>],<span class="matlab-string">'k'</span>);</span>
+<span class="matlab-line" data-line="54"><span class="matlab-builtin">xlabel</span>(<span class="matlab-string">'v_x'</span>);&#32;<span class="matlab-builtin">ylabel</span>(<span class="matlab-string">'v_y'</span>);</span></code></pre></div></div>
 </div>
 </div>
 </div>

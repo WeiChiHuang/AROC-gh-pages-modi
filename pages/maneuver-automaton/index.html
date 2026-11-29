@@ -22,7 +22,7 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=32e2843ca4" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=fe6dbff961" rel="stylesheet"/></head>
 <body>
 <nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-xl fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -39,121 +39,121 @@
 </div><section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Car planning example</h2>
 <p>This example constructs a maneuver automaton and uses it to plan a route for a car.</p>
-<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_maneuverAutomaton_car1.json?v=f40fe0c67a42"><img alt="Car planning example" loading="lazy" src="../../data/results/full-suite/example_maneuverAutomaton_car1/website-figure.png?v=0e4cab42b049"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_maneuverAutomaton_car1.m" href="../../data/results/full-suite/example_maneuverAutomaton_car1/source.m?v=a6ef4420768e">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-comment">% This example demonstrate how a Maneuver Automaton can be constructed and</span>
-<span class="matlab-comment">% applied to solve an online control task for an autonomous car.</span>
-
-
-<span class="matlab-comment">% Generate Motion Primitives ----------------------------------------------</span>
-
-<span class="matlab-comment">% load postprocessing function&#32;</span>
-Post = @postprocessing_car;
-
-<span class="matlab-comment">% load system parameter</span>
-Params = param_car();
-
-<span class="matlab-comment">% define algorithm options</span>
-Opts = [];
-
-Opts.N =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span>
-Opts.Ninter =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of intermediate time steps</span>
-Opts.extHorizon.active =&#32;<span class="matlab-number">1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% use extended optimization horizon</span>
-Opts.extHorizon.horizon =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% time steps for ext. horizon</span>
-Opts.extHorizon.weightingFunction =&#32;<span class="matlab-keyword">...</span>
-    extendedHorizonWeights.fall;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% weight function for ext. horizon&#32;&#32;&#32;</span>
-
-<span class="matlab-comment">% define control inputs and initial states for motion primitives</span>
-list_x0 = {[<span class="matlab-number">23</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>]; [<span class="matlab-number">16.93</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>]; [<span class="matlab-number">12.33</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>]};
-list_u1 = {-<span class="matlab-number">6.07</span>; -<span class="matlab-number">4.6</span>;&#32;<span class="matlab-number">0</span>};
-list_u2 = {-<span class="matlab-number">0.238</span>;&#32;<span class="matlab-number">0.246</span>; -<span class="matlab-number">0.008</span>:<span class="matlab-number">0.008</span>:<span class="matlab-number">0</span>};
-
-<span class="matlab-comment">% loop over all motion primitives</span>
-primitives = {};
-counter =&#32;<span class="matlab-number">1</span>;
-
-<span class="matlab-keyword">for</span>&#32;<span class="matlab-builtin">i</span> =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">length</span>(list_x0)
-
-&#32;&#32;&#32;&#32;<span class="matlab-comment">% define ranges for inputs and get initial state</span>
-    [U1,U2] =&#32;<span class="matlab-builtin">meshgrid</span>(list_u1{<span class="matlab-builtin">i</span>},list_u2{<span class="matlab-builtin">i</span>});
-
-&#32;&#32;&#32;&#32;<span class="matlab-comment">% loop over the different control input combinations</span>
-&#32;&#32;&#32;&#32;<span class="matlab-keyword">for</span>&#32;<span class="matlab-builtin">j</span> =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">size</span>(U1,<span class="matlab-number">1</span>)
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-keyword">for</span> k =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">size</span>(U1,<span class="matlab-number">2</span>)
-
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Motion primitive '</span>,<span class="matlab-builtin">num2str</span>(counter),&#32;<span class="matlab-keyword">...</span>
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-string">' --------------'</span>,<span class="matlab-builtin">newline</span>]);
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% get reference trajectory by simulating the system</span>
-            x0 = list_x0{<span class="matlab-builtin">i</span>};
-            u = [U1(<span class="matlab-builtin">j</span>,k); U2(<span class="matlab-builtin">j</span>,k)];
-            tspan =&#32;<span class="matlab-number">0</span>:Params.tFinal/(Opts.N*Opts.Ninter):Params.tFinal;
-            fun = @(t,x) car(x,u,<span class="matlab-builtin">zeros</span>(<span class="matlab-number">4</span>,<span class="matlab-number">1</span>));
-
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% get reference trajectory by simulating the system</span>
-            [t,x] =&#32;<span class="matlab-builtin">ode45</span>(fun,tspan,x0);
-
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% provide reference trajectory as an additional input argument</span>
-            Opts.refTraj.x = x';
-            Opts.refTraj.u = u*<span class="matlab-builtin">ones</span>(<span class="matlab-number">1</span>,<span class="matlab-builtin">size</span>(x,<span class="matlab-number">1</span>)-<span class="matlab-number">1</span>);
-
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% update parameter</span>
-            Params.xf = x(<span class="matlab-keyword">end</span>,:)';
-            Params.R0 = Params.R0 + (-center(Params.R0)) + x0;
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% compute controller for the current motion primitive</span>
-            objContr = generatorSpaceControl(<span class="matlab-string">'car'</span>,Params,Opts,Post);
-
-            primitives{counter} = objContr;
-            counter = counter +&#32;<span class="matlab-number">1</span>;
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-keyword">end</span>
-&#32;&#32;&#32;&#32;<span class="matlab-keyword">end</span>
-<span class="matlab-keyword">end</span>
-
-
-<span class="matlab-comment">% Construct Maneuver Automaton --------------------------------------------</span>
-
-<span class="matlab-comment">% assemble input arguments</span>
-shiftFun = @shiftInitSet_car;
-shiftOccFun = @shiftOccupancySet_car;
-
-<span class="matlab-comment">% construct maneuver automaton</span>
-MA = maneuverAutomaton(primitives,shiftFun,shiftOccFun);
-
-
-<span class="matlab-comment">% Online Control ----------------------------------------------------------</span>
-
-<span class="matlab-comment">% load a CommonRoad traffic scenario</span>
-scenario =&#32;<span class="matlab-string">'ZAM_HW-1_1_S-1'</span>;
-[statObs,dynObs,x0,goalSet,lanelets] = commonroad2cora(scenario);
-x0 = [x0.velocity; x0.orientation; x0.x; x0.y];
-
-<span class="matlab-comment">% plan a verified trajectory with the maneuver automaton</span>
-<span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;
-ind = motionPlanner(MA,x0,goalSet{<span class="matlab-number">1</span>},statObs,dynObs,<span class="matlab-string">'Astar'</span>);
-tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);
-
-<span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Computation time (motion planning): '</span>,<span class="matlab-builtin">num2str</span>(tComp),<span class="matlab-string">'s'</span>]);
-
-
-<span class="matlab-comment">% Visualization -----------------------------------------------------------</span>
-
-<span class="matlab-comment">% show the planned trajectory with an animation</span>
-resSim = simulateRandom(MA,ind,x0,<span class="matlab-number">1</span>);
-animate(resSim,<span class="matlab-string">'car'</span>,[],dynObs,goalSet{<span class="matlab-number">1</span>}.set,[],lanelets);
-
-<span class="matlab-comment">% visualize the planned trajectory for different times</span>
-<span class="matlab-builtin">figure</span>
-times = {<span class="matlab-number">0</span>,<span class="matlab-number">1</span>,<span class="matlab-number">2</span>,<span class="matlab-number">3</span>};
-
-<span class="matlab-keyword">for</span>&#32;<span class="matlab-builtin">i</span> =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">length</span>(times)
-&#32;&#32;&#32;<span class="matlab-builtin">subplot</span>(<span class="matlab-builtin">length</span>(times),<span class="matlab-number">1</span>,<span class="matlab-builtin">i</span>); hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>;
-&#32;&#32;&#32;<span class="matlab-keyword">for</span>&#32;<span class="matlab-builtin">j</span> =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">length</span>(lanelets)
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-builtin">plot</span>(lanelets{<span class="matlab-builtin">j</span>},[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,[<span class="matlab-number">.6</span>&#32;<span class="matlab-number">.6</span>&#32;<span class="matlab-number">.6</span>],<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
-&#32;&#32;&#32;<span class="matlab-keyword">end</span>
-   plotPlannedTrajectory(MA,ind,x0,[],[<span class="matlab-number">0</span>&#32;<span class="matlab-number">0.7</span>&#32;<span class="matlab-number">0</span>],<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
-   plotPlannedTrajectory(MA,ind,x0,interval(times{<span class="matlab-builtin">i</span>}),<span class="matlab-string">'b'</span>);
-   plotObstacles([],dynObs,interval(times{<span class="matlab-builtin">i</span>}));
-&#32;&#32;&#32;<span class="matlab-builtin">xlim</span>([<span class="matlab-number">0</span>,<span class="matlab-number">70</span>]);
-<span class="matlab-keyword">end</span></code></pre></div></div></section>
+<div class="example-content"><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_maneuverAutomaton_car1.json?v=f40fe0c67a42"><img alt="Car planning example" loading="lazy" src="../../data/results/full-suite/example_maneuverAutomaton_car1/website-figure.png?v=0e4cab42b049"/></div><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_maneuverAutomaton_car1.m" href="../../data/results/full-suite/example_maneuverAutomaton_car1/source.m?v=a6ef4420768e">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This example demonstrate how a Maneuver Automaton can be constructed and</span></span>
+<span class="matlab-line" data-line="2"><span class="matlab-comment">% applied to solve an online control task for an autonomous car.</span></span>
+<span class="matlab-line" data-line="3"></span>
+<span class="matlab-line" data-line="4"></span>
+<span class="matlab-line" data-line="5"><span class="matlab-comment">% Generate Motion Primitives ----------------------------------------------</span></span>
+<span class="matlab-line" data-line="6"></span>
+<span class="matlab-line" data-line="7"><span class="matlab-comment">% load postprocessing function&#32;</span></span>
+<span class="matlab-line" data-line="8">Post = @postprocessing_car;</span>
+<span class="matlab-line" data-line="9"></span>
+<span class="matlab-line" data-line="10"><span class="matlab-comment">% load system parameter</span></span>
+<span class="matlab-line" data-line="11">Params = param_car();</span>
+<span class="matlab-line" data-line="12"></span>
+<span class="matlab-line" data-line="13"><span class="matlab-comment">% define algorithm options</span></span>
+<span class="matlab-line" data-line="14">Opts = [];</span>
+<span class="matlab-line" data-line="15"></span>
+<span class="matlab-line" data-line="16">Opts.N =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span></span>
+<span class="matlab-line" data-line="17">Opts.Ninter =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of intermediate time steps</span></span>
+<span class="matlab-line" data-line="18">Opts.extHorizon.active =&#32;<span class="matlab-number">1</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% use extended optimization horizon</span></span>
+<span class="matlab-line" data-line="19">Opts.extHorizon.horizon =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% time steps for ext. horizon</span></span>
+<span class="matlab-line" data-line="20">Opts.extHorizon.weightingFunction =&#32;<span class="matlab-keyword">...</span></span>
+<span class="matlab-line" data-line="21">    extendedHorizonWeights.fall;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% weight function for ext. horizon&#32;&#32;&#32;</span></span>
+<span class="matlab-line" data-line="22"></span>
+<span class="matlab-line" data-line="23"><span class="matlab-comment">% define control inputs and initial states for motion primitives</span></span>
+<span class="matlab-line" data-line="24">list_x0 = {[<span class="matlab-number">23</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>]; [<span class="matlab-number">16.93</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>]; [<span class="matlab-number">12.33</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>]};</span>
+<span class="matlab-line" data-line="25">list_u1 = {-<span class="matlab-number">6.07</span>; -<span class="matlab-number">4.6</span>;&#32;<span class="matlab-number">0</span>};</span>
+<span class="matlab-line" data-line="26">list_u2 = {-<span class="matlab-number">0.238</span>;&#32;<span class="matlab-number">0.246</span>; -<span class="matlab-number">0.008</span>:<span class="matlab-number">0.008</span>:<span class="matlab-number">0</span>};</span>
+<span class="matlab-line" data-line="27"></span>
+<span class="matlab-line" data-line="28"><span class="matlab-comment">% loop over all motion primitives</span></span>
+<span class="matlab-line" data-line="29">primitives = {};</span>
+<span class="matlab-line" data-line="30">counter =&#32;<span class="matlab-number">1</span>;</span>
+<span class="matlab-line" data-line="31"></span>
+<span class="matlab-line" data-line="32"><span class="matlab-keyword">for</span>&#32;<span class="matlab-builtin">i</span> =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">length</span>(list_x0)</span>
+<span class="matlab-line" data-line="33"></span>
+<span class="matlab-line" data-line="34">&#32;&#32;&#32;&#32;<span class="matlab-comment">% define ranges for inputs and get initial state</span></span>
+<span class="matlab-line" data-line="35">    [U1,U2] =&#32;<span class="matlab-builtin">meshgrid</span>(list_u1{<span class="matlab-builtin">i</span>},list_u2{<span class="matlab-builtin">i</span>});</span>
+<span class="matlab-line" data-line="36"></span>
+<span class="matlab-line" data-line="37">&#32;&#32;&#32;&#32;<span class="matlab-comment">% loop over the different control input combinations</span></span>
+<span class="matlab-line" data-line="38">&#32;&#32;&#32;&#32;<span class="matlab-keyword">for</span>&#32;<span class="matlab-builtin">j</span> =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">size</span>(U1,<span class="matlab-number">1</span>)</span>
+<span class="matlab-line" data-line="39">&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-keyword">for</span> k =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">size</span>(U1,<span class="matlab-number">2</span>)</span>
+<span class="matlab-line" data-line="40"></span>
+<span class="matlab-line" data-line="41">&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Motion primitive '</span>,<span class="matlab-builtin">num2str</span>(counter),&#32;<span class="matlab-keyword">...</span></span>
+<span class="matlab-line" data-line="42">&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-string">' --------------'</span>,<span class="matlab-builtin">newline</span>]);</span>
+<span class="matlab-line" data-line="43">&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;</span>
+<span class="matlab-line" data-line="44">&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% get reference trajectory by simulating the system</span></span>
+<span class="matlab-line" data-line="45">            x0 = list_x0{<span class="matlab-builtin">i</span>};</span>
+<span class="matlab-line" data-line="46">            u = [U1(<span class="matlab-builtin">j</span>,k); U2(<span class="matlab-builtin">j</span>,k)];</span>
+<span class="matlab-line" data-line="47">            tspan =&#32;<span class="matlab-number">0</span>:Params.tFinal/(Opts.N*Opts.Ninter):Params.tFinal;</span>
+<span class="matlab-line" data-line="48">            fun = @(t,x) car(x,u,<span class="matlab-builtin">zeros</span>(<span class="matlab-number">4</span>,<span class="matlab-number">1</span>));</span>
+<span class="matlab-line" data-line="49"></span>
+<span class="matlab-line" data-line="50">&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% get reference trajectory by simulating the system</span></span>
+<span class="matlab-line" data-line="51">            [t,x] =&#32;<span class="matlab-builtin">ode45</span>(fun,tspan,x0);</span>
+<span class="matlab-line" data-line="52"></span>
+<span class="matlab-line" data-line="53">&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% provide reference trajectory as an additional input argument</span></span>
+<span class="matlab-line" data-line="54">            Opts.refTraj.x = x';</span>
+<span class="matlab-line" data-line="55">            Opts.refTraj.u = u*<span class="matlab-builtin">ones</span>(<span class="matlab-number">1</span>,<span class="matlab-builtin">size</span>(x,<span class="matlab-number">1</span>)-<span class="matlab-number">1</span>);</span>
+<span class="matlab-line" data-line="56"></span>
+<span class="matlab-line" data-line="57">&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% update parameter</span></span>
+<span class="matlab-line" data-line="58">            Params.xf = x(<span class="matlab-keyword">end</span>,:)';</span>
+<span class="matlab-line" data-line="59">            Params.R0 = Params.R0 + (-center(Params.R0)) + x0;</span>
+<span class="matlab-line" data-line="60">&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;</span>
+<span class="matlab-line" data-line="61">&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% compute controller for the current motion primitive</span></span>
+<span class="matlab-line" data-line="62">            objContr = generatorSpaceControl(<span class="matlab-string">'car'</span>,Params,Opts,Post);</span>
+<span class="matlab-line" data-line="63"></span>
+<span class="matlab-line" data-line="64">            primitives{counter} = objContr;</span>
+<span class="matlab-line" data-line="65">            counter = counter +&#32;<span class="matlab-number">1</span>;</span>
+<span class="matlab-line" data-line="66">&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-keyword">end</span></span>
+<span class="matlab-line" data-line="67">&#32;&#32;&#32;&#32;<span class="matlab-keyword">end</span></span>
+<span class="matlab-line" data-line="68"><span class="matlab-keyword">end</span></span>
+<span class="matlab-line" data-line="69"></span>
+<span class="matlab-line" data-line="70"></span>
+<span class="matlab-line" data-line="71"><span class="matlab-comment">% Construct Maneuver Automaton --------------------------------------------</span></span>
+<span class="matlab-line" data-line="72"></span>
+<span class="matlab-line" data-line="73"><span class="matlab-comment">% assemble input arguments</span></span>
+<span class="matlab-line" data-line="74">shiftFun = @shiftInitSet_car;</span>
+<span class="matlab-line" data-line="75">shiftOccFun = @shiftOccupancySet_car;</span>
+<span class="matlab-line" data-line="76"></span>
+<span class="matlab-line" data-line="77"><span class="matlab-comment">% construct maneuver automaton</span></span>
+<span class="matlab-line" data-line="78">MA = maneuverAutomaton(primitives,shiftFun,shiftOccFun);</span>
+<span class="matlab-line" data-line="79"></span>
+<span class="matlab-line" data-line="80"></span>
+<span class="matlab-line" data-line="81"><span class="matlab-comment">% Online Control ----------------------------------------------------------</span></span>
+<span class="matlab-line" data-line="82"></span>
+<span class="matlab-line" data-line="83"><span class="matlab-comment">% load a CommonRoad traffic scenario</span></span>
+<span class="matlab-line" data-line="84">scenario =&#32;<span class="matlab-string">'ZAM_HW-1_1_S-1'</span>;</span>
+<span class="matlab-line" data-line="85">[statObs,dynObs,x0,goalSet,lanelets] = commonroad2cora(scenario);</span>
+<span class="matlab-line" data-line="86">x0 = [x0.velocity; x0.orientation; x0.x; x0.y];</span>
+<span class="matlab-line" data-line="87"></span>
+<span class="matlab-line" data-line="88"><span class="matlab-comment">% plan a verified trajectory with the maneuver automaton</span></span>
+<span class="matlab-line" data-line="89"><span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;</span>
+<span class="matlab-line" data-line="90">ind = motionPlanner(MA,x0,goalSet{<span class="matlab-number">1</span>},statObs,dynObs,<span class="matlab-string">'Astar'</span>);</span>
+<span class="matlab-line" data-line="91">tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);</span>
+<span class="matlab-line" data-line="92"></span>
+<span class="matlab-line" data-line="93"><span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Computation time (motion planning): '</span>,<span class="matlab-builtin">num2str</span>(tComp),<span class="matlab-string">'s'</span>]);</span>
+<span class="matlab-line" data-line="94"></span>
+<span class="matlab-line" data-line="95"></span>
+<span class="matlab-line" data-line="96"><span class="matlab-comment">% Visualization -----------------------------------------------------------</span></span>
+<span class="matlab-line" data-line="97"></span>
+<span class="matlab-line" data-line="98"><span class="matlab-comment">% show the planned trajectory with an animation</span></span>
+<span class="matlab-line" data-line="99">resSim = simulateRandom(MA,ind,x0,<span class="matlab-number">1</span>);</span>
+<span class="matlab-line" data-line="100">animate(resSim,<span class="matlab-string">'car'</span>,[],dynObs,goalSet{<span class="matlab-number">1</span>}.set,[],lanelets);</span>
+<span class="matlab-line" data-line="101"></span>
+<span class="matlab-line" data-line="102"><span class="matlab-comment">% visualize the planned trajectory for different times</span></span>
+<span class="matlab-line" data-line="103"><span class="matlab-builtin">figure</span></span>
+<span class="matlab-line" data-line="104">times = {<span class="matlab-number">0</span>,<span class="matlab-number">1</span>,<span class="matlab-number">2</span>,<span class="matlab-number">3</span>};</span>
+<span class="matlab-line" data-line="105"></span>
+<span class="matlab-line" data-line="106"><span class="matlab-keyword">for</span>&#32;<span class="matlab-builtin">i</span> =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">length</span>(times)</span>
+<span class="matlab-line" data-line="107">&#32;&#32;&#32;<span class="matlab-builtin">subplot</span>(<span class="matlab-builtin">length</span>(times),<span class="matlab-number">1</span>,<span class="matlab-builtin">i</span>); hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>;</span>
+<span class="matlab-line" data-line="108">&#32;&#32;&#32;<span class="matlab-keyword">for</span>&#32;<span class="matlab-builtin">j</span> =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">length</span>(lanelets)</span>
+<span class="matlab-line" data-line="109">&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-builtin">plot</span>(lanelets{<span class="matlab-builtin">j</span>},[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,[<span class="matlab-number">.6</span>&#32;<span class="matlab-number">.6</span>&#32;<span class="matlab-number">.6</span>],<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);</span>
+<span class="matlab-line" data-line="110">&#32;&#32;&#32;<span class="matlab-keyword">end</span></span>
+<span class="matlab-line" data-line="111">   plotPlannedTrajectory(MA,ind,x0,[],[<span class="matlab-number">0</span>&#32;<span class="matlab-number">0.7</span>&#32;<span class="matlab-number">0</span>],<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);</span>
+<span class="matlab-line" data-line="112">   plotPlannedTrajectory(MA,ind,x0,interval(times{<span class="matlab-builtin">i</span>}),<span class="matlab-string">'b'</span>);</span>
+<span class="matlab-line" data-line="113">   plotObstacles([],dynObs,interval(times{<span class="matlab-builtin">i</span>}));</span>
+<span class="matlab-line" data-line="114">&#32;&#32;&#32;<span class="matlab-builtin">xlim</span>([<span class="matlab-number">0</span>,<span class="matlab-number">70</span>]);</span>
+<span class="matlab-line" data-line="115"><span class="matlab-keyword">end</span></span></code></pre></div></div></section>
 <!-- Stirred Tank Reactor Section -->
 <!-- ID for navigation reference -->
 <hr/>
@@ -161,110 +161,110 @@ times = {<span class="matlab-number">0</span>,<span class="matlab-number">1</spa
 <div class="col-12">
 <!-- Section title -->
 <div class="col-12">
-<h2>Truck example</h2><div class="example-content"><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_maneuverAutomaton_truck.m" href="../../data/examples/example_maneuverAutomaton_truck.m?v=0412fd7c66a5" title="Download MATLAB source (.m)">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-comment">% This example demonstrate how a Maneuver Automaton can be constructed and</span>
-<span class="matlab-comment">% applied to solve an online control task for an autonomous truck.</span>
-
-
-<span class="matlab-comment">% Generate Motion Primitives ----------------------------------------------</span>
-
-<span class="matlab-comment">% load postprocessing function&#32;</span>
-Post = @postprocessing_truck;
-
-<span class="matlab-comment">% load system parameter</span>
-Params = param_truck();
-Params.R0 = Params.R0 + (-center(Params.R0)) + [<span class="matlab-number">0</span>;&#32;<span class="matlab-number">0</span>;&#32;<span class="matlab-number">0</span>;&#32;<span class="matlab-number">16.79</span>;&#32;<span class="matlab-number">0</span>;&#32;<span class="matlab-number">0</span>];
-
-<span class="matlab-comment">% define algorithm options</span>
-Opts1 = [];
-
-Opts1.N =&#32;<span class="matlab-number">30</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span>
-Opts1.Ninter =&#32;<span class="matlab-number">4</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of intermediate steps</span>
-Opts1.reachSteps =&#32;<span class="matlab-number">20</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of reachability steps</span>
-Opts1.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">1</span>,<span class="matlab-number">1</span>,<span class="matlab-number">1</span>,<span class="matlab-number">1</span>,<span class="matlab-number">10</span>,<span class="matlab-number">10</span>]);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix</span>
-Opts1.R =&#32;<span class="matlab-number">1e-6</span>*<span class="matlab-builtin">eye</span>(<span class="matlab-number">2</span>);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix</span>
-
-Opts2 = [];
-
-Opts2.N =&#32;<span class="matlab-number">10</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span>
-Opts2.Ninter =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of intermediate steps</span>
-Opts2.reachSteps =&#32;<span class="matlab-number">20</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of reachability steps</span>
-Opts2.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">2</span>,<span class="matlab-number">14</span>,<span class="matlab-number">12</span>,<span class="matlab-number">1</span>,<span class="matlab-number">10</span>,<span class="matlab-number">40</span>]);&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix</span>
-Opts2.R =&#32;<span class="matlab-number">1e-6</span>*<span class="matlab-builtin">eye</span>(<span class="matlab-number">2</span>);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix</span>
-
-<span class="matlab-comment">% define control inputs and initial states for motion primitives</span>
-list_xf = {[<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">16.79</span>;<span class="matlab-number">50.37</span>;-<span class="matlab-number">3.68</span>],&#32;<span class="matlab-keyword">...</span>
-                        [<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">16.79</span>;<span class="matlab-number">50.37</span>;<span class="matlab-number">3.68</span>],[<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">16.79</span>;<span class="matlab-number">16.79</span>;<span class="matlab-number">0</span>]};
-list_tFinal = {<span class="matlab-number">3</span>,&#32;<span class="matlab-number">3</span>,&#32;<span class="matlab-number">1</span>};
-list_Opts = {Opts1, Opts1, Opts2};
-
-<span class="matlab-comment">% loop over all motion primitives</span>
-primitives = {};
-counter =&#32;<span class="matlab-number">1</span>;
-
-<span class="matlab-keyword">for</span>&#32;<span class="matlab-builtin">i</span> =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">length</span>(list_xf)
-
-&#32;&#32;&#32;&#32;<span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Motion primitive '</span>,<span class="matlab-builtin">num2str</span>(counter),&#32;<span class="matlab-keyword">...</span>
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-string">' --------------'</span>,<span class="matlab-builtin">newline</span>]);
-
-&#32;&#32;&#32;&#32;<span class="matlab-comment">% update parameter and settings</span>
-    Params.xf = list_xf{<span class="matlab-builtin">i</span>};
-    Params.tFinal = list_tFinal{<span class="matlab-builtin">i</span>};
-    Opts = list_Opts{<span class="matlab-builtin">i</span>};
-
-&#32;&#32;&#32;&#32;<span class="matlab-comment">% compute controller for the current motion primitive</span>
-    [obj,res] = generatorSpaceControl(<span class="matlab-string">'truck'</span>,Params,Opts,Post);
-
-    primitives{counter} = obj;
-    counter = counter +&#32;<span class="matlab-number">1</span>;
-<span class="matlab-keyword">end</span>
-
-
-<span class="matlab-comment">% Construct Maneuver Automaton --------------------------------------------</span>
-
-<span class="matlab-comment">% assemble input arguments</span>
-shiftFun = @shiftInitSet_truck;
-shiftOccFun = @shiftOccupancySet_truck;
-
-<span class="matlab-comment">% construct maneuver automaton</span>
-MA = maneuverAutomaton(primitives,shiftFun,shiftOccFun);
-
-
-<span class="matlab-comment">% Online Control ----------------------------------------------------------</span>
-
-<span class="matlab-comment">% load a CommonRoad traffic scenario</span>
-scenario =&#32;<span class="matlab-string">'USA_US101-6_2_T-1'</span>;
-[statObs,dynObs,x0,goalSet,lanelets] = commonroad2cora(scenario);
-x0 = [<span class="matlab-number">0</span>; x0.orientation;&#32;<span class="matlab-number">0</span>; x0.velocity; x0.x-<span class="matlab-number">0.1</span>; x0.y];
-goalSet{<span class="matlab-number">1</span>}.time = interval(<span class="matlab-number">3</span>,<span class="matlab-number">4</span>);
-
-<span class="matlab-comment">% plan a verified trajectory with the maneuver automaton</span>
-<span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;
-ind = motionPlanner(MA,x0,goalSet{<span class="matlab-number">1</span>},[],dynObs,<span class="matlab-string">'depth-first'</span>);
-tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);
-
-<span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Computation time (motion planning): '</span>,<span class="matlab-builtin">num2str</span>(tComp),<span class="matlab-string">'s'</span>]);
-
-
-<span class="matlab-comment">% Visualization -----------------------------------------------------------</span>
-
-<span class="matlab-comment">% show the planned trajectory with an animation</span>
-resSim = simulateRandom(MA,ind,x0,<span class="matlab-number">1</span>);
-animate(resSim,<span class="matlab-string">'truck'</span>,[],dynObs,goalSet{<span class="matlab-number">1</span>}.set,[],lanelets);
-
-<span class="matlab-comment">% visualize the planned trajectory for different times</span>
-<span class="matlab-builtin">figure</span>
-times = {<span class="matlab-number">0</span>,<span class="matlab-number">1.5</span>,<span class="matlab-number">3</span>};
-
-<span class="matlab-keyword">for</span>&#32;<span class="matlab-builtin">i</span> =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">length</span>(times)
-&#32;&#32;&#32;<span class="matlab-builtin">subplot</span>(<span class="matlab-number">1</span>,<span class="matlab-builtin">length</span>(times),<span class="matlab-builtin">i</span>); hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>;
-&#32;&#32;&#32;<span class="matlab-keyword">for</span>&#32;<span class="matlab-builtin">j</span> =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">length</span>(lanelets)
-&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-builtin">plot</span>(lanelets{<span class="matlab-builtin">j</span>},[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,[<span class="matlab-number">.6</span>&#32;<span class="matlab-number">.6</span>&#32;<span class="matlab-number">.6</span>],<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
-&#32;&#32;&#32;<span class="matlab-keyword">end</span>
-   plotPlannedTrajectory(MA,ind,x0,[],[<span class="matlab-number">0</span>&#32;<span class="matlab-number">0.7</span>&#32;<span class="matlab-number">0</span>],<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);
-   plotPlannedTrajectory(MA,ind,x0,interval(times{<span class="matlab-builtin">i</span>}),<span class="matlab-string">'b'</span>);
-   plotObstacles([],dynObs,interval(times{<span class="matlab-builtin">i</span>}-<span class="matlab-number">0.05</span>,times{<span class="matlab-builtin">i</span>}+<span class="matlab-number">0.05</span>));
-&#32;&#32;&#32;<span class="matlab-builtin">xlim</span>([-<span class="matlab-number">10</span>,<span class="matlab-number">60</span>]);&#32;<span class="matlab-builtin">ylim</span>([-<span class="matlab-number">100</span>,<span class="matlab-number">40</span>]);
-<span class="matlab-keyword">end</span></code></pre></div></div>
+<h2>Truck example</h2><div class="example-content"><div class="example-code"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><p class="example-source"><a download="example_maneuverAutomaton_truck.m" href="../../data/examples/example_maneuverAutomaton_truck.m?v=0412fd7c66a5" title="Download MATLAB source (.m)">Download MATLAB script</a></p></div></div><span class="copy-status" role="status"></span><pre aria-label="MATLAB source code" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This example demonstrate how a Maneuver Automaton can be constructed and</span></span>
+<span class="matlab-line" data-line="2"><span class="matlab-comment">% applied to solve an online control task for an autonomous truck.</span></span>
+<span class="matlab-line" data-line="3"></span>
+<span class="matlab-line" data-line="4"></span>
+<span class="matlab-line" data-line="5"><span class="matlab-comment">% Generate Motion Primitives ----------------------------------------------</span></span>
+<span class="matlab-line" data-line="6"></span>
+<span class="matlab-line" data-line="7"><span class="matlab-comment">% load postprocessing function&#32;</span></span>
+<span class="matlab-line" data-line="8">Post = @postprocessing_truck;</span>
+<span class="matlab-line" data-line="9"></span>
+<span class="matlab-line" data-line="10"><span class="matlab-comment">% load system parameter</span></span>
+<span class="matlab-line" data-line="11">Params = param_truck();</span>
+<span class="matlab-line" data-line="12">Params.R0 = Params.R0 + (-center(Params.R0)) + [<span class="matlab-number">0</span>;&#32;<span class="matlab-number">0</span>;&#32;<span class="matlab-number">0</span>;&#32;<span class="matlab-number">16.79</span>;&#32;<span class="matlab-number">0</span>;&#32;<span class="matlab-number">0</span>];</span>
+<span class="matlab-line" data-line="13"></span>
+<span class="matlab-line" data-line="14"><span class="matlab-comment">% define algorithm options</span></span>
+<span class="matlab-line" data-line="15">Opts1 = [];</span>
+<span class="matlab-line" data-line="16"></span>
+<span class="matlab-line" data-line="17">Opts1.N =&#32;<span class="matlab-number">30</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span></span>
+<span class="matlab-line" data-line="18">Opts1.Ninter =&#32;<span class="matlab-number">4</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of intermediate steps</span></span>
+<span class="matlab-line" data-line="19">Opts1.reachSteps =&#32;<span class="matlab-number">20</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of reachability steps</span></span>
+<span class="matlab-line" data-line="20">Opts1.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">1</span>,<span class="matlab-number">1</span>,<span class="matlab-number">1</span>,<span class="matlab-number">1</span>,<span class="matlab-number">10</span>,<span class="matlab-number">10</span>]);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix</span></span>
+<span class="matlab-line" data-line="21">Opts1.R =&#32;<span class="matlab-number">1e-6</span>*<span class="matlab-builtin">eye</span>(<span class="matlab-number">2</span>);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix</span></span>
+<span class="matlab-line" data-line="22"></span>
+<span class="matlab-line" data-line="23">Opts2 = [];</span>
+<span class="matlab-line" data-line="24"></span>
+<span class="matlab-line" data-line="25">Opts2.N =&#32;<span class="matlab-number">10</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of time steps</span></span>
+<span class="matlab-line" data-line="26">Opts2.Ninter =&#32;<span class="matlab-number">5</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of intermediate steps</span></span>
+<span class="matlab-line" data-line="27">Opts2.reachSteps =&#32;<span class="matlab-number">20</span>;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% number of reachability steps</span></span>
+<span class="matlab-line" data-line="28">Opts2.Q =&#32;<span class="matlab-builtin">diag</span>([<span class="matlab-number">2</span>,<span class="matlab-number">14</span>,<span class="matlab-number">12</span>,<span class="matlab-number">1</span>,<span class="matlab-number">10</span>,<span class="matlab-number">40</span>]);&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% state weighting matrix</span></span>
+<span class="matlab-line" data-line="29">Opts2.R =&#32;<span class="matlab-number">1e-6</span>*<span class="matlab-builtin">eye</span>(<span class="matlab-number">2</span>);&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-comment">% input weighting matrix</span></span>
+<span class="matlab-line" data-line="30"></span>
+<span class="matlab-line" data-line="31"><span class="matlab-comment">% define control inputs and initial states for motion primitives</span></span>
+<span class="matlab-line" data-line="32">list_xf = {[<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">16.79</span>;<span class="matlab-number">50.37</span>;-<span class="matlab-number">3.68</span>],&#32;<span class="matlab-keyword">...</span></span>
+<span class="matlab-line" data-line="33">                        [<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">16.79</span>;<span class="matlab-number">50.37</span>;<span class="matlab-number">3.68</span>],[<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">0</span>;<span class="matlab-number">16.79</span>;<span class="matlab-number">16.79</span>;<span class="matlab-number">0</span>]};</span>
+<span class="matlab-line" data-line="34">list_tFinal = {<span class="matlab-number">3</span>,&#32;<span class="matlab-number">3</span>,&#32;<span class="matlab-number">1</span>};</span>
+<span class="matlab-line" data-line="35">list_Opts = {Opts1, Opts1, Opts2};</span>
+<span class="matlab-line" data-line="36"></span>
+<span class="matlab-line" data-line="37"><span class="matlab-comment">% loop over all motion primitives</span></span>
+<span class="matlab-line" data-line="38">primitives = {};</span>
+<span class="matlab-line" data-line="39">counter =&#32;<span class="matlab-number">1</span>;</span>
+<span class="matlab-line" data-line="40"></span>
+<span class="matlab-line" data-line="41"><span class="matlab-keyword">for</span>&#32;<span class="matlab-builtin">i</span> =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">length</span>(list_xf)</span>
+<span class="matlab-line" data-line="42"></span>
+<span class="matlab-line" data-line="43">&#32;&#32;&#32;&#32;<span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Motion primitive '</span>,<span class="matlab-builtin">num2str</span>(counter),&#32;<span class="matlab-keyword">...</span></span>
+<span class="matlab-line" data-line="44">&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-string">' --------------'</span>,<span class="matlab-builtin">newline</span>]);</span>
+<span class="matlab-line" data-line="45"></span>
+<span class="matlab-line" data-line="46">&#32;&#32;&#32;&#32;<span class="matlab-comment">% update parameter and settings</span></span>
+<span class="matlab-line" data-line="47">    Params.xf = list_xf{<span class="matlab-builtin">i</span>};</span>
+<span class="matlab-line" data-line="48">    Params.tFinal = list_tFinal{<span class="matlab-builtin">i</span>};</span>
+<span class="matlab-line" data-line="49">    Opts = list_Opts{<span class="matlab-builtin">i</span>};</span>
+<span class="matlab-line" data-line="50"></span>
+<span class="matlab-line" data-line="51">&#32;&#32;&#32;&#32;<span class="matlab-comment">% compute controller for the current motion primitive</span></span>
+<span class="matlab-line" data-line="52">    [obj,res] = generatorSpaceControl(<span class="matlab-string">'truck'</span>,Params,Opts,Post);</span>
+<span class="matlab-line" data-line="53"></span>
+<span class="matlab-line" data-line="54">    primitives{counter} = obj;</span>
+<span class="matlab-line" data-line="55">    counter = counter +&#32;<span class="matlab-number">1</span>;</span>
+<span class="matlab-line" data-line="56"><span class="matlab-keyword">end</span></span>
+<span class="matlab-line" data-line="57"></span>
+<span class="matlab-line" data-line="58"></span>
+<span class="matlab-line" data-line="59"><span class="matlab-comment">% Construct Maneuver Automaton --------------------------------------------</span></span>
+<span class="matlab-line" data-line="60"></span>
+<span class="matlab-line" data-line="61"><span class="matlab-comment">% assemble input arguments</span></span>
+<span class="matlab-line" data-line="62">shiftFun = @shiftInitSet_truck;</span>
+<span class="matlab-line" data-line="63">shiftOccFun = @shiftOccupancySet_truck;</span>
+<span class="matlab-line" data-line="64"></span>
+<span class="matlab-line" data-line="65"><span class="matlab-comment">% construct maneuver automaton</span></span>
+<span class="matlab-line" data-line="66">MA = maneuverAutomaton(primitives,shiftFun,shiftOccFun);</span>
+<span class="matlab-line" data-line="67"></span>
+<span class="matlab-line" data-line="68"></span>
+<span class="matlab-line" data-line="69"><span class="matlab-comment">% Online Control ----------------------------------------------------------</span></span>
+<span class="matlab-line" data-line="70"></span>
+<span class="matlab-line" data-line="71"><span class="matlab-comment">% load a CommonRoad traffic scenario</span></span>
+<span class="matlab-line" data-line="72">scenario =&#32;<span class="matlab-string">'USA_US101-6_2_T-1'</span>;</span>
+<span class="matlab-line" data-line="73">[statObs,dynObs,x0,goalSet,lanelets] = commonroad2cora(scenario);</span>
+<span class="matlab-line" data-line="74">x0 = [<span class="matlab-number">0</span>; x0.orientation;&#32;<span class="matlab-number">0</span>; x0.velocity; x0.x-<span class="matlab-number">0.1</span>; x0.y];</span>
+<span class="matlab-line" data-line="75">goalSet{<span class="matlab-number">1</span>}.time = interval(<span class="matlab-number">3</span>,<span class="matlab-number">4</span>);</span>
+<span class="matlab-line" data-line="76"></span>
+<span class="matlab-line" data-line="77"><span class="matlab-comment">% plan a verified trajectory with the maneuver automaton</span></span>
+<span class="matlab-line" data-line="78"><span class="matlab-builtin">clock</span> =&#32;<span class="matlab-builtin">tic</span>;</span>
+<span class="matlab-line" data-line="79">ind = motionPlanner(MA,x0,goalSet{<span class="matlab-number">1</span>},[],dynObs,<span class="matlab-string">'depth-first'</span>);</span>
+<span class="matlab-line" data-line="80">tComp =&#32;<span class="matlab-builtin">toc</span>(<span class="matlab-builtin">clock</span>);</span>
+<span class="matlab-line" data-line="81"></span>
+<span class="matlab-line" data-line="82"><span class="matlab-builtin">disp</span>([<span class="matlab-builtin">newline</span>,<span class="matlab-string">'Computation time (motion planning): '</span>,<span class="matlab-builtin">num2str</span>(tComp),<span class="matlab-string">'s'</span>]);</span>
+<span class="matlab-line" data-line="83"></span>
+<span class="matlab-line" data-line="84"></span>
+<span class="matlab-line" data-line="85"><span class="matlab-comment">% Visualization -----------------------------------------------------------</span></span>
+<span class="matlab-line" data-line="86"></span>
+<span class="matlab-line" data-line="87"><span class="matlab-comment">% show the planned trajectory with an animation</span></span>
+<span class="matlab-line" data-line="88">resSim = simulateRandom(MA,ind,x0,<span class="matlab-number">1</span>);</span>
+<span class="matlab-line" data-line="89">animate(resSim,<span class="matlab-string">'truck'</span>,[],dynObs,goalSet{<span class="matlab-number">1</span>}.set,[],lanelets);</span>
+<span class="matlab-line" data-line="90"></span>
+<span class="matlab-line" data-line="91"><span class="matlab-comment">% visualize the planned trajectory for different times</span></span>
+<span class="matlab-line" data-line="92"><span class="matlab-builtin">figure</span></span>
+<span class="matlab-line" data-line="93">times = {<span class="matlab-number">0</span>,<span class="matlab-number">1.5</span>,<span class="matlab-number">3</span>};</span>
+<span class="matlab-line" data-line="94"></span>
+<span class="matlab-line" data-line="95"><span class="matlab-keyword">for</span>&#32;<span class="matlab-builtin">i</span> =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">length</span>(times)</span>
+<span class="matlab-line" data-line="96">&#32;&#32;&#32;<span class="matlab-builtin">subplot</span>(<span class="matlab-number">1</span>,<span class="matlab-builtin">length</span>(times),<span class="matlab-builtin">i</span>); hold&#32;<span class="matlab-string">on</span>; box&#32;<span class="matlab-string">on</span>;</span>
+<span class="matlab-line" data-line="97">&#32;&#32;&#32;<span class="matlab-keyword">for</span>&#32;<span class="matlab-builtin">j</span> =&#32;<span class="matlab-number">1</span>:<span class="matlab-builtin">length</span>(lanelets)</span>
+<span class="matlab-line" data-line="98">&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<span class="matlab-builtin">plot</span>(lanelets{<span class="matlab-builtin">j</span>},[<span class="matlab-number">1</span>,<span class="matlab-number">2</span>],<span class="matlab-string">'FaceColor'</span>,[<span class="matlab-number">.6</span>&#32;<span class="matlab-number">.6</span>&#32;<span class="matlab-number">.6</span>],<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);</span>
+<span class="matlab-line" data-line="99">&#32;&#32;&#32;<span class="matlab-keyword">end</span></span>
+<span class="matlab-line" data-line="100">   plotPlannedTrajectory(MA,ind,x0,[],[<span class="matlab-number">0</span>&#32;<span class="matlab-number">0.7</span>&#32;<span class="matlab-number">0</span>],<span class="matlab-string">'EdgeColor'</span>,<span class="matlab-string">'k'</span>);</span>
+<span class="matlab-line" data-line="101">   plotPlannedTrajectory(MA,ind,x0,interval(times{<span class="matlab-builtin">i</span>}),<span class="matlab-string">'b'</span>);</span>
+<span class="matlab-line" data-line="102">   plotObstacles([],dynObs,interval(times{<span class="matlab-builtin">i</span>}-<span class="matlab-number">0.05</span>,times{<span class="matlab-builtin">i</span>}+<span class="matlab-number">0.05</span>));</span>
+<span class="matlab-line" data-line="103">&#32;&#32;&#32;<span class="matlab-builtin">xlim</span>([-<span class="matlab-number">10</span>,<span class="matlab-number">60</span>]);&#32;<span class="matlab-builtin">ylim</span>([-<span class="matlab-number">100</span>,<span class="matlab-number">40</span>]);</span>
+<span class="matlab-line" data-line="104"><span class="matlab-keyword">end</span></span></code></pre></div></div>
 </div>
 </div>
 </div>
