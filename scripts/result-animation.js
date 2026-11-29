@@ -24,6 +24,8 @@
     const plotContainer=host.querySelector('.feature-animation-link')||host;
     const autoplay=host.dataset.autoplay==='true';
     const preview=host.dataset.preview==='true';
+    const requestedRate=Number(host.dataset.playbackRate);
+    const previewRate=Number.isFinite(requestedRate)&&requestedRate>0?requestedRate:1;
     let frame, playing=false, visible=false, progress=0, origin=0, start=0, loopDeadline=0, ready=false, loading=false;
     // A temporary visibility pause must not cancel the requested playback.
     let playRequested=autoplay, motionOverride=false;
@@ -54,7 +56,8 @@
     const paint=p=>{progress=Math.max(0,Math.min(1,p));seek.value=Math.round(progress*1000);draw(progress);};
     const tick=now=>{
       if(!playing)return;
-      if(!loopDeadline)paint(origin+(now-start)/10000*Number(speed.value));
+      const rate=preview?previewRate:Number(speed.value);
+      if(!loopDeadline)paint(origin+(now-start)/10000*rate);
       if(progress>=1){
         if(!loop.checked){playRequested=false;pause();return;}
         // Show the final set and trajectory before starting a new loop.
