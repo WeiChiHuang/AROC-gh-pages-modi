@@ -1,5 +1,19 @@
-/* Shared visual language with tumcps.github.io/CORA: Bootstrap typography,
-   Newsreader headings, dark navigation, white figures and fine separators. */
+/* Shared visual language with tumcps.github.io/CORA: Newsreader headings,
+   dark navigation, white figures and fine separators. */
+@font-face {
+ font-family:"Source Sans 3";
+ src:url("fonts/source-sans-3-upright.woff2") format("woff2");
+ font-style:normal;
+ font-weight:200 900;
+ font-display:swap;
+}
+@font-face {
+ font-family:"Source Sans 3";
+ src:url("fonts/source-sans-3-italic.woff2") format("woff2");
+ font-style:italic;
+ font-weight:200 900;
+ font-display:swap;
+}
 :root { --aroc-blue:#0d6efd; }
 html { scroll-behavior:auto!important; }
 body { color:#212529; font-size:16px; line-height:1.5; padding-top:100px; padding-bottom:64px; }
@@ -108,6 +122,22 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .example-code .matlab-number { color:#824509; }
 .example-code:only-child { max-width:52rem; }
 @media(min-width:992px) {
+ :root { --bs-body-font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif; }
+ main { font-size:1.0625rem; line-height:1.6; }
+ h1,h2,h3 { letter-spacing:-.012em; }
+ h1 { font-size:2.125rem; }
+ h2 { font-size:1.625rem; }
+ .hero h1 { font-size:1.125rem; font-weight:600; line-height:1.4; letter-spacing:normal; }
+ .hero .hero-abstract {
+  max-inline-size:74ch;
+  margin:38px auto 0;
+  color:#343d48;
+  font-size:1.1875rem;
+  line-height:1.55;
+  text-align:center;
+ }
+ .hero-abstract p { margin:0; text-wrap:balance; }
+ .hero-abstract p+p { margin-top:.875rem; }
  .method-page { --example-pin-top:76px; }
  .method-page hr:not([id]):has(+.method-example) { display:none; }
  .method-page .example-content:has(>.example-visual) {
