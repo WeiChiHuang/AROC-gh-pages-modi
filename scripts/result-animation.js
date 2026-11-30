@@ -26,7 +26,8 @@
     const preview=host.dataset.preview==='true';
     const requestedRate=Number(host.dataset.playbackRate);
     const previewRate=Number.isFinite(requestedRate)&&requestedRate>0?requestedRate:1;
-    let frame, playing=false, visible=false, progress=0, origin=0, start=0, loopDeadline=0, ready=false, loading=false;
+    let frame, playing=false, visible=false, progress=0, origin=0, start=0, ready=false, loading=false;
+    let loopHoldMs=1000, loopDeadline=0, holdRemaining=0;
     // A temporary visibility pause must not cancel the requested playback.
     let playRequested=autoplay, motionOverride=false;
     const panel=document.createElement('div'); panel.className='animation-panel';
@@ -52,7 +53,11 @@
     errorMessage.setAttribute('role','status');
     errorMessage.textContent='Animation unavailable.';
     let draw=()=>{};
-    const pause=()=>{playing=false;loopDeadline=0;cancelAnimationFrame(frame);play.textContent='Play';play.setAttribute('aria-pressed','false');};
+    const pause=(preserveHold=false)=>{
+      if (!preserveHold) holdRemaining=0;
+      else if (loopDeadline) holdRemaining=Math.max(0,loopDeadline-performance.now());
+      playing=false;loopDeadline=0;cancelAnimationFrame(frame);play.textContent='Play';play.setAttribute('aria-pressed','false');
+    };
     const paint=p=>{progress=Math.max(0,Math.min(1,p));seek.value=Math.round(progress*1000);draw(progress);};
     const tick=now=>{
       if(!playing)return;
@@ -61,13 +66,22 @@
       if(progress>=1){
         if(!loop.checked){playRequested=false;pause();return;}
         // Show the final set and trajectory before starting a new loop.
-        if(!loopDeadline)loopDeadline=now+1000;
+        if(!loopDeadline)loopDeadline=now+loopHoldMs;
         if(now>=loopDeadline){paint(0);origin=0;start=now;loopDeadline=0;}
       }
       frame=requestAnimationFrame(tick);
     };
-    const resume=()=>{if(!ready||playing)return;if(progress>=1)paint(0);playing=true;origin=progress;start=performance.now();play.textContent='Pause';play.setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick);};
-    const syncPlayback=()=>{if(playRequested&&ready&&visible&&!document.hidden&&(!reduced.matches||motionOverride))resume();else pause();};
+    const resume=()=>{
+      if(!ready||playing)return;
+      const now=performance.now();
+      if(progress>=1){
+        if(holdRemaining>0&&loop.checked)loopDeadline=now+holdRemaining;
+        else paint(0);
+      }
+      holdRemaining=0;
+      playing=true;origin=progress;start=now;play.textContent='Pause';play.setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick);
+    };
+    const syncPlayback=()=>{if(playRequested&&ready&&visible&&!document.hidden&&(!reduced.matches||motionOverride))resume();else pause(playRequested);};
     play.addEventListener('click',()=>{playRequested=!playing;if(playRequested)motionOverride=true;syncPlayback();});
     reset.addEventListener('click',()=>{playRequested=false;pause();paint(0);});
     seek.addEventListener('input',()=>{playRequested=false;pause();paint(Number(seek.value)/1000);});
@@ -84,6 +98,7 @@
         const response=await fetch(url);if(!response.ok)throw Error('data');
         const data=await response.json();
         if(!data.title||!Array.isArray(data.times)||data.times.length<2)throw Error('schema');
+        if(Number.isFinite(data.loopHoldMs)&&data.loopHoldMs>=0)loopHoldMs=data.loopHoldMs;
         panel.replaceChildren();panel.hidden=false;controls.hidden=false;
         host.setAttribute('role','group');host.setAttribute('aria-label',data.title+' animation');
         const heading=document.createElement('p');heading.className='animation-caption';heading.textContent=data.title;
@@ -136,7 +151,9 @@
               fill: 'none', stroke: color, 'stroke-width': showTrajectoryStarts ? 1.45 : index ? 1.2 : 2,
               'stroke-opacity': showTrajectoryStarts ? .78 : index ? .45 : 1, 'vector-effect': 'non-scaling-stroke'
             });
-            const dot = svgNode('circle', {r: showTrajectoryStarts ? 3.2 : index ? 2 : 4, fill: color});
+            const dot = svgNode('circle', showTrajectoryStarts
+              ? {r: 3.8, fill: color, stroke: '#fff', 'stroke-width': 1.2}
+              : {r: index ? 2 : 4, fill: color});
             const samples = series.samples.map(([time, x, y]) => ({time, x: X(x), y: Y(y)}));
             const pointStrings = samples.map(({x, y}) => `${x},${y}`);
             svg.append(line);
@@ -149,9 +166,22 @@
             }
             svg.append(...traces.map(trace => trace.dot));
           }
+          let endpointLabel;
+          if (data.endFrameLabel) {
+            endpointLabel = svgNode('text', {
+              x: 734, y: 24, 'text-anchor': 'end', fill: '#245a9a',
+              'font-size': 20, 'font-weight': 600, class: 'animation-end-label', visibility: 'hidden'
+            });
+            endpointLabel.textContent = data.endFrameLabel;
+            svg.append(endpointLabel);
+          }
           let shownEnvelopes = 0;
           panel.append(svg);
           draw = p => {
+            if (endpointLabel) {
+              const visibility = p === 1 ? 'visible' : 'hidden';
+              if (endpointLabel.getAttribute('visibility') !== visibility) endpointLabel.setAttribute('visibility', visibility);
+            }
             const sequenceIndex = Math.min(data.times.length - 1, Math.floor(p * data.times.length));
             const t = data.timeKind === 'sequence'
               ? data.times[sequenceIndex]
