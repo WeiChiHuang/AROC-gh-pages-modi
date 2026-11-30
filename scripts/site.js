@@ -57,6 +57,17 @@ function enableCodeExpansion(example, pre) {
   if (!pre || !button) return;
   const header = button.closest('.example-code-header');
   const toolbar = button.closest('.example-code-toolbar');
+  const sectionName = pre.dataset.codeStart;
+  const sectionStart = sectionName && window.matchMedia('(min-width: 992px)').matches
+    ? Array.from(pre.querySelectorAll('.matlab-line')).find(line => line.textContent.trim() === sectionName)
+    : null;
+  let collapsedScrollTop;
+  if (sectionStart) {
+    const line = sectionStart.getBoundingClientRect();
+    const leading = (parseFloat(getComputedStyle(pre).lineHeight) - line.height) / 2;
+    const viewportTop = pre.getBoundingClientRect().top + pre.clientTop;
+    pre.scrollTop += line.top - viewportTop - leading;
+  }
 
   const updateVisibility = () => {
     button.hidden = !example.hasAttribute('data-code-expanded') && pre.scrollHeight <= pre.clientHeight + 1;
@@ -65,7 +76,9 @@ function enableCodeExpansion(example, pre) {
     const expanded = !example.hasAttribute('data-code-expanded');
     const wasPinned = !expanded && header && toolbar && getComputedStyle(header).position === 'sticky' &&
       toolbar.getBoundingClientRect().top > example.getBoundingClientRect().top + 1;
+    if (expanded && sectionStart) collapsedScrollTop = pre.scrollTop;
     example.toggleAttribute('data-code-expanded', expanded);
+    if (!expanded && sectionStart) pre.scrollTop = collapsedScrollTop;
     button.setAttribute('aria-expanded', String(expanded));
     button.textContent = expanded ? 'Collapse code' : 'Expand code';
     updateVisibility();
