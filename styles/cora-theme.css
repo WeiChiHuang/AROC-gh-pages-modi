@@ -19,6 +19,12 @@ main[tabindex="-1"]:focus { outline:0; }
 .hero { max-width:none; margin:8px 0 42px; text-align:center; }
 .hero-logo { width:360px; max-width:80%; margin:0 auto 10px; }
 .hero h1 { font:400 16px/1.5 var(--bs-body-font-family); margin:0 auto; }
+.hero-links { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:20px; }
+.hero-resource { display:inline-flex; min-height:24px; overflow:hidden; border-radius:3px; color:#fff; font-size:.75rem; font-weight:600; text-decoration:none; }
+.hero-resource span { display:flex; align-items:center; gap:4px; padding:0 7px; background:#42484e; white-space:nowrap; }
+.hero-resource span+span { background:#0a58ca; }
+.hero-resource:hover { color:#fff; text-decoration:none; }
+.hero-resource:hover span+span { background:#084298; text-decoration:underline; }
 .hero .hero-abstract { text-align:left; margin-top:54px; }
 .hero-abstract p { max-width:none; margin:0 0 1rem; }
 main>.site-features { padding:0; margin-bottom:0; }
