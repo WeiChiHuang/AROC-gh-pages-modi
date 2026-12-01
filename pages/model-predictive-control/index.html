@@ -23,7 +23,7 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=c67e676bcd" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=0e00e7a060" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#model-predictive-control">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -65,9 +65,9 @@
 <mo>(</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo><mo>−</mo><msub><mi>x</mi><mi>ref</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>)</mo>
 </math>
 </div>
+<p><math><msub><mi>u</mi><mi>c</mi></msub></math> is the control input, <math><msub><mi>u</mi><mi>ref</mi></msub></math> is the planned reference input, and <math><mi>K</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> is the feedback gain. The feedback corrects the difference between the measured state <math><mover accent="true"><mi>x</mi><mo>^</mo></mover></math> and the reference state <math><msub><mi>x</mi><mi>ref</mi></msub></math> at time <math><mi>t</mi></math>.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=24">AROC Manual, Eq. (12)</a></figcaption>
 </figure>
-<p><math><msub><mi>u</mi><mi>c</mi></msub></math> is the control input, <math><msub><mi>u</mi><mi>ref</mi></msub></math> is the planned reference input, and <math><mi>K</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> is the feedback gain. The feedback corrects the difference between the measured state <math><mover accent="true"><mi>x</mi><mo>^</mo></mover></math> and the reference state <math><msub><mi>x</mi><mi>ref</mi></msub></math> at time <math><mi>t</mi></math>.</p>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
@@ -76,9 +76,9 @@
 <mover accent="true"><mi>X</mi><mo>^</mo></mover><mo>(</mo><mi>t</mi><mo>+</mo><msub><mi>t</mi><mi>N</mi></msub><mo>|</mo><mi>t</mi><mo>)</mo><mo>⊆</mo><mi>Φ</mi>
 </math>
 </div>
+<p><var>t</var> is the planning time and <var>τ</var> is the time elapsed from that point. The set <math><mover accent="true"><mi>X</mi><mo>^</mo></mover><mo>(</mo><mi>t</mi><mo>+</mo><mi>τ</mi><mo>|</mo><mi>t</mi><mo>)</mo></math> bounds the states reachable at <var>t</var> + <var>τ</var> under the candidate plan. The first inclusion checks the state constraint set 𝒳 from the end of the computation period to the end of the horizon. At horizon length <var>t<sub>N</sub></var>, the final set must lie in the tightened terminal set Φ. Input limits and contraction are checked separately.</p>
 <figcaption><a href="https://mediatum.ub.tum.de/doc/1454141/411080880765.pdf#page=5">Schürmann et al. (2018), Eqs. (14) and (16)</a></figcaption>
 </figure>
-<p><var>t</var> is the planning time and <var>τ</var> is the time elapsed from that point. The set <math><mover accent="true"><mi>X</mi><mo>^</mo></mover><mo>(</mo><mi>t</mi><mo>+</mo><mi>τ</mi><mo>|</mo><mi>t</mi><mo>)</mo></math> bounds the states reachable at <var>t</var> + <var>τ</var> under the candidate plan. The first inclusion checks the state constraint set 𝒳 from the end of the computation period to the end of the horizon. At horizon length <var>t<sub>N</sub></var>, the final set must lie in the tightened terminal set Φ. Input limits and contraction are checked separately.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=24">AROC Manual §2.2.1</a> · <a href="https://doi.org/10.1109/CDC.2018.8619781">Schürmann, Kochdumper, and Althoff (2018)</a></p>
 </section>
 <section aria-labelledby="example-title" class="method-example" id="animation">
