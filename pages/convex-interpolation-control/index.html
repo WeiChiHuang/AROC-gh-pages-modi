@@ -19,7 +19,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=a40491d7e5" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=cb719d0e6e" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#convex-interpolation-control">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -57,19 +57,19 @@
 <math display="block">
 <mtable columnalign="right center left">
 <mtr>
-<mtd><mi>x</mi><mo>(</mo><mn>0</mn><mo>)</mo></mtd><mtd><mo>=</mo></mtd>
+<mtd><mi>x</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mtd><mtd><mo>=</mo></mtd>
 <mtd>
 <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover>
-<msub><mi>λ</mi><mi>i</mi></msub><mo>(</mo><mi>x</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>)</mo>
-<msup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup>
+<msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo>
+<msup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msup>
 </mtd>
 </mtr>
 <mtr>
-<mtd><msub><mi>u</mi><mtext>conv</mtext></msub><mo>(</mo><mi>x</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>,</mo><mo>⋅</mo><mo>)</mo></mtd><mtd><mo>=</mo></mtd>
+<mtd><msub><mi>u</mi><mtext>conv</mtext></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>,</mo><mo>⋅</mo><mo stretchy="false">)</mo></mtd><mtd><mo>=</mo></mtd>
 <mtd>
 <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover>
-<msub><mi>λ</mi><mi>i</mi></msub><mo>(</mo><mi>x</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>)</mo>
-<msup><mover accent="true"><mi>u</mi><mo>^</mo></mover><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>(</mo><mo>⋅</mo><mo>)</mo>
+<msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo>
+<msup><mover accent="true"><mi>u</mi><mo>^</mo></mover><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">(</mo><mo>⋅</mo><mo stretchy="false">)</mo>
 </mtd>
 </mtr>
 </mtable>
@@ -85,7 +85,7 @@
 <msub><mi>c</mi><mrow><mi>u</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo>
 <msub><mi>G</mi><mrow><mi>u</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub>
 <msubsup><mi>G</mi><mrow><mi>x</mi><mo>,</mo><mi>k</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup>
-<mo>(</mo><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>k</mi></msub><mo>−</mo><msub><mi>c</mi><mrow><mi>x</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>)</mo>
+<mo stretchy="false">(</mo><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>k</mi></msub><mo>−</mo><msub><mi>c</mi><mrow><mi>x</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false">)</mo>
 </math>
 </div>
 <p><var>u<sub>k,j</sub></var> is the input held over substep <var>j</var> after sample <var>k</var>. The center <var>c<sub>x,k</sub></var> and generator matrix <var>G<sub>x,k</sub></var> describe the state parallelotope. The inverse <var>G<sub>x,k</sub><sup>−1</sup></var> converts the displacement of the measurement <var>x̂<sub>k</sub></var> from the center into generator coordinates. The input zonotope is described by center <var>c<sub>u,k,j</sub></var> and generator matrix <var>G<sub>u,k,j</sub></var>.</p>

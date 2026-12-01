@@ -20,7 +20,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=a40491d7e5" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=cb719d0e6e" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#conformant-synthesis">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -60,10 +60,10 @@
 <mspace width="0.35em"></mspace>
 <mi>μ</mi>
 <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>K</mi><mo>−</mo><mn>1</mn></mrow></munderover>
-<msubsup><mrow><mo>‖</mo><mi>w</mi><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup>
-<mo>+</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>μ</mi><mo>)</mo></mrow>
+<msubsup><mrow><mo>‖</mo><mi>w</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup>
+<mo>+</mo><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>μ</mi><mo stretchy="false">)</mo></mrow>
 <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover>
-<msubsup><mrow><mo>‖</mo><mi>v</mi><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup>
+<msubsup><mrow><mo>‖</mo><mi>v</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup>
 </math>
 </div>
 <p><var>t<sub>i</sub></var> is the time of sample <var>i</var>, and <var>K</var> is the last sample index. <var>w</var> is the process disturbance and <var>v</var> is the measurement error. The objective uses their squared Euclidean norms and weights them by <var>μ</var> and 1 − <var>μ</var>, respectively. The optimization also enforces the model dynamics with the recorded inputs.</p>
@@ -74,13 +74,13 @@
 <math display="block">
 <mtable>
 <mtr><mtd>
-<mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo>
-<mo>=</mo><mi>x</mi><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo>
-<mo>+</mo><mi>v</mi><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo>
+<mover accent="true"><mi>x</mi><mo>^</mo></mover><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false">)</mo>
+<mo>=</mo><mi>x</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false">)</mo>
+<mo>+</mo><mi>v</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false">)</mo>
 </mtd></mtr>
 <mtr><mtd>
-<mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo>
-<mo>∈</mo><mi>ℛ</mi><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo><mo>⊕</mo><mi>𝒱</mi>
+<mover accent="true"><mi>x</mi><mo>^</mo></mover><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false">)</mo>
+<mo>∈</mo><mi>ℛ</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>⊕</mo><mi>𝒱</mi>
 </mtd></mtr>
 </mtable>
 </math>

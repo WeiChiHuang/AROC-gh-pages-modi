@@ -14,6 +14,11 @@
  font-weight:200 900;
  font-display:swap;
 }
+@font-face {
+ font-family:"Latin Modern Math";
+ src:url("fonts/latinmodern-math.otf") format("opentype");
+ font-display:swap;
+}
 :root { --aroc-blue:#0d6efd; }
 html { scroll-behavior:auto!important; }
 body { color:#212529; font-size:16px; line-height:1.5; padding-top:100px; padding-bottom:64px; }
@@ -95,15 +100,14 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .method-theory h3 { margin:20px 0 10px; }
 .method-theory p { margin-bottom:.75rem; }
 .method-sources { color:#53606d; font-size:.9375rem; }
-.method-equation { margin:0 0 .875rem; }
+.method-page math { font-family:"Latin Modern Math","Cambria Math",math; }
+.method-equation { margin:0 0 1.125rem; }
 .equation-display {
  overflow-x:auto;
- padding:12px 16px;
- border:1px solid #dee2e6;
- border-radius:3px;
- background:#f7f8fa;
+ padding:.625rem .25rem;
+ color:#181818;
 }
-.equation-display math { inline-size:max-content; margin-inline:auto; font-size:1.04em; }
+.equation-display math { inline-size:max-content; margin-inline:auto; font-size:1.125rem; }
 .method-equation > p { margin:.625rem 0 0; }
 .method-equation figcaption { margin-top:5px; font-size:.875rem; }
 .method-intro-layout { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:40px; align-items:center; }

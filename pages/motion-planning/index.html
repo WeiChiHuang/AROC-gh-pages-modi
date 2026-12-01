@@ -20,7 +20,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=a40491d7e5" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=cb719d0e6e" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#motion-planning">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -60,24 +60,24 @@
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-<msub><mi>𝒪</mi><mtext>shift</mtext></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo>
-<mo>[</mo>
+<msub><mi>𝒪</mi><mtext>shift</mtext></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo>
+<mrow><mo>[</mo>
 <mtable>
 <mtr><mtd><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>3</mn></mrow></msub></mtd></mtr>
 <mtr><mtd><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>4</mn></mrow></msub></mtd></mtr>
 </mtable>
-<mo>]</mo><mo>+</mo><mo>[</mo>
+<mo>]</mo></mrow><mo>+</mo><mrow><mo>[</mo>
 <mtable>
 <mtr>
-<mtd><mi>cos</mi><mo>(</mo><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>)</mo></mtd>
-<mtd><mo>−</mo><mi>sin</mi><mo>(</mo><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>)</mo></mtd>
+<mtd><mi>cos</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false">)</mo></mtd>
+<mtd><mo>−</mo><mi>sin</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false">)</mo></mtd>
 </mtr>
 <mtr>
-<mtd><mi>sin</mi><mo>(</mo><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>)</mo></mtd>
-<mtd><mi>cos</mi><mo>(</mo><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>)</mo></mtd>
+<mtd><mi>sin</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false">)</mo></mtd>
+<mtd><mi>cos</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo stretchy="false">)</mo></mtd>
 </mtr>
 </mtable>
-<mo>]</mo><mi>𝒪</mi><mo>(</mo><mi>t</mi><mo>)</mo>
+<mo>]</mo></mrow><mi>𝒪</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo>
 </math>
 </div>
 <p>𝒪(<var>t</var>) is the occupancy at time <var>t</var> for a primitive defined at zero position and heading. <var>x<sub>0,2</sub></var> is the heading at which the planner places it, and <var>x<sub>0,3</sub></var> and <var>x<sub>0,4</sub></var> are its two road-position coordinates. Rotation and translation give 𝒪<sub>shift</sub>(<var>t</var>), the occupancy used for collision checking.</p>
@@ -87,9 +87,9 @@
 <div class="equation-display">
 <math display="block">
 <mi>I</mi><mo>∩</mo><mi>J</mi><mo>≠</mo><mi>∅</mi><mo>⟹</mo>
-<msub><mi>𝒪</mi><mi>shift</mi></msub><mo>(</mo><mi>I</mi><mo>)</mo>
+<msub><mi>𝒪</mi><mi>shift</mi></msub><mo stretchy="false">(</mo><mi>I</mi><mo stretchy="false">)</mo>
 <mo>∩</mo>
-<msub><mi>𝒪</mi><mi>obs</mi></msub><mo>(</mo><mi>J</mi><mo>)</mo>
+<msub><mi>𝒪</mi><mi>obs</mi></msub><mo stretchy="false">(</mo><mi>J</mi><mo stretchy="false">)</mo>
 <mo>=</mo><mi>∅</mi>
 </math>
 </div>
