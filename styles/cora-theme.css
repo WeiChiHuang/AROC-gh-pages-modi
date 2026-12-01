@@ -212,10 +212,12 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
  }
 }
 @media(min-width:992px) and (prefers-reduced-motion:no-preference) {
- .site-features .feature-row > * { transition:opacity 1s ease-out, transform 1s ease-out; }
+ .site-features .feature-row[data-feature-revealed] > * {
+  transition:opacity 1.2s linear, transform 1.2s cubic-bezier(.27,.12,.3,1);
+ }
  .site-features .feature-row[data-feature-pending]:not(:focus-within,:target) > * {
   opacity:0;
-  transform:translateY(min(5vh,42px));
+  transform:translateY(72px);
  }
  .site-features .feature-row:is(:focus-within,:target) > * { transition:none; }
 }

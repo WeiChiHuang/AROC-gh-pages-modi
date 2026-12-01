@@ -4,21 +4,28 @@ document.body.classList.add('loaded');
 const featureRows = document.querySelectorAll('#features .feature-row');
 if (featureRows.length && 'IntersectionObserver' in window &&
     window.matchMedia('(min-width: 992px) and (prefers-reduced-motion: no-preference)').matches) {
-  const reveal = row => {
+  const reveal = (row, animate = false) => {
+    if (!row.hasAttribute('data-feature-pending')) return;
+    if (animate) row.setAttribute('data-feature-revealed', '');
     row.removeAttribute('data-feature-pending');
     observer.unobserve(row);
+    row.removeEventListener('focusin', revealOnFocus);
   };
+  const revealOnFocus = event => reveal(event.currentTarget);
   const observer = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
-      if (isIntersecting) reveal(target);
+    for (const {target, isIntersecting, boundingClientRect} of entries) {
+      if (!isIntersecting) continue;
+      // When a scroll jump puts the row high in the viewport, show it immediately.
+      const animate = boundingClientRect.top > window.innerHeight / 2 && !target.matches(':target,:focus-within');
+      reveal(target, animate);
     }
-  });
+  }, {rootMargin:'0px 0px -96px'});
 
   for (const row of featureRows) {
     const {top, bottom} = row.getBoundingClientRect();
     if ((top < window.innerHeight && bottom > 0) || row.matches(':target')) continue;
     row.setAttribute('data-feature-pending', '');
-    row.addEventListener('focusin', () => reveal(row), {once:true});
+    row.addEventListener('focusin', revealOnFocus);
     observer.observe(row);
   }
 }
