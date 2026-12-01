@@ -1,5 +1,27 @@
 // Progressive enhancement: content is readable without JavaScript.
 document.body.classList.add('loaded');
+
+const featureRows = document.querySelectorAll('#features .feature-row');
+if (featureRows.length && 'IntersectionObserver' in window &&
+    window.matchMedia('(min-width: 992px) and (prefers-reduced-motion: no-preference)').matches) {
+  const reveal = row => {
+    row.removeAttribute('data-feature-pending');
+    observer.unobserve(row);
+  };
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) reveal(entry.target);
+    }
+  }, {rootMargin:'0px 0px -24px'});
+
+  for (const row of featureRows) {
+    if (row.getBoundingClientRect().top < window.innerHeight || row.matches(':target')) continue;
+    row.setAttribute('data-feature-pending', '');
+    row.addEventListener('focusin', () => reveal(row), {once:true});
+    observer.observe(row);
+  }
+}
+
 document.getElementById('navbarToggler')?.addEventListener('click', event => {
   const link = event.target.closest('a');
   const menu = event.currentTarget;

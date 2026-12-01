@@ -19,7 +19,10 @@
     envelope.setAttribute('stroke-width', active ? '1.8' : '1.1');
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop=matchMedia('(min-width: 992px)');
   const normalPlaybackMs=10000;
+  const previewLoaders=new WeakMap();
+  let previewObserver;
   document.querySelectorAll('.result-animation').forEach(host=>{
     const poster=host.querySelector('img');
     const plotContainer=host.querySelector('.feature-animation-link')||host;
@@ -91,6 +94,7 @@
     document.addEventListener('visibilitychange',syncPlayback);
     reduced.addEventListener('change',()=>{motionOverride=false;syncPlayback();});
     async function load(){
+      if (ready || loading) return;
       const url=host.dataset.source;
       loading=true;host.dataset.state='loading';
       host.setAttribute('aria-busy','true');
@@ -107,13 +111,23 @@
         if(data.frames){
           const image=document.createElement('img');image.alt=data.title+' — recorded snapshot';panel.append(image);
           const frameBase = new URL(url, location.href);
+          const frameUrls = data.frames.map(file => new URL(file, frameBase).href);
           let frameIndex = -1;
           draw = p => {
-            const index = Math.min(data.frames.length - 1, Math.floor(p * data.frames.length));
+            const index = Math.min(frameUrls.length - 1, Math.floor(p * frameUrls.length));
             if (index === frameIndex) return;
+            const firstFrame = frameIndex === -1;
             frameIndex = index;
-            image.src = new URL(data.frames[index], frameBase).href;
-            showTime(`t = ${data.times[index].toFixed(2)} s · snapshot ${index + 1}/${data.frames.length}`);
+            image.src = frameUrls[index];
+            showTime(`t = ${data.times[index].toFixed(2)} s · snapshot ${index + 1}/${frameUrls.length}`);
+            if (firstFrame && preview && desktop.matches && !reduced.matches) {
+              for (const [otherIndex, frameUrl] of frameUrls.entries()) {
+                if (otherIndex === index) continue;
+                const upcoming = document.createElement('img');
+                upcoming.fetchPriority = 'low';
+                upcoming.src = frameUrl;
+              }
+            }
           };
         }else{
           const svg=svgNode('svg',{viewBox:'0 0 760 450',role:'img','aria-label':data.title});
@@ -127,8 +141,8 @@
             svg.append(svgNode('line',{x1:X(x),x2:X(x),y1:34,y2:386,stroke:'#e8edf3'}),svgNode('line',{x1:110,x2:734,y1:Y(y),y2:Y(y),stroke:'#e8edf3'}));
             for(const [text,attrs] of [[number(x),{x:X(x),y:413,'text-anchor':'middle'}],[number(y),{x:96,y:Y(y)+6,'text-anchor':'end'}]]){const label=svgNode('text',attrs);label.textContent=text;svg.append(label);}
           }
-          const xlabel=svgNode('text',{x:405,y:442,'text-anchor':'middle'});xlabel.textContent=data.xLabel;
-          const ylabel=svgNode('text',{x:24,y:212,transform:'rotate(-90 24 212)','text-anchor':'middle'});ylabel.textContent=data.yLabel;svg.append(xlabel,ylabel);
+          const xlabel=svgNode('text',{class:'animation-axis-label',x:422,y:442,'text-anchor':'middle'});xlabel.textContent=data.xLabel;
+          const ylabel=svgNode('text',{class:'animation-axis-label',x:24,y:212,transform:'rotate(-90 24 212)','text-anchor':'middle'});ylabel.textContent=data.yLabel;svg.append(xlabel,ylabel);
           for (const shape of data.staticSets || []) {
             svg.append(svgNode('polygon', {
               points: points(shape.points), fill: shape.color || '#91c58b', 'fill-opacity': shape.dashed ? '.08' : '.2',
@@ -237,10 +251,28 @@
       finally{loading=false;}
     }
     const observer=new IntersectionObserver(entries=>{
-      visible=entries[0].isIntersecting;
-      if(visible&&!ready&&!loading)load();
+      visible=entries.at(-1).isIntersecting;
+      if(visible)load();
       syncPlayback();
     },{threshold:.15});
     observer.observe(host);
+    if (preview && desktop.matches) {
+      // Prepare nearby previews before the actual visibility observer starts playback.
+      previewObserver ??= new IntersectionObserver(entries => {
+        if (!desktop.matches) return;
+        for (const {target, isIntersecting} of entries) {
+          if (!isIntersecting) continue;
+          previewObserver.unobserve(target);
+          previewLoaders.get(target)?.();
+          previewLoaders.delete(target);
+        }
+      }, {rootMargin:'240px 0px'});
+      previewLoaders.set(host, async () => {
+        await load();
+        // The visibility observer may have joined an unsuccessful early request.
+        if (visible && !ready) load();
+      });
+      previewObserver.observe(host);
+    }
   });
 })();
