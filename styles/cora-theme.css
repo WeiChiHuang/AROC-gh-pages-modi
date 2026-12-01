@@ -143,7 +143,13 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
  .site-features .feature-row figcaption { font-size:.875rem; }
  .result-animation .animation-panel svg { font-family:var(--bs-body-font-family); font-size:22px; }
  .animation-panel .animation-axis-label { font-size:24px; font-weight:600; }
- .animation-legend { font-size:.8rem; }
+ .animation-legend { justify-content:center; font-size:.8rem; }
+ .feature-row .result-animation[data-state=ready] { grid-template-rows:auto auto; }
+ .featured-example .result-animation { display:grid; grid-template-columns:minmax(0,1fr); row-gap:6px; }
+ .featured-example .result-animation[data-state=ready] { grid-template-rows:auto 1fr auto; }
+ .featured-example .animation-legend { align-self:start; }
+ :is(.feature-row,.featured-example) .animation-legend { grid-area:2/1/3/-1; padding:0; }
+ :is(.feature-row,.featured-example) .animation-controls { grid-area:3/1/4/-1; justify-self:end; margin:0; }
  @supports (grid-template-rows:subgrid) {
   .featured-examples { row-gap:0; }
   .featured-example { display:grid; grid-row:span 4; grid-template-rows:subgrid; }
