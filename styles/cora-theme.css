@@ -164,7 +164,7 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
  h2 { font-size:1.625rem; }
  .hero h1 { font-size:1.125rem; font-weight:600; line-height:1.4; letter-spacing:normal; }
  .hero .hero-abstract {
-  max-inline-size:74ch;
+  max-inline-size:60rem;
   margin:38px auto 0;
   color:#343d48;
   font-size:1.1875rem;
