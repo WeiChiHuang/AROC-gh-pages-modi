@@ -214,11 +214,28 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
   position:sticky;
   inset-block-start:var(--example-pin-top);
   z-index:1;
+  display:flex;
+  flex-direction:column;
+  max-block-size:calc(100dvh - var(--example-pin-top) - 12px);
+  overflow:auto;
   background:#fff;
  }
- .method-page .example-content:has(>.example-code[data-code-expanded]) > .example-visual
-  :is(.animation-panel > svg,.animation-panel > img,.example-player > img) {
-  max-block-size:max(4rem, calc(100dvh - var(--example-pin-top) - 15rem));
+ .example-content:has(>.example-code[data-code-expanded]) .example-visual-pin
+  :is(.example-player,.animation-panel:not([hidden])) {
+  display:flex;
+  flex-direction:column;
+ }
+ .example-content:has(>.example-code[data-code-expanded]) .example-visual-pin > .example-player {
+  min-block-size:0;
+  overflow:auto;
+ }
+ .example-content:has(>.example-code[data-code-expanded]) .example-visual-pin
+  :is(.example-visual-heading,.example-animation-note,.animation-caption,.animation-controls,.animation-legend,.animation-error) {
+  flex:none;
+ }
+ .example-content:has(>.example-code[data-code-expanded]) .example-visual-pin
+  :is(.animation-panel,.animation-panel > svg,.animation-panel > img,.example-player > img):not([hidden]) {
+  min-block-size:6rem;
  }
  .method-page .example-code-header { scroll-margin-block-start:var(--example-pin-top); }
  .method-page .example-content:has(>.example-visual) > .example-code[data-code-expanded] > .example-code-header {
