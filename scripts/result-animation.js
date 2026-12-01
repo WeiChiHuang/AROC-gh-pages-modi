@@ -47,7 +47,7 @@
     const loop=document.createElement('input');loop.type='checkbox';loop.checked=true;loop.setAttribute('aria-label','Loop animation');
     const loopLabel=document.createElement('label');loopLabel.className='animation-loop';loopLabel.append(loop,document.createTextNode('Loop'));
     controls.append(play);
-    if(!preview)controls.append(reset,seek,speed,loopLabel,output);
+    if(!preview)controls.append(reset,speed,loopLabel,output,seek);
     const errorMessage=document.createElement('p');
     errorMessage.className='animation-error';
     errorMessage.setAttribute('role','status');

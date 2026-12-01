@@ -138,6 +138,10 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
  }
  .hero-abstract p { margin:0; text-wrap:balance; }
  .hero-abstract p+p { margin-top:.875rem; }
+ @supports (grid-template-rows:subgrid) {
+  .featured-examples { row-gap:0; }
+  .featured-example { display:grid; grid-row:span 4; grid-template-rows:subgrid; }
+ }
  .method-page { --example-pin-top:76px; }
  .method-page hr:not([id]):has(+.method-example) { display:none; }
  .method-page .example-content:has(>.example-visual) {
