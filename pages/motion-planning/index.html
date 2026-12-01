@@ -82,7 +82,7 @@
 </div>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=30">AROC Manual §3.4, car occupancy placement</a></figcaption>
 </figure>
-<p><strong>Symbols.</strong> 𝒪(<var>t</var>) is the occupancy of a primitive defined at zero position and heading. <var>x</var><sub>0,2</sub> is its new heading. <var>x</var><sub>0,3</sub> and <var>x</var><sub>0,4</sub> are its new road position. The rotation and translation give 𝒪<sub>shift</sub>(<var>t</var>), the set used for collision checking.</p>
+<p>𝒪(<var>t</var>) is the occupancy at time <var>t</var> for a primitive defined at zero position and heading. <var>x<sub>0,2</sub></var> is the heading at which the planner places it, and <var>x<sub>0,3</sub></var> and <var>x<sub>0,4</sub></var> are its two road-position coordinates. Rotation and translation give 𝒪<sub>shift</sub>(<var>t</var>), the occupancy used for collision checking.</p>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
@@ -95,7 +95,7 @@
 </div>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=31">AROC Manual §3.5</a> · obstacle check in set notation</figcaption>
 </figure>
-<p><strong>Symbols.</strong> <var>I</var> and <var>J</var> are intervals for the shifted vehicle occupancy and the obstacle occupancy, respectively. If the time intervals overlap, the corresponding spatial sets are required to be disjoint for the candidate to pass the obstacle check.</p>
+<p><var>I</var> is a vehicle time interval and <var>J</var> is an obstacle time interval. 𝒪<sub>shift</sub>(<var>I</var>) encloses the space the placed vehicle can occupy over <var>I</var>. 𝒪<sub>obs</sub>(<var>J</var>) is the obstacle’s occupancy over <var>J</var>. If the intervals overlap, the corresponding spatial intersection must be empty (∅).</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=30">AROC Manual §3.5</a> · <a href="https://mediatum.ub.tum.de/doc/1615633/1615633.pdf#page=3">Kochdumper and colleagues on planning with AROC</a> · <a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=9">CommonRoad and CommonOcean in the AROC Manual §1.7</a></p>
 <figure><a href="../../data/images/MotionPlanningAutomaton.png"><img alt="Alternative branches and successive occupancy sets for a lane change" decoding="async" height="544" loading="lazy" src="../../data/images/motion-planning.webp" width="1800"/></a><figcaption>The green line shows a nominal route. The gray bands enclose the space that the vehicle can occupy along the connected maneuvers.</figcaption></figure>
 </section>

@@ -68,7 +68,7 @@
 </div>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=40">AROC Manual, Eq. (22)</a> · fitting objective in norm notation</figcaption>
 </figure>
-<p><strong>Symbols.</strong> <var>t<sub>i</sub></var> is a sampling time and <var>K</var> is the index of the last sample. <var>w</var> is the process disturbance, <var>v</var> is the measurement error, and <var>μ</var> controls how the fitting objective weights them. The optimization also enforces the model dynamics with the recorded inputs.</p>
+<p><var>t<sub>i</sub></var> is the time of sample <var>i</var>, and <var>K</var> is the last sample index. <var>w</var> is the process disturbance and <var>v</var> is the measurement error. The objective uses their squared Euclidean norms and weights them by <var>μ</var> and 1 − <var>μ</var>, respectively. The optimization also enforces the model dynamics with the recorded inputs.</p>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
@@ -87,7 +87,7 @@
 </div>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=40">AROC Manual, Eq. (22)</a> · measurement equation and its reachset inclusion</figcaption>
 </figure>
-<p><strong>Symbols.</strong> The measured state <var>x̂</var> is the model state <var>x</var> plus the measurement error. ℛ(<var>t</var><sub>i</sub>) is the state set reachable at the sampling time under the recorded inputs and fitted disturbances. The Minkowski sum ⊕ adds every admissible measurement error from 𝒱 to that set. <a href="https://tumcps.github.io/CORA/pages/geometric-sets/index.html">Set operations in CORA</a></p>
+<p>The measured state <var>x̂</var> is the model state <var>x</var> plus the measurement error <var>v</var>. ℛ(<var>t<sub>i</sub></var>) is the state set reachable at sample time <var>t<sub>i</sub></var> under the recorded inputs and fitted disturbances. The Minkowski sum ⊕ adds every admissible measurement error from 𝒱 to that set. <a href="https://tumcps.github.io/CORA/pages/geometric-sets/index.html">Set operations in CORA</a></p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=40">AROC Manual §5 and Eq. (22)</a> · <a href="https://doi.org/10.1109/ACC.2012.6314777">Vehicle-model background by Althoff and Dolan (2012)</a></p>
 </section>
 <section aria-labelledby="example-title" class="method-example" id="animation">

@@ -68,6 +68,7 @@
 </div>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=12">AROC Manual, Eq. (7)</a></figcaption>
 </figure>
+<p><var>u<sub>c</sub></var> is the feedback law, <var>x</var> is its state argument, and <var>t</var> is elapsed time. ℛ<sub><var>u<sub>c</sub></var>(⋅)</sub>(<var>t<sub>f</sub></var>) is the reachable set at the maneuver’s final time <var>t<sub>f</sub></var> under that law. The cost <var>ρ</var> measures how far this set lies from the desired state <var>x<sub>f</sub></var>.</p>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
@@ -83,7 +84,7 @@
 </div>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=10">AROC Manual, Eq. (5) in set notation</a></figcaption>
 </figure>
-<p><strong>Symbols.</strong> The control law <var>u<sub>c</sub></var> determines the reachable set ℛ(<var>t</var>) under the stated uncertainty. The cost ρ measures how far the final reachable states at <var>t<sub>f</sub></var> lie from the target <var>x<sub>f</sub></var>. The sets 𝒳 and 𝒰 specify admissible states and inputs. Adding the measurement error set 𝒱 to ℛ(<var>t</var>) gives the bound on possible measurements x̂ used in the input check.</p>
+<p>ℛ(<var>t</var>) is the reachable state set at time <var>t</var>. 𝒳 and 𝒰 are the allowed state and input sets. The Minkowski sum ℛ(<var>t</var>) ⊕ 𝒱 adds the admissible measurement errors in 𝒱 to the reachable states. For every resulting measurement <var>x̂</var>, the input <var>u<sub>c</sub></var>(<var>x̂</var>, <var>t</var>) must respect 𝒰. Both limits apply from the start to the final time <var>t<sub>f</sub></var>.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=12">AROC Manual §2.1 on controller synthesis</a> · <a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=30">§3.5 on motion planning</a> · <a href="https://doi.org/10.1145/3447928.3456703">Kochdumper et al., HSCC 2021</a></p>
 </section>
 <!-- Version Section -->

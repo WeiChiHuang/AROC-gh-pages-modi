@@ -61,7 +61,7 @@
 </div>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=26">AROC Manual, Eq. (13)</a></figcaption>
 </figure>
-<p><strong>Symbols.</strong> The applied input <math><msub><mi>u</mi><mi>c</mi></msub></math> combines the correction <math><msub><mi>u</mi><mi>k</mi></msub></math> and feedback with gain <math><mi>K</mi></math>. The feedback uses the state measured at time <math><msub><mi>t</mi><mi>k</mi></msub></math> and the desired state <math><msub><mi>x</mi><mi>f</mi></msub></math>. The same input is held until the next sample.</p>
+<p>At time <var>t</var>, the applied input <var>u<sub>c</sub></var> combines the correction <var>u<sub>k</sub></var> with feedback of gain <var>K</var>. The feedback compares the measured state <var>x̂</var>(<var>t<sub>k</sub></var>) at sample <var>k</var> with the desired state <var>x<sub>f</sub></var>. The same input is held from <var>t<sub>k</sub></var> until the next sample at <var>t<sub>k+1</sub></var>.</p>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
@@ -71,7 +71,7 @@
 </div>
 <figcaption><a href="https://mediatum.ub.tum.de/doc/1524264/205786.pdf#page=4">Gruber and Althoff (2019), Eq. (7)</a></figcaption>
 </figure>
-<p><strong>Symbols.</strong> <math><msub><mover accent="true"><mi>u</mi><mo>¯</mo></mover><mi>k</mi></msub></math> is the correction plan for the current update and <math><msub><mover accent="true"><mi>u</mi><mo>¯</mo></mover><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></math> is the previous plan. Here <math><mi>t</mi></math> is measured from the start of the plan. Over the first sampling interval <math><mo>[</mo><msub><mi>t</mi><mn>0</mn></msub><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub><mo>)</mo></math> the correction is taken from the previous plan while later corrections are optimized.</p>
+<p><math><msub><mover accent="true"><mi>u</mi><mo>¯</mo></mover><mi>k</mi></msub></math> is the correction plan for the current update and <math><msub><mover accent="true"><mi>u</mi><mo>¯</mo></mover><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></math> is the previous plan. Here <math><mi>t</mi></math> is measured from the start of the plan. Over the first sampling interval <math><mo>[</mo><msub><mi>t</mi><mn>0</mn></msub><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub><mo>)</mo></math> the correction is taken from the previous plan while later corrections are optimized.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=26">AROC Manual §2.2.2</a> · <a href="https://doi.org/10.1109/CDC40024.2019.9029873">Gruber and Althoff (2019)</a></p>
 </section>
 <section aria-labelledby="example-title" class="method-example" id="animation">

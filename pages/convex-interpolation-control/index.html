@@ -77,7 +77,7 @@
 </div>
 <figcaption><a href="https://archive.air.cit.tum.de/Main/Publications/Schuermann2017a.pdf#page=3">Schürmann and Althoff, Eqs. (5) and (6)</a></figcaption>
 </figure>
-<p><strong>Symbols.</strong> The sample <var>x</var>(0) is measured at the start of the current step. The exact law uses the same nonnegative weights <var>λ<sub>i</sub></var> for the <var>p</var> vertices <var>x̂<sup>(i)</sup></var> and their input profiles <var>û<sup>(i)</sup></var>. The weights sum to one.</p>
+<p><var>x</var>(0) is the state measured at the start of the current step. Of the <var>p</var> vertices, vertex <var>i</var> has state <var>x̂<sup>(i)</sup></var> and input profile <var>û<sup>(i)</sup></var>. The same nonnegative weights <var>λ<sub>i</sub></var> reconstruct the measured state and blend the profiles into <var>u<sub>conv</sub></var>. The weights sum to one, and ⋅ stands for the time argument of each profile.</p>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
@@ -90,7 +90,7 @@
 </div>
 <figcaption><a href="https://archive.air.cit.tum.de/Main/Publications/Schuermann2017a.pdf#page=7">Schürmann and Althoff, Eq. (17), adapted to AROC's input substeps</a></figcaption>
 </figure>
-<p><strong>Symbols.</strong> In the linear approximation, <var>k</var> indexes samples and <var>j</var> indexes the held inputs between samples. The pairs <var>c<sub>x,k</sub></var> and <var>G<sub>x,k</sub></var>, and <var>c<sub>u,k,j</sub></var> and <var>G<sub>u,k,j</sub></var>, give the centers and generator matrices of the state parallelotope and input zonotope. The measured state <var>x̂<sub>k</sub></var> is common to all input substeps in that interval.</p>
+<p><var>u<sub>k,j</sub></var> is the input held over substep <var>j</var> after sample <var>k</var>. The center <var>c<sub>x,k</sub></var> and generator matrix <var>G<sub>x,k</sub></var> describe the state parallelotope. The inverse <var>G<sub>x,k</sub><sup>−1</sup></var> converts the displacement of the measurement <var>x̂<sub>k</sub></var> from the center into generator coordinates. The input zonotope is described by center <var>c<sub>u,k,j</sub></var> and generator matrix <var>G<sub>u,k,j</sub></var>.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=14">AROC Manual §2.1.2</a> · <a href="https://archive.air.cit.tum.de/Main/Publications/Schuermann2017a.pdf">Schürmann and Althoff, HSCC 2017</a></p>
 </section>
 <section aria-labelledby="example-title" class="method-example" id="animation">

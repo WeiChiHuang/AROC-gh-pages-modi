@@ -62,6 +62,7 @@
 </div>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=13">AROC Manual §2.1.1, tracking law</a></figcaption>
 </figure>
+<p><var>u<sub>c</sub></var> is the applied input at time <var>t</var>. The reference input <var>u<sub>ref</sub></var> is corrected by the gain <var>K</var>(<var>t</var>) acting on the difference between the measured state <var>x̂</var>(<var>t</var>) and the reference state <var>x<sub>ref</sub></var>(<var>t</var>).</p>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
@@ -72,7 +73,7 @@
 </div>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=13">AROC Manual, objective in Eq. (8)</a></figcaption>
 </figure>
-<p><strong>Symbols.</strong> The reference state and input are <var>x<sub>ref</sub></var> and <var>u<sub>ref</sub></var>. The gain <var>K</var> corrects the input using the difference between the measured state x̂ and the reference. The cost ρ scores the final reachable set ℛ against the target <var>x<sub>f</sub></var> at time <var>t<sub>f</sub></var>.</p>
+<p>The optimizer selects the time-varying gain <var>K</var>(<var>t</var>). ℛ<sub><var>u<sub>c</sub></var>(⋅)</sub>(<var>t<sub>f</sub></var>) is the set of possible final states under the resulting tracking law <var>u<sub>c</sub></var> at time <var>t<sub>f</sub></var>. The cost <var>ρ</var> scores that set relative to the desired state <var>x<sub>f</sub></var>.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=13">AROC Manual §2.1.1</a> · <a href="https://archive.air.cit.tum.de/Main/Publications/Schuermann2017b.pdf">Schürmann and Althoff, ACC 2017</a></p>
 </section>
 <section aria-labelledby="example-title" class="method-example" id="animation">

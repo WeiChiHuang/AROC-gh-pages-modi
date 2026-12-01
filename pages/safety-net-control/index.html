@@ -35,7 +35,7 @@
 </div>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=21">AROC Manual §2.1.6</a> · goal set for backward reachability</figcaption>
 </figure>
-<p><strong>Symbols.</strong> ℛ<sub>0</sub> is the initial set, and <var>x<sub>f</sub></var> is the desired final state. The goal set is the initial set shifted so its center is at <var>x<sub>f</sub></var>. AROC starts its backward computation from this goal.</p>
+<p>ℛ<sub>0</sub> is the initial set, center(ℛ<sub>0</sub>) is its center, and <var>x<sub>f</sub></var> is the desired final state. The goal set ℛ<sub>goal</sub> is the initial set shifted so its center lies at <var>x<sub>f</sub></var>. AROC starts its backward reachability computation from this goal.</p>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -48,7 +48,7 @@
 </div>
 <figcaption><a href="https://mediatum.ub.tum.de/download/1633295/1633295.pdf#page=5">Schürmann et al., Eq. (9), simplified notation</a></figcaption>
 </figure>
-<p><strong>Symbols.</strong> <var>t</var><sub>k+1</sub> is the next switching time. ℛ<sub>comfort</sub> is the predicted end set under the comfort controller and ℛ<sub>safety</sub> is the precomputed safety set at that time. The containment check makes it possible to use the fallback at the next step. AROC also checks the state and input limits over the interval.</p>
+<p><var>k</var> indexes the current control interval and <var>t<sub>k+1</sub></var> is the next switching time. ℛ<sub>comfort</sub> is the predicted end set under the comfort controller, and ℛ<sub>safety</sub> is the precomputed safety set at that time. The containment check makes it possible to use the fallback at the next step. AROC also checks the state and input limits over the interval.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=21">AROC Manual §2.1.6</a> · <a href="https://doi.org/10.1109/TAC.2021.3124188">Schürmann and colleagues on safety net control</a></p>
 </section>
 <section aria-labelledby="example-title" class="method-example" id="animation">
