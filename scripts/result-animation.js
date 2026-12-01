@@ -95,7 +95,7 @@
     const errorMessage=document.createElement('p');
     errorMessage.className='animation-error';
     errorMessage.setAttribute('role','status');
-    errorMessage.textContent='Animation unavailable.';
+    errorMessage.textContent='Showing the saved result because the animation could not load.';
     let draw=()=>{};
     const pause=(preserveHold=false)=>{
       if (!preserveHold) holdRemaining=0;
@@ -132,6 +132,17 @@
     speed.addEventListener('change',()=>{if(playing){origin=progress;start=performance.now();}});
     document.addEventListener('visibilitychange',syncPlayback);
     reduced.addEventListener('change',()=>{motionOverride=false;syncPlayback();});
+    function showSavedResult() {
+      pause();
+      ready=false;
+      host.dataset.state='error';
+      host.setAttribute('aria-busy','false');
+      host.removeAttribute('aria-describedby');
+      panel.hidden=true;
+      controls.hidden=true;
+      if(poster)poster.hidden=false;
+      host.append(errorMessage);
+    }
     async function load(){
       if (ready || loading) return;
       const url=host.dataset.source;
@@ -147,8 +158,10 @@
         panel.replaceChildren();panel.hidden=false;controls.hidden=false;
         host.setAttribute('role','group');host.setAttribute('aria-label',data.title+' animation');
         const heading=document.createElement('p');heading.className='animation-caption';heading.textContent=data.title;
+        let frameImage;
         if(data.frames){
           const image=document.createElement('img');image.alt=data.title+' — recorded snapshot';panel.append(image);
+          frameImage=image;
           const frameBase = new URL(url, location.href);
           const frameUrls = data.frames.map(file => new URL(file, frameBase).href);
           let frameIndex = -1;
@@ -296,27 +309,32 @@
         for(const item of data.legend||[]){const label=document.createElement('span');const swatch=document.createElement('i');swatch.style.background=item.color;label.append(swatch,document.createTextNode(item.label));legend.append(label);}
         // Show the complete result when autoplay is disabled by the motion preference.
         paint(reduced.matches ? 1 : 0);
+        // Keep the poster visible until the initial snapshot can actually be displayed.
+        if(frameImage)await frameImage.decode();
         host.append(heading,controls);
         const playbackSlot=preview && host.closest?.('article')?.querySelector('.preview-playback');
+        let placeControls;
         if(playbackSlot){
           playbackSlot.setAttribute('role','group');
           playbackSlot.setAttribute('aria-label',data.title+' playback controls');
-          const placeControls=()=>desktop.matches ? playbackSlot.append(controls) : heading.after(controls);
+          placeControls=()=>desktop.matches ? playbackSlot.append(controls) : heading.after(controls);
           placeControls();
           desktop.addEventListener('change',placeControls);
         }
         plotContainer.append(panel);
         host.append(legend);
+        frameImage?.addEventListener('error',()=>{
+          if(placeControls)desktop.removeEventListener('change',placeControls);
+          heading.remove();
+          legend.remove();
+          showSavedResult();
+        },{once:true});
+        if(host.dataset.animationNote)host.setAttribute('aria-describedby',host.dataset.animationNote);
         if(poster)poster.hidden=true;host.dataset.state='ready';host.setAttribute('aria-busy','false');ready=true;play.disabled=false;seek.disabled=false;reset.disabled=false;
         host.dispatchEvent(new CustomEvent('animationready',{detail:{caseId:data.caseId}}));
         syncPlayback();
       }catch(error){
-        host.dataset.state='error';
-        host.setAttribute('aria-busy','false');
-        panel.hidden=true;
-        controls.hidden=true;
-        if(poster)poster.hidden=false;
-        host.append(errorMessage);
+        showSavedResult();
       }
       finally{loading=false;}
     }

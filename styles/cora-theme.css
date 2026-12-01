@@ -123,6 +123,7 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .example-content { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:20px; margin:16px 0; }
 .example-content>* { min-width:0; }
 .example-animation-note { margin:10px 0 0; color:#495057; font-size:.9375rem; line-height:1.55; }
+.example-player:not([data-state="ready"]) + .example-animation-note { display:none; }
 .example-visual-heading { display:none; }
 .example-code-toolbar { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; margin-bottom:8px; }
 .example-code-toolbar h3 { font-size:1.125rem; margin:0; }
