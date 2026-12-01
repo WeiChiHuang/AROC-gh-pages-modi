@@ -3,21 +3,19 @@ document.body.classList.add('loaded');
 
 const featureRows = document.querySelectorAll('#features .feature-row');
 if (featureRows.length && 'IntersectionObserver' in window &&
-    window.matchMedia('(min-width: 992px) and (prefers-reduced-motion: no-preference)').matches) {
-  const reveal = row => {
-    row.removeAttribute('data-feature-pending');
-    observer.unobserve(row);
-  };
+    window.matchMedia('(min-width: 992px) and (min-height: 360px) and (prefers-reduced-motion: no-preference)').matches) {
   const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) reveal(entry.target);
+    for (const {target, isIntersecting, boundingClientRect, rootBounds} of entries) {
+      if (isIntersecting) {
+        target.removeAttribute('data-feature-edge');
+      } else {
+        target.dataset.featureEdge = boundingClientRect.bottom <= (rootBounds?.top ?? 0) ? 'above' : 'below';
+      }
     }
-  }, {rootMargin:'0px 0px -24px'});
+  }, {rootMargin:'-124px 0px -76px'});
 
   for (const row of featureRows) {
-    if (row.getBoundingClientRect().top < window.innerHeight || row.matches(':target')) continue;
-    row.setAttribute('data-feature-pending', '');
-    row.addEventListener('focusin', () => reveal(row), {once:true});
+    if (row.getBoundingClientRect().top >= window.innerHeight) row.dataset.featureEdge = 'below';
     observer.observe(row);
   }
 }
