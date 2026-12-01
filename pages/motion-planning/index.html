@@ -20,7 +20,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=502b65edc0" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5cebde3a5c" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#motion-planning">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -44,6 +44,47 @@
 <h2 id="method-theory-title">From compatible maneuvers to a route</h2>
 <p>The planner searches a <a href="../maneuver-automaton/index.html">maneuver automaton</a> for a sequence that reaches the goal within its time window. The available maneuvers and their connections are computed in advance. During the search, AROC places each candidate at the position and heading reached by the preceding maneuver.</p>
 <p>For each candidate, the planner checks the occupancy set, which encloses the space the whole vehicle can occupy under the modeled uncertainty. It rejects a candidate if this set intersects a stationary obstacle or a moving obstacle during overlapping time intervals. The default goal check uses containment of the occupancy set within the goal region during the specified time window.</p>
+<h3>Core equations</h3>
+<figure class="method-equation">
+<div class="equation-display">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub><mi>𝒪</mi><mtext>shift</mtext></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo>
+<mo>[</mo>
+<mtable>
+<mtr><mtd><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>3</mn></mrow></msub></mtd></mtr>
+<mtr><mtd><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>4</mn></mrow></msub></mtd></mtr>
+</mtable>
+<mo>]</mo><mo>+</mo><mo>[</mo>
+<mtable>
+<mtr>
+<mtd><mi>cos</mi><mo>(</mo><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>)</mo></mtd>
+<mtd><mo>−</mo><mi>sin</mi><mo>(</mo><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>)</mo></mtd>
+</mtr>
+<mtr>
+<mtd><mi>sin</mi><mo>(</mo><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>)</mo></mtd>
+<mtd><mi>cos</mi><mo>(</mo><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>)</mo></mtd>
+</mtr>
+</mtable>
+<mo>]</mo><mi>𝒪</mi><mo>(</mo><mi>t</mi><mo>)</mo>
+</math>
+</div>
+<figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=30">AROC Manual §3.4, car occupancy placement</a></figcaption>
+</figure>
+<p><strong>Symbols.</strong> 𝒪(<var>t</var>) is the occupancy of a primitive defined at zero position and heading. <var>x</var><sub>0,2</sub> is its new heading. <var>x</var><sub>0,3</sub> and <var>x</var><sub>0,4</sub> are its new road position. The rotation and translation give 𝒪<sub>shift</sub>(<var>t</var>), the set used for collision checking.</p>
+<figure class="method-equation">
+<div class="equation-display">
+<math display="block">
+<mi>I</mi><mo>∩</mo><mi>J</mi><mo>≠</mo><mi>∅</mi><mo>⟹</mo>
+<msub><mi>𝒪</mi><mi>shift</mi></msub><mo>(</mo><mi>I</mi><mo>)</mo>
+<mo>∩</mo>
+<msub><mi>𝒪</mi><mi>obs</mi></msub><mo>(</mo><mi>J</mi><mo>)</mo>
+<mo>=</mo><mi>∅</mi>
+</math>
+</div>
+<figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=31">AROC Manual §3.5</a> · obstacle check in set notation</figcaption>
+</figure>
+<p><strong>Symbols.</strong> <var>I</var> and <var>J</var> are intervals for the shifted vehicle occupancy and the obstacle occupancy, respectively. If the time intervals overlap, the corresponding spatial sets are required to be disjoint for the candidate to pass the obstacle check.</p>
+<p><strong>In the animation.</strong> The green area is the planned vehicle occupancy assembled from the placed primitives. The blue sets show the occupancy through the displayed time, and the pink area shows the moving obstacle.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=30">AROC Manual §3.5</a> · <a href="https://mediatum.ub.tum.de/doc/1615633/1615633.pdf#page=3">Kochdumper and colleagues on planning with AROC</a> · <a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=9">CommonRoad and CommonOcean in the AROC Manual §1.7</a></p>
 <figure><a href="../../data/images/MotionPlanningAutomaton.png"><img alt="Alternative branches and successive occupancy sets for a lane change" decoding="async" height="544" loading="lazy" src="../../data/images/motion-planning.webp" width="1800"/></a><figcaption>The green line shows a nominal route. The gray bands enclose the space that the vehicle can occupy along the connected maneuvers.</figcaption></figure>
 </section>

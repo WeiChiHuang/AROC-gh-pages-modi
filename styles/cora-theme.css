@@ -90,8 +90,19 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
  border-top:1px solid #dee2e6;
 }
 .method-theory h2 { margin-bottom:12px; }
+.method-theory h3 { margin:20px 0 10px; }
 .method-theory p { margin-bottom:.75rem; }
 .method-sources { color:#53606d; font-size:.9375rem; }
+.method-equation { margin:0 0 .875rem; }
+.equation-display {
+ overflow-x:auto;
+ padding:12px 16px;
+ border:1px solid #dee2e6;
+ border-radius:3px;
+ background:#f7f8fa;
+}
+.equation-display math { inline-size:max-content; margin-inline:auto; font-size:1.04em; }
+.method-equation figcaption { margin-top:5px; font-size:.875rem; }
 .method-intro-layout { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:40px; align-items:center; }
 .method-illustration { text-align:center; min-width:0; }
 .method-illustration img { max-height:230px; }

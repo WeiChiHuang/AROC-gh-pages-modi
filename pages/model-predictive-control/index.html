@@ -21,9 +21,9 @@
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
 <!-- MathJax -->
-<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=502b65edc0" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5cebde3a5c" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#model-predictive-control">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -43,6 +43,30 @@
 <h2 id="method-theory-title">Online verification of a tracking controller</h2>
 <p>Starting from a measured state, AROC predicts where the system can be at the end of the computation period under the active controller. It plans a piecewise constant reference input with tightened state and input constraints. Linear quadratic regulation along the reference trajectory supplies the tracking feedback.</p>
 <p>AROC propagates reachable sets from the predicted states to check the candidate against the original constraints and verify arrival in the terminal region. A contraction condition ensures progress toward that region. AROC continues with the active plan if a candidate fails these checks or, in real-time mode, misses the computation deadline.</p>
+<h3>Core equations</h3>
+<figure class="method-equation">
+<div class="equation-display">
+<math display="block">
+<msub><mi>u</mi><mi>c</mi></msub><mo>(</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo><mo>,</mo><mi>t</mi><mo>)</mo>
+<mo>=</mo><msub><mi>u</mi><mi>ref</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><mi>K</mi><mo>(</mo><mi>t</mi><mo>)</mo>
+<mo>(</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo><mo>−</mo><msub><mi>x</mi><mi>ref</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>)</mo>
+</math>
+</div>
+<figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=24">AROC Manual, Eq. (12)</a></figcaption>
+</figure>
+<p><strong>Symbols.</strong> <math><msub><mi>u</mi><mi>c</mi></msub></math> is the control input, <math><msub><mi>u</mi><mi>ref</mi></msub></math> is the planned reference input, and <math><mi>K</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> is the feedback gain. The feedback corrects the difference between the measured state <math><mover accent="true"><mi>x</mi><mo>^</mo></mover></math> and the reference state <math><msub><mi>x</mi><mi>ref</mi></msub></math> at time <math><mi>t</mi></math>.</p>
+<figure class="method-equation">
+<div class="equation-display">
+<math display="block">
+<mover accent="true"><mi>X</mi><mo>^</mo></mover><mo>(</mo><mi>t</mi><mo>+</mo><mi>τ</mi><mo>|</mo><mi>t</mi><mo>)</mo><mo>⊆</mo><mi>𝒳</mi><mo>,</mo>
+<mspace width="1em"></mspace>
+<mover accent="true"><mi>X</mi><mo>^</mo></mover><mo>(</mo><mi>t</mi><mo>+</mo><msub><mi>t</mi><mi>N</mi></msub><mo>|</mo><mi>t</mi><mo>)</mo><mo>⊆</mo><mi>Φ</mi>
+</math>
+</div>
+<figcaption><a href="https://mediatum.ub.tum.de/doc/1454141/411080880765.pdf#page=5">Schürmann et al. (2018), Eqs. (14) and (16)</a></figcaption>
+</figure>
+<p><strong>Symbols.</strong> <math><mover accent="true"><mi>X</mi><mo>^</mo></mover><mo>(</mo><mi>t</mi><mo>+</mo><mi>τ</mi><mo>|</mo><mi>t</mi><mo>)</mo></math> is the reachable state set at forecast time <math><mi>t</mi><mo>+</mo><mi>τ</mi></math> from the plan computed at time <math><mi>t</mi></math>. The first inclusion checks the state constraint set <math><mi>𝒳</mi></math> from the end of the computation period to the end of the horizon. The second requires the final set, at horizon length <math><msub><mi>t</mi><mi>N</mi></msub></math>, to lie in the paper’s tightened terminal set <math><mi>Φ</mi></math>. Input limits and contraction are checked separately.</p>
+<p><strong>In the animation.</strong> The orange curves are simulations under the applied tracking law, and the blue sets are saved reachable sets along those runs. The reactor view uses concentration and temperature offsets as its two coordinates. The green set marks the benchmark’s terminal region.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=24">AROC Manual §2.2.1</a> · <a href="https://doi.org/10.1109/CDC.2018.8619781">Schürmann, Kochdumper, and Althoff (2018)</a></p>
 </section>
 <nav aria-labelledby="example-index-title" class="example-index">

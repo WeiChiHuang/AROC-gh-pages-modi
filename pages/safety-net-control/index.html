@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Safety Net Control | AROC</title><meta content="AROC team, Technische Universität München" name="author"/><meta content="AROC toolbox: verified controller synthesis, model predictive control, motion planning, and safe terminal regions." name="description"/><link href="../../data/images/ArocLogo-icon.png" rel="icon"/><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/><link href="../../styles/css.css" rel="stylesheet"/><link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@4.5.10/index.min.css" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=502b65edc0" rel="stylesheet"/></head><body><a class="skip-link" href="#main-content">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Safety Net Control | AROC</title><meta content="AROC team, Technische Universität München" name="author"/><meta content="AROC toolbox: verified controller synthesis, model predictive control, motion planning, and safe terminal regions." name="description"/><link href="../../data/images/ArocLogo-icon.png" rel="icon"/><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/><link href="../../styles/css.css" rel="stylesheet"/><link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@4.5.10/index.min.css" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5cebde3a5c" rel="stylesheet"/></head><body><a class="skip-link" href="#main-content">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
 <button aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarToggler" data-bs-toggle="collapse" type="button"><span class="navbar-toggler-icon"></span></button>
 <div class="collapse navbar-collapse" id="navbarToggler"><ul class="navbar-nav me-auto"><li class="nav-item dropdown"><a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Features</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="../../index.html#features">Features overview</a></li><li><hr class="dropdown-divider"/></li><li><a class="dropdown-item" href="../../pages/motion-primitive-based-control/index.html">Motion Primitive Based Control</a></li><li><a class="dropdown-item" href="../../pages/model-predictive-control/index.html">Model Predictive Control</a></li><li><a class="dropdown-item" href="../../pages/motion-planning/index.html">Motion Planning</a></li><li><a class="dropdown-item" href="../../pages/safe-terminal-regions/index.html">Safe Terminal Regions</a></li><li><a class="dropdown-item" href="../../pages/conformant-synthesis/index.html">Conformant Synthesis</a></li></ul></li>
@@ -11,6 +11,21 @@
 <h2 id="method-theory-title">When the fallback takes over</h2>
 <p>The safety controller is designed in advance by working backward from the target set. This gives a set of states at each switching time from which the fallback can complete the maneuver within the modeled limits.</p>
 <p>During operation, AROC accounts for how far the system could move while it checks the comfort controller. The comfort controller acts over the next interval only if the predicted inputs and states respect their limits and the possible end states lie inside the next safety set. The fallback takes over when a check fails or when an enforced computation deadline is missed.</p>
+<h3>Core equations</h3>
+<figure class="method-equation">
+<div class="equation-display">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub><mi>ℛ</mi><mtext>comfort</mtext></msub>
+<mo>(</mo><msub><mi>t</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo>
+<mo>⊆</mo>
+<msub><mi>ℛ</mi><mtext>safety</mtext></msub>
+<mo>(</mo><msub><mi>t</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo>
+</math>
+</div>
+<figcaption><a href="https://mediatum.ub.tum.de/download/1633295/1633295.pdf#page=5">Schürmann et al., Eq. (9), simplified notation</a></figcaption>
+</figure>
+<p><strong>Symbols.</strong> <var>t</var><sub>k+1</sub> is the next switching time. ℛ<sub>comfort</sub> is the predicted end set under the comfort controller and ℛ<sub>safety</sub> is the precomputed safety set at that time. The containment check makes it possible to use the fallback at the next step. AROC also checks the state and input limits over the interval.</p>
+<p><strong>In the animation.</strong> The blue outlines are the precomputed safety sets viewed in road coordinates. The orange trajectories come from simulations with the MPC comfort controller and the safety net available.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=21">AROC Manual §2.1.6</a> · <a href="https://doi.org/10.1109/TAC.2021.3124188">Schürmann and colleagues on safety net control</a></p>
 </section>
 <section aria-labelledby="example-title" class="method-example" id="animation">

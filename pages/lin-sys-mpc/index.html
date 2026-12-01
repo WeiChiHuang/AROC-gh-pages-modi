@@ -19,7 +19,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=502b65edc0" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5cebde3a5c" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#lin-sys-mpc">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -38,6 +38,29 @@
 <h2 id="method-theory-title">Predicting sets as functions of future inputs</h2>
 <p>At each sample the controller combines state feedback with a planned correction and holds that input until the next sample. The nominal predictions depend affinely on future corrections, and separate uncertainty sets account for bounded disturbances and measurement errors. With bounds on the evolution between samples, AROC can choose the corrections and enforce the state and input limits in a single linear program.</p>
 <p>During the online solve, the first correction stays fixed at its current value so the active plan can run for one more sample. The candidate plan uses the remaining corrections to reach the terminal region under a contraction constraint.</p>
+<h3>Core equations</h3>
+<figure class="method-equation">
+<div class="equation-display">
+<math display="block">
+<msub><mi>u</mi><mi>c</mi></msub><mo>(</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo><mo>,</mo><mi>t</mi><mo>)</mo>
+<mo>=</mo><msub><mi>u</mi><mi>k</mi></msub><mo>+</mo><mi>K</mi><mo>(</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>(</mo><msub><mi>t</mi><mi>k</mi></msub><mo>)</mo><mo>−</mo><msub><mi>x</mi><mi>f</mi></msub><mo>)</mo><mo>,</mo>
+<mspace width="1em"></mspace><mi>t</mi><mo>∈</mo><mo>[</mo><msub><mi>t</mi><mi>k</mi></msub><mo>,</mo><msub><mi>t</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>]</mo>
+</math>
+</div>
+<figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=26">AROC Manual, Eq. (13)</a></figcaption>
+</figure>
+<p><strong>Symbols.</strong> The applied input <math><msub><mi>u</mi><mi>c</mi></msub></math> combines the correction <math><msub><mi>u</mi><mi>k</mi></msub></math> and feedback with gain <math><mi>K</mi></math>. The feedback uses the state measured at time <math><msub><mi>t</mi><mi>k</mi></msub></math> and the desired state <math><msub><mi>x</mi><mi>f</mi></msub></math>. The same input is held until the next sample.</p>
+<figure class="method-equation">
+<div class="equation-display">
+<math display="block">
+<msub><mover accent="true"><mi>u</mi><mo>¯</mo></mover><mi>k</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mover accent="true"><mi>u</mi><mo>¯</mo></mover><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>t</mi><mo>+</mo><msub><mi>t</mi><mn>1</mn></msub><mo>)</mo>
+<mspace width="1em"></mspace><mtext>for</mtext><mspace width="0.35em"></mspace><mi>t</mi><mo>∈</mo><mo>[</mo><msub><mi>t</mi><mn>0</mn></msub><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub><mo>)</mo>
+</math>
+</div>
+<figcaption><a href="https://mediatum.ub.tum.de/doc/1524264/205786.pdf#page=4">Gruber and Althoff (2019), Eq. (7)</a></figcaption>
+</figure>
+<p><strong>Symbols.</strong> <math><msub><mover accent="true"><mi>u</mi><mo>¯</mo></mover><mi>k</mi></msub></math> is the correction plan for the current update and <math><msub><mover accent="true"><mi>u</mi><mo>¯</mo></mover><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></math> is the previous plan. Here <math><mi>t</mi></math> is measured from the start of the plan. Over the first sampling interval <math><mo>[</mo><msub><mi>t</mi><mn>0</mn></msub><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub><mo>)</mo></math> the correction is taken from the previous plan while later corrections are optimized.</p>
+<p><strong>In the animation.</strong> The orange curve follows the position and velocity of the double integrator under the applied sampled inputs. The blue sets show reachable states at saved time points, and the green set is the terminal region used by the optimizer.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=26">AROC Manual §2.2.2</a> · <a href="https://doi.org/10.1109/CDC40024.2019.9029873">Gruber and Althoff (2019)</a></p>
 </section>
 <section aria-labelledby="example-title" class="method-example" id="animation">
