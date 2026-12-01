@@ -60,7 +60,7 @@
 <mo>−</mo><msub><mi>c</mi><mi>ℓ</mi></msub>
 </math>
 </div>
-<p>At control step <var>ℓ</var>, <var>c<sub>ℓ</sub></var> and <var>G<sub>ℓ</sub></var> are the center and generator matrix of the state parallelotope. Solving this equation gives the coordinates <var>β<sub>ℓ</sub></var> of the measured state <var>x̂<sub>ℓ</sub></var> relative to that center.</p>
+<p>At control step <math><mi>ℓ</mi></math>, <math><msub><mi>c</mi><mi>ℓ</mi></msub></math> and <math><msub><mi>G</mi><mi>ℓ</mi></msub></math> are the center and generator matrix of the state parallelotope. Solving this equation gives the coordinates <math><msub><mi>β</mi><mi>ℓ</mi></msub></math> of the measured state <math><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>ℓ</mi></msub></math> relative to that center.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=17">AROC Manual §2.1.3</a> · generator coordinates in matrix notation</figcaption>
 </figure>
 <figure class="method-equation">
@@ -71,7 +71,7 @@
 <msub><mi>α</mi><mrow><mi>g</mi><mo>,</mo><mi>ℓ</mi><mo>,</mo><mi>k</mi></mrow></msub><msub><mi>β</mi><mi>ℓ</mi></msub><mo stretchy="false">)</mo>
 </math>
 </div>
-<p>The input <var>u<sub>ℓ,k</sub></var> is held during substep <var>k</var> of control step <var>ℓ</var>. The center and generator matrix of the admissible input set are <var>c<sub>u</sub></var> and <var>G<sub>u</sub></var>. The vector <var>α<sub>c,ℓ,k</sub></var> and matrix <var>α<sub>g,ℓ,k</sub></var> encode the input contributions for the center and generator directions at that substep.</p>
+<p>The input <math><msub><mi>u</mi><mrow><mi>ℓ</mi><mo>,</mo><mi>k</mi></mrow></msub></math> is held during substep <math><mi>k</mi></math> of control step <math><mi>ℓ</mi></math>. The center and generator matrix of the admissible input set are <math><msub><mi>c</mi><mi>u</mi></msub></math> and <math><msub><mi>G</mi><mi>u</mi></msub></math>. The vector <math><msub><mi>α</mi><mrow><mi>c</mi><mo>,</mo><mi>ℓ</mi><mo>,</mo><mi>k</mi></mrow></msub></math> and matrix <math><msub><mi>α</mi><mrow><mi>g</mi><mo>,</mo><mi>ℓ</mi><mo>,</mo><mi>k</mi></mrow></msub></math> encode the input contributions for the center and generator directions at that substep.</p>
 <figcaption><a href="https://archive.air.cit.tum.de/Main/Publications/Schuermann2017c.pdf#page=5">Schürmann and Althoff, Eq. (15) in compact form</a></figcaption>
 </figure>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=16">AROC Manual §2.1.3</a> · <a href="https://archive.air.cit.tum.de/Main/Publications/Schuermann2017c.pdf">Schürmann and Althoff, IFAC 2017</a></p>

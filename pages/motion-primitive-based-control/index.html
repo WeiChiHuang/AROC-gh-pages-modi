@@ -66,7 +66,7 @@
 <mo>,</mo><msub><mi>x</mi><mi>f</mi></msub><mo stretchy="false">)</mo>
 </math>
 </div>
-<p><var>u<sub>c</sub></var> is the feedback law, <var>x</var> is its state argument, and <var>t</var> is elapsed time. ℛ<sub><var>u<sub>c</sub></var>(⋅)</sub>(<var>t<sub>f</sub></var>) is the reachable set at the maneuver’s final time <var>t<sub>f</sub></var> under that law. The cost <var>ρ</var> measures how far this set lies from the desired state <var>x<sub>f</sub></var>.</p>
+<p><math><msub><mi>u</mi><mi>c</mi></msub></math> is the feedback law, <math><mi>x</mi></math> is its state argument, and <math><mi>t</mi></math> is elapsed time. <math><msub><mi>ℛ</mi><mrow><msub><mi>u</mi><mi>c</mi></msub><mo stretchy="false">(</mo><mo>⋅</mo><mo stretchy="false">)</mo></mrow></msub><mo stretchy="false">(</mo><msub><mi>t</mi><mi>f</mi></msub><mo stretchy="false">)</mo></math> is the reachable set at the maneuver’s final time <math><msub><mi>t</mi><mi>f</mi></msub></math> under that law. The cost <math><mi>ρ</mi></math> measures how far this set lies from the desired state <math><msub><mi>x</mi><mi>f</mi></msub></math>.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=12">AROC Manual, Eq. (7)</a></figcaption>
 </figure>
 <figure class="method-equation">
@@ -82,7 +82,7 @@
 <mspace width="1.5em"></mspace><mo>∀</mo><mi>t</mi><mo>∈</mo><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><msub><mi>t</mi><mi>f</mi></msub><mo stretchy="false">]</mo>
 </math>
 </div>
-<p>ℛ(<var>t</var>) is the reachable state set at time <var>t</var>. 𝒳 and 𝒰 are the allowed state and input sets. The Minkowski sum ℛ(<var>t</var>) ⊕ 𝒱 adds the admissible measurement errors in 𝒱 to the reachable states. For every resulting measurement <var>x̂</var>, the input <var>u<sub>c</sub></var>(<var>x̂</var>, <var>t</var>) must respect 𝒰. Both limits apply from the start to the final time <var>t<sub>f</sub></var>.</p>
+<p><math><mi>ℛ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></math> is the reachable state set at time <math><mi>t</mi></math>. <math><mi>𝒳</mi></math> and <math><mi>𝒰</mi></math> are the allowed state and input sets. The Minkowski sum <math><mi>ℛ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>⊕</mo><mi>𝒱</mi></math> adds the admissible measurement errors in <math><mi>𝒱</mi></math> to the reachable states. For every resulting measurement <math><mover accent="true"><mi>x</mi><mo>^</mo></mover></math>, the input <math><msub><mi>u</mi><mi>c</mi></msub><mo stretchy="false">(</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>,</mo><mi>t</mi><mo stretchy="false">)</mo></math> must respect <math><mi>𝒰</mi></math>. Both limits apply from the start to the final time <math><msub><mi>t</mi><mi>f</mi></msub></math>.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=10">AROC Manual, Eq. (5) in set notation</a></figcaption>
 </figure>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=12">AROC Manual §2.1 on controller synthesis</a> · <a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=30">§3.5 on motion planning</a> · <a href="https://doi.org/10.1145/3447928.3456703">Kochdumper et al., HSCC 2021</a></p>

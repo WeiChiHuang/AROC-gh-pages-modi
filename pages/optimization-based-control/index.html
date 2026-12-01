@@ -60,7 +60,7 @@
 <mo stretchy="false">(</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>x</mi><mtext>ref</mtext></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo>
 </math>
 </div>
-<p><var>u<sub>c</sub></var> is the applied input at time <var>t</var>. The reference input <var>u<sub>ref</sub></var> is corrected by the gain <var>K</var>(<var>t</var>) acting on the difference between the measured state <var>x̂</var>(<var>t</var>) and the reference state <var>x<sub>ref</sub></var>(<var>t</var>).</p>
+<p><math><msub><mi>u</mi><mi>c</mi></msub></math> is the applied input at time <math><mi>t</mi></math>. The reference input <math><msub><mi>u</mi><mi>ref</mi></msub></math> is corrected by the gain <math><mi>K</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></math> acting on the difference between the measured state <math><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></math> and the reference state <math><msub><mi>x</mi><mi>ref</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></math>.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=13">AROC Manual §2.1.1, tracking law</a></figcaption>
 </figure>
 <figure class="method-equation">
@@ -71,7 +71,7 @@
 <mo>,</mo><msub><mi>x</mi><mi>f</mi></msub><mo stretchy="false">)</mo>
 </math>
 </div>
-<p>The optimizer selects the time-varying gain <var>K</var>(<var>t</var>). ℛ<sub><var>u<sub>c</sub></var>(⋅)</sub>(<var>t<sub>f</sub></var>) is the set of possible final states under the resulting tracking law <var>u<sub>c</sub></var> at time <var>t<sub>f</sub></var>. The cost <var>ρ</var> scores that set relative to the desired state <var>x<sub>f</sub></var>.</p>
+<p>The optimizer selects the time-varying gain <math><mi>K</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></math>. <math><msub><mi>ℛ</mi><mrow><msub><mi>u</mi><mi>c</mi></msub><mo stretchy="false">(</mo><mo>⋅</mo><mo stretchy="false">)</mo></mrow></msub><mo stretchy="false">(</mo><msub><mi>t</mi><mi>f</mi></msub><mo stretchy="false">)</mo></math> is the set of possible final states under the resulting tracking law <math><msub><mi>u</mi><mi>c</mi></msub></math> at time <math><msub><mi>t</mi><mi>f</mi></msub></math>. The cost <math><mi>ρ</mi></math> scores that set relative to the desired state <math><msub><mi>x</mi><mi>f</mi></msub></math>.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=13">AROC Manual, objective in Eq. (8)</a></figcaption>
 </figure>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=13">AROC Manual §2.1.1</a> · <a href="https://archive.air.cit.tum.de/Main/Publications/Schuermann2017b.pdf">Schürmann and Althoff, ACC 2017</a></p>

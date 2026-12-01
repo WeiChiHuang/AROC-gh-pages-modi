@@ -66,7 +66,7 @@
 <msubsup><mrow><mo>‖</mo><mi>v</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup>
 </math>
 </div>
-<p><var>t<sub>i</sub></var> is the time of sample <var>i</var>, and <var>K</var> is the last sample index. <var>w</var> is the process disturbance and <var>v</var> is the measurement error. The objective uses their squared Euclidean norms and weights them by <var>μ</var> and 1 − <var>μ</var>, respectively. The optimization also enforces the model dynamics with the recorded inputs.</p>
+<p><math><msub><mi>t</mi><mi>i</mi></msub></math> is the time of sample <math><mi>i</mi></math>, and <math><mi>K</mi></math> is the last sample index. <math><mi>w</mi></math> is the process disturbance and <math><mi>v</mi></math> is the measurement error. The objective uses their squared Euclidean norms and weights them by <math><mi>μ</mi></math> and <math><mn>1</mn><mo>−</mo><mi>μ</mi></math>, respectively. The optimization also enforces the model dynamics with the recorded inputs.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=40">AROC Manual, Eq. (22)</a> · fitting objective in norm notation</figcaption>
 </figure>
 <figure class="method-equation">
@@ -85,7 +85,7 @@
 </mtable>
 </math>
 </div>
-<p>The measured state <var>x̂</var> is the model state <var>x</var> plus the measurement error <var>v</var>. ℛ(<var>t<sub>i</sub></var>) is the state set reachable at sample time <var>t<sub>i</sub></var> under the recorded inputs and fitted disturbances. The Minkowski sum ⊕ adds every admissible measurement error from 𝒱 to that set. <a href="https://tumcps.github.io/CORA/pages/geometric-sets/index.html">Set operations in CORA</a></p>
+<p>The measured state <math><mover accent="true"><mi>x</mi><mo>^</mo></mover></math> is the model state <math><mi>x</mi></math> plus the measurement error <math><mi>v</mi></math>. <math><mi>ℛ</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false">)</mo></math> is the state set reachable at sample time <math><msub><mi>t</mi><mi>i</mi></msub></math> under the recorded inputs and fitted disturbances. The Minkowski sum <math><mo>⊕</mo></math> adds every admissible measurement error from <math><mi>𝒱</mi></math> to that set. <a href="https://tumcps.github.io/CORA/pages/geometric-sets/index.html">Set operations in CORA</a></p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=40">AROC Manual, Eq. (22)</a> · measurement equation and its reachset inclusion</figcaption>
 </figure>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=40">AROC Manual §5 and Eq. (22)</a> · <a href="https://doi.org/10.1109/ACC.2012.6314777">Vehicle-model background by Althoff and Dolan (2012)</a></p>

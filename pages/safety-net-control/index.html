@@ -33,7 +33,7 @@
 <mo>+</mo><msub><mi>x</mi><mi>f</mi></msub>
 </math>
 </div>
-<p>ℛ<sub>0</sub> is the initial set, center(ℛ<sub>0</sub>) is its center, and <var>x<sub>f</sub></var> is the desired final state. The goal set ℛ<sub>goal</sub> is the initial set shifted so its center lies at <var>x<sub>f</sub></var>. AROC starts its backward reachability computation from this goal.</p>
+<p><math><msub><mi>ℛ</mi><mn>0</mn></msub></math> is the initial set, <math><mi>center</mi><mo stretchy="false">(</mo><msub><mi>ℛ</mi><mn>0</mn></msub><mo stretchy="false">)</mo></math> is its center, and <math><msub><mi>x</mi><mi>f</mi></msub></math> is the desired final state. The goal set <math><msub><mi>ℛ</mi><mi>goal</mi></msub></math> is the initial set shifted so its center lies at <math><msub><mi>x</mi><mi>f</mi></msub></math>. AROC starts its backward reachability computation from this goal.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=21">AROC Manual §2.1.6</a> · goal set for backward reachability</figcaption>
 </figure>
 <figure class="method-equation">
@@ -46,7 +46,7 @@
 <mo stretchy="false">(</mo><msub><mi>t</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo>
 </math>
 </div>
-<p><var>k</var> indexes the current control interval and <var>t<sub>k+1</sub></var> is the next switching time. ℛ<sub>comfort</sub> is the predicted end set under the comfort controller, and ℛ<sub>safety</sub> is the precomputed safety set at that time. The containment check makes it possible to use the fallback at the next step. AROC also checks the state and input limits over the interval.</p>
+<p><math><mi>k</mi></math> indexes the current control interval and <math><msub><mi>t</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></math> is the next switching time. <math><msub><mi>ℛ</mi><mi>comfort</mi></msub></math> is the predicted end set under the comfort controller, and <math><msub><mi>ℛ</mi><mi>safety</mi></msub></math> is the precomputed safety set at that time. The containment check makes it possible to use the fallback at the next step. AROC also checks the state and input limits over the interval.</p>
 <figcaption><a href="https://mediatum.ub.tum.de/download/1633295/1633295.pdf#page=5">Schürmann et al., Eq. (9), simplified notation</a></figcaption>
 </figure>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=21">AROC Manual §2.1.6</a> · <a href="https://doi.org/10.1109/TAC.2021.3124188">Schürmann and colleagues on safety net control</a></p>

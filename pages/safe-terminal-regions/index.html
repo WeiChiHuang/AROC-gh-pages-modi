@@ -76,7 +76,7 @@
 </mtable>
 </math>
 </div>
-<p>ξ(<var>t</var>) is the state along a closed-loop trajectory at elapsed time <var>t</var>. For each initial state in the terminal region 𝒯, a positive return time <var>t<sub>f</sub></var> must work for all admissible disturbances and measurement errors. The state must stay within the allowed set 𝒳 and return to 𝒯 at <var>t<sub>f</sub></var>. The input from the terminal controller <var>u<sub>c</sub></var> must stay within 𝒰 for every admissible measured state <var>x̂</var>(<var>t</var>).</p>
+<p><math><mi>ξ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></math> is the state along a closed-loop trajectory at elapsed time <math><mi>t</mi></math>. For each initial state in the terminal region <math><mi>𝒯</mi></math>, a positive return time <math><msub><mi>t</mi><mi>f</mi></msub></math> must work for all admissible disturbances and measurement errors. The state must stay within the allowed set <math><mi>𝒳</mi></math> and return to <math><mi>𝒯</mi></math> at <math><msub><mi>t</mi><mi>f</mi></msub></math>. The input from the terminal controller <math><msub><mi>u</mi><mi>c</mi></msub></math> must stay within <math><mi>𝒰</mi></math> for every admissible measured state <math><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></math>.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=33">AROC Manual, Eq. (14), simplified notation</a></figcaption>
 </figure>
 <h3 id="subpaving-theory">Subpaving</h3>
@@ -88,7 +88,7 @@
 <mo>=</mo><msub><mi>u</mi><mi>eq</mi></msub><mo>+</mo><mi>K</mi><mo stretchy="false">(</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>x</mi><mi>eq</mi></msub><mo stretchy="false">)</mo>
 </math>
 </div>
-<p><var>u<sub>c</sub></var> is the terminal feedback law. It applies the gain <var>K</var> to the difference between the measured state <var>x̂</var>(<var>t</var>) at time <var>t</var> and the equilibrium state <var>x<sub>eq</sub></var>, then adds the equilibrium input <var>u<sub>eq</sub></var>.</p>
+<p><math><msub><mi>u</mi><mi>c</mi></msub></math> is the terminal feedback law. It applies the gain <math><mi>K</mi></math> to the difference between the measured state <math><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></math> at time <math><mi>t</mi></math> and the equilibrium state <math><msub><mi>x</mi><mi>eq</mi></msub></math>, then adds the equilibrium input <math><msub><mi>u</mi><mi>eq</mi></msub></math>.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=33">AROC Manual, Eq. (15)</a></figcaption>
 </figure>
 <figure class="method-equation">
@@ -97,7 +97,7 @@
 <msub><mi>ℛ</mi><msub><mi>u</mi><mi>c</mi></msub></msub><mo stretchy="false">(</mo><msub><mi>t</mi><mi>B</mi></msub><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo><mo>⊆</mo><msub><mi>𝒯</mi><mi>init</mi></msub>
 </math>
 </div>
-<p><var>B</var> is the candidate box and <var>t<sub>B</sub></var> is the time chosen for its return test. ℛ<sub><var>u<sub>c</sub></var></sub>(<var>t<sub>B</sub></var> ∣ <var>B</var>) is the set reachable at that time from <var>B</var> under the terminal controller <var>u<sub>c</sub></var>. The test requires the entire set to lie in the known safe region 𝒯<sub>init</sub>.</p>
+<p><math><mi>B</mi></math> is the candidate box and <math><msub><mi>t</mi><mi>B</mi></msub></math> is the time chosen for its return test. <math><msub><mi>ℛ</mi><msub><mi>u</mi><mi>c</mi></msub></msub><mo stretchy="false">(</mo><msub><mi>t</mi><mi>B</mi></msub><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo></math> is the set reachable at that time from <math><mi>B</mi></math> under the terminal controller <math><msub><mi>u</mi><mi>c</mi></msub></math>. The test requires the entire set to lie in the known safe region <math><msub><mi>𝒯</mi><mi>init</mi></msub></math>.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=34">AROC Manual §4.1</a> · endpoint test in set notation</figcaption>
 </figure>
 <h3 id="fixed-terminal-theory">Linear systems with a fixed target</h3>
@@ -110,7 +110,7 @@
 <mo>⊆</mo><msub><mi>𝒯</mi><mi>fin</mi></msub>
 </math>
 </div>
-<p>𝒯 is the larger terminal region and <var>u<sub>c</sub></var> is its controller. ℛ<sub><var>u<sub>c</sub></var></sub>(<var>t<sub>f</sub></var> ∣ 𝒯) collects the possible endpoints from 𝒯 at time <var>t<sub>f</sub></var>, after the chosen number of sampling steps. Every endpoint must lie in the invariant target 𝒯<sub>fin</sub>.</p>
+<p><math><mi>𝒯</mi></math> is the larger terminal region and <math><msub><mi>u</mi><mi>c</mi></msub></math> is its controller. <math><msub><mi>ℛ</mi><msub><mi>u</mi><mi>c</mi></msub></msub><mo stretchy="false">(</mo><msub><mi>t</mi><mi>f</mi></msub><mo>∣</mo><mi>𝒯</mi><mo stretchy="false">)</mo></math> collects the possible endpoints from <math><mi>𝒯</mi></math> at time <math><msub><mi>t</mi><mi>f</mi></msub></math>, after the chosen number of sampling steps. Every endpoint must lie in the invariant target <math><msub><mi>𝒯</mi><mi>fin</mi></msub></math>.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=35">AROC Manual §4.2.1</a> · fixed terminal region in set notation</figcaption>
 </figure>
 <h3 id="implicit-terminal-theory">Linear systems with an implicit region</h3>
@@ -130,7 +130,7 @@
 </mtable>
 </math>
 </div>
-<p><var>u<sub>c</sub></var> is the input held from just after sample time <var>t<sub>i</sub></var> through <var>t<sub>i+1</sub></var>. <var>K</var> is the stabilizing gain applied to the measurement <var>x̂</var>(<var>t<sub>i</sub></var>) and <var>c<sub>u,i</sub></var> is the correction offset for sample <var>i</var>. The coordinates <var>β</var> and <var>β<sub>V</sub></var> describe the initial measurement in terms of the terminal region and the measurement-error set. The matrices <var>G<sub>u,X,i</sub></var> and <var>G<sub>u,V,i</sub></var> map those respective coordinates to input corrections.</p>
+<p><math><msub><mi>u</mi><mi>c</mi></msub></math> is the input held from just after sample time <math><msub><mi>t</mi><mi>i</mi></msub></math> through <math><msub><mi>t</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></math>. <math><mi>K</mi></math> is the stabilizing gain applied to the measurement <math><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false">)</mo></math> and <math><msub><mi>c</mi><mrow><mi>u</mi><mo>,</mo><mi>i</mi></mrow></msub></math> is the correction offset for sample <math><mi>i</mi></math>. The coordinates <math><mi>β</mi></math> and <math><msub><mi>β</mi><mi>V</mi></msub></math> describe the initial measurement in terms of the terminal region and the measurement-error set. The matrices <math><msub><mi>G</mi><mrow><mi>u</mi><mo>,</mo><mi>X</mi><mo>,</mo><mi>i</mi></mrow></msub></math> and <math><msub><mi>G</mi><mrow><mi>u</mi><mo>,</mo><mi>V</mi><mo>,</mo><mi>i</mi></mrow></msub></math> map those respective coordinates to input corrections.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=36">AROC Manual, Eq. (19)</a></figcaption>
 </figure>
 <h3 id="nonlinear-terminal-theory">Nonlinear systems by linearization or polynomialization</h3>
@@ -150,7 +150,7 @@
 </mtable>
 </math>
 </div>
-<p>Volume(𝒯) is the size of the candidate terminal region, and <var>u<sub>c</sub></var> is its candidate controller. Δ<var>t</var> is one sampling interval. ℛ̂ is an outer bound on the states reachable from 𝒯 under <var>u<sub>c</sub></var>. The bound at the next sample must lie in 𝒯, and the bound over the full interval must lie in the allowed state set 𝒳. For every state <var>x</var> in 𝒯, the input <var>u<sub>c</sub></var>(<var>x</var>) must lie in the allowed input set 𝒰.</p>
+<p><math><mi>Volume</mi><mo stretchy="false">(</mo><mi>𝒯</mi><mo stretchy="false">)</mo></math> is the size of the candidate terminal region, and <math><msub><mi>u</mi><mi>c</mi></msub></math> is its candidate controller. <math><mi>Δ</mi><mi>t</mi></math> is one sampling interval. <math><mover accent="true"><mi>ℛ</mi><mo>^</mo></mover></math> is an outer bound on the states reachable from <math><mi>𝒯</mi></math> under <math><msub><mi>u</mi><mi>c</mi></msub></math>. The bound at the next sample must lie in <math><mi>𝒯</mi></math>, and the bound over the full interval must lie in the allowed state set <math><mi>𝒳</mi></math>. For every state <math><mi>x</mi></math> in <math><mi>𝒯</mi></math>, the input <math><msub><mi>u</mi><mi>c</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math> must lie in the allowed input set <math><mi>𝒰</mi></math>.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=38">AROC Manual, Eqs. (20a–d)</a></figcaption>
 </figure>
 <figure class="method-equation">
@@ -161,7 +161,7 @@
 <mo>+</mo><msub><mi>G</mi><mi>u</mi></msub><mi>α</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo>
 </math>
 </div>
-<p><var>u<sub>c</sub></var>(<var>x</var>) is the input applied at state <var>x</var>. <var>u<sub>eq</sub></var> is the equilibrium input, and <var>α</var>(<var>x</var>) gives the generator coordinates of <var>x</var> in 𝒯. The offset <var>c<sub>u</sub></var> and matrix <var>G<sub>u</sub></var> convert those coordinates into a correction and are optimized along with the size of the zonotope. Both methods use this law and differ in how they bound the nonlinear dynamics.</p>
+<p><math><msub><mi>u</mi><mi>c</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math> is the input applied at state <math><mi>x</mi></math>. <math><msub><mi>u</mi><mi>eq</mi></msub></math> is the equilibrium input, and <math><mi>α</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math> gives the generator coordinates of <math><mi>x</mi></math> in <math><mi>𝒯</mi></math>. The offset <math><msub><mi>c</mi><mi>u</mi></msub></math> and matrix <math><msub><mi>G</mi><mi>u</mi></msub></math> convert those coordinates into a correction and are optimized along with the size of the zonotope. Both methods use this law and differ in how they bound the nonlinear dynamics.</p>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=38">AROC Manual, Eq. (21)</a> · feedback law shared by both methods</figcaption>
 </figure>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=33">AROC Manual §4</a> · <a href="https://doi.org/10.23919/ACC.2017.7963126">Subpaving (El-Guindy et al., 2017)</a> · <a href="https://doi.org/10.1109/LCSYS.2020.3002476">Fixed linear sets (Gruber and Althoff, 2021)</a> · <a href="https://doi.org/10.1109/TAC.2025.3583624">Implicit linear sets (Kulmburg et al., 2025)</a> · <a href="https://doi.org/10.1109/TAC.2023.3275305">Linearization (Schäfer et al., 2024)</a> · <a href="https://doi.org/10.23919/ACC60939.2024.10644939">Polynomialization (Schäfer and Althoff, 2024)</a></p>
