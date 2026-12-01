@@ -71,6 +71,7 @@ main>.site-features { padding:0; margin-bottom:0; }
 .feature-row .animation-legend { grid-area:2/1; gap:4px 10px; padding:0; }
 .feature-row .animation-controls { grid-area:2/2; margin:0; }
 .feature-row .animation-error { grid-area:2/1/3/3; }
+.feature-row .result-animation:has(>.animation-poster-legend) > .animation-error { grid-area:3/1/4/-1; }
 main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .home-section h2,.method-example h2 { margin-bottom:14px; }
 #get-started .setup-code { max-width:46rem; margin:20px 0 16px; }
@@ -306,6 +307,7 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .result-animation>img,.feature-animation-link>img { display:block; width:100%; aspect-ratio:760/450; height:auto; max-height:none; object-fit:contain; }
 .result-animation>img[hidden],.feature-animation-link>img[hidden] { display:none; }
 .animation-panel[hidden],.animation-controls[hidden] { display:none; }
+.result-animation[data-state="ready"] > .animation-poster-legend { display:none; }
 .animation-panel svg { fill:#212529; color:#212529; font-size:21px; }
 .animation-axis-label { white-space:pre; }
 .animation-axis-math { font-family:var(--aroc-math-font); font-weight:400; }
