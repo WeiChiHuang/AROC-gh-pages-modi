@@ -88,7 +88,7 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .example-resources .list-inline-item,.method-index .list-inline-item,.method-variant-nav .list-inline-item { margin-right:0; }
 .method-index { margin:22px 0; padding:12px 0; border-block:1px solid #dee2e6; }
 .example-index-label { margin:0 0 8px; color:#343a40; font-weight:600; }
-.method-index a:is([href="#method-theory-title"],[href="#core-equations"]) { font-weight:600; }
+.method-index a { font-weight:700; }
 .method-trail { margin-bottom:18px; font-size:.875rem; }
 .method-trail .breadcrumb { margin:0; row-gap:4px; }
 .method-intro { max-width:58rem; }
