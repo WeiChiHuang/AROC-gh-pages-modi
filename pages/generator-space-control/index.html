@@ -39,7 +39,7 @@
 <div class="method-index-links">
 <ul aria-label="Theory and methods" class="list-inline mb-0">
 <li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
-<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+<li class="list-inline-item"><a href="#core-equations">From generator coordinates to inputs</a></li>
 </ul>
 <ul aria-label="Examples" class="list-inline example-index mb-0">
 <li class="list-inline-item"><a href="#animation">Car maneuver</a></li>
@@ -51,7 +51,7 @@
 <h2 id="method-theory-title">Feedback in generator coordinates</h2>
 <p>For each control step, AROC uses a parallelotope to bound the possible measured states. The measured state is described by its coordinates along the generators relative to the center. These coordinates determine how the input contributions for the individual generators are combined over the next step.</p>
 <p>AROC optimizes the input contributions for the center and each generator together under the input constraints. An <i>n</i>-dimensional parallelotope has <i>n</i> generator directions and 2<sup><i>n</i></sup> vertices, so the number of directions in the design grows linearly with dimension. Reachability analysis then bounds the nonlinear motion under that law and the specified uncertainty.</p>
-<h3 id="core-equations">Core equations</h3>
+<h3 id="core-equations">From generator coordinates to inputs</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">

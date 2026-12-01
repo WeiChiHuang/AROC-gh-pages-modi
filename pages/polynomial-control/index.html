@@ -38,7 +38,7 @@
 <div class="method-index-links">
 <ul aria-label="Theory and methods" class="list-inline mb-0">
 <li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
-<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+<li class="list-inline-item"><a href="#core-equations">Sampled polynomial input law</a></li>
 </ul>
 <ul aria-label="Examples" class="list-inline example-index mb-0">
 <li class="list-inline-item"><a href="#animation">Car right turn</a></li>
@@ -49,7 +49,7 @@
 <h2 id="method-theory-title">How control coefficients shape the reachable set</h2>
 <p>At each sampling instant, the controller evaluates a polynomial of the measured state to choose a sequence of inputs. Each input is held constant over a short interval. Higher polynomial degrees allow a more flexible response to the sampled state.</p>
 <p>AROC uses polynomial zonotopes to keep track of how the possible outcomes depend on the control coefficients. It chooses coefficients that keep the resulting inputs within their limits and narrow the reachable set around the reference. It then computes the reachable set with the chosen controller and checks the state limits using the specified disturbance and measurement error bounds.</p>
-<h3 id="core-equations">Core equations</h3>
+<h3 id="core-equations">Sampled polynomial input law</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">

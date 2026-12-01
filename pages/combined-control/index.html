@@ -38,7 +38,7 @@
 <div class="method-index-links">
 <ul aria-label="Theory and methods" class="list-inline mb-0">
 <li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
-<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+<li class="list-inline-item"><a href="#core-equations">Feedforward and feedback law</a></li>
 </ul>
 <ul aria-label="Examples" class="list-inline example-index mb-0">
 <li class="list-inline-item"><a href="#animation">Car right turn</a></li>
@@ -49,7 +49,7 @@
 <h2 id="method-theory-title">A reference for each starting state</h2>
 <p>The feedforward controller supplies a nominal motion for each starting state in the initial set. It uses a tightened input range to leave room for feedback. Continuous feedback then corrects deviations from the selected reference motion as the system moves.</p>
 <p>AROC chooses the feedback gain using the reachable set of the combined controller. The design aims to bring the possible final states close to the target while keeping the total input and the possible states within their limits under the modeled disturbances and measurement errors.</p>
-<h3 id="core-equations">Core equations</h3>
+<h3 id="core-equations">Feedforward and feedback law</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">

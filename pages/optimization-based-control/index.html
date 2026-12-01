@@ -39,7 +39,7 @@
 <div class="method-index-links">
 <ul aria-label="Theory and methods" class="list-inline mb-0">
 <li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
-<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+<li class="list-inline-item"><a href="#core-equations">Tracking law and reachset objective</a></li>
 </ul>
 <ul aria-label="Examples" class="list-inline example-index mb-0">
 <li class="list-inline-item"><a href="#animation">Car turning maneuver</a></li>
@@ -51,7 +51,7 @@
 <h2 id="method-theory-title">Tracking under uncertainty</h2>
 <p>A nominal trajectory and its input provide the reference motion. A time-varying gain adjusts the input according to the difference between the measured and reference states. AROC tunes the weights of linear quadratic regulators to bring the final reachable set closer to the target.</p>
 <p>Reachability analysis bounds the trajectories from the specified initial set under the given disturbance bounds. The state and input checks also account for the modeled measurement errors. The search repeats this analysis as the tracking gains change, which can make offline synthesis more demanding for nonlinear models.</p>
-<h3 id="core-equations">Core equations</h3>
+<h3 id="core-equations">Tracking law and reachset objective</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">

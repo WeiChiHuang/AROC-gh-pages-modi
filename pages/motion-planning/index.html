@@ -45,7 +45,7 @@
 <div class="method-index-links">
 <ul aria-label="Theory and methods" class="list-inline mb-0">
 <li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
-<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+<li class="list-inline-item"><a href="#core-equations">Occupancy placement and obstacle checks</a></li>
 </ul>
 <ul aria-label="Examples" class="list-inline example-index mb-0">
 <li class="list-inline-item"><a href="#animation">CommonRoad car plan</a></li>
@@ -56,7 +56,7 @@
 <h2 id="method-theory-title">From compatible maneuvers to a route</h2>
 <p>The planner searches a <a href="../maneuver-automaton/index.html">maneuver automaton</a> for a sequence that reaches the goal within its time window. The available maneuvers and their connections are computed in advance. During the search, AROC places each candidate at the position and heading reached by the preceding maneuver.</p>
 <p>For each candidate, the planner checks the occupancy set, which encloses the space the whole vehicle can occupy under the modeled uncertainty. It rejects a candidate if this set intersects a stationary obstacle or a moving obstacle during overlapping time intervals. The default goal check uses containment of the occupancy set within the goal region during the specified time window.</p>
-<h3 id="core-equations">Core equations</h3>
+<h3 id="core-equations">Occupancy placement and obstacle checks</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">

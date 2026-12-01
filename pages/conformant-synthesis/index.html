@@ -40,7 +40,7 @@
 <div class="method-index-links">
 <ul aria-label="Theory and methods" class="list-inline mb-0">
 <li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
-<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+<li class="list-inline-item"><a href="#core-equations">Uncertainty fitting and measurement bounds</a></li>
 </ul>
 <ul aria-label="Examples" class="list-inline example-index mb-0">
 <li class="list-inline-item"><a href="#animation">Vehicle platoon</a></li>
@@ -52,7 +52,7 @@
 <h2 id="method-theory-title">Reachset conformance from measurements</h2>
 <p>A model is consistent with a recorded experiment when its reachable measurement sets contain the observations at their sampling times under the recorded inputs. AROC estimates sequences of process disturbances and, if enabled, measurement errors that reconcile each trajectory with the model. The fitting objective weights the two contributions, and the estimated values are then bounded by uncertainty sets.</p>
 <p>Intervals describe a range for each uncertainty component. Zonotopes use generator directions to represent variation across components. The fitted sets describe the supplied data, and transferring a verification result to a physical system depends on whether the model and uncertainty bounds cover behavior in the intended operating conditions.</p>
-<h3 id="core-equations">Core equations</h3>
+<h3 id="core-equations">Uncertainty fitting and measurement bounds</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">

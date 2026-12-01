@@ -39,7 +39,7 @@
 <div class="method-index-links">
 <ul aria-label="Theory and methods" class="list-inline mb-0">
 <li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
-<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+<li class="list-inline-item"><a href="#core-equations">Vertex interpolation and its affine approximation</a></li>
 </ul>
 <ul aria-label="Examples" class="list-inline example-index mb-0">
 <li class="list-inline-item"><a href="#animation">Car maneuver</a></li>
@@ -51,7 +51,7 @@
 <h2 id="method-theory-title">From vertex inputs to feedback</h2>
 <p>At each control step, a parallelotope bounds the possible measured states. Offline synthesis computes an optimal input profile for each vertex. The exact controller represents the measured state as a convex combination of the vertices and uses the same weights to combine their inputs.</p>
 <p>Each new measurement selects a profile with piecewise constant inputs over the next step. AROC provides the exact interpolation law and a linear approximation that is simpler to evaluate. Reachability analysis bounds the motion under the selected law, disturbances, and measurement errors to check the state constraints.</p>
-<h3 id="core-equations">Core equations</h3>
+<h3 id="core-equations">Vertex interpolation and its affine approximation</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">

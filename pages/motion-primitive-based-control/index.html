@@ -44,7 +44,7 @@
 <div class="method-index-links">
 <ul aria-label="Theory and methods" class="list-inline mb-0">
 <li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
-<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+<li class="list-inline-item"><a href="#core-equations">Reach-avoid objective and constraints</a></li>
 <li class="list-inline-item"><a href="#versions">Control methods</a></li>
 </ul>
 <ul aria-label="Examples" class="list-inline example-index mb-0">
@@ -56,7 +56,7 @@
 <h2 id="method-theory-title">From motion primitives to feasible plans</h2>
 <p>Each maneuver starts from a set of possible states and has a desired final state at a fixed time. AROC synthesizes feedback offline to bring the final reachable set close to that state. Reachability analysis checks the state and input limits over the whole maneuver for the specified model and uncertainty bounds.</p>
 <p>A maneuver automaton connects primitives when the final reachable set of one lies within the initial set of the next. The online planner searches for a sequence whose occupancy sets avoid the obstacles in the scenario.</p>
-<h3 id="core-equations">Core equations</h3>
+<h3 id="core-equations">Reach-avoid objective and constraints</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">

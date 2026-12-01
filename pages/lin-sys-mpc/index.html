@@ -39,7 +39,7 @@
 <div class="method-index-links">
 <ul aria-label="Theory and methods" class="list-inline mb-0">
 <li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
-<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+<li class="list-inline-item"><a href="#core-equations">Sampled feedback and the first correction</a></li>
 </ul>
 <ul aria-label="Examples" class="list-inline example-index mb-0">
 <li class="list-inline-item"><a href="#animation">Double integrator</a></li>
@@ -50,7 +50,7 @@
 <h2 id="method-theory-title">Predicting sets as functions of future inputs</h2>
 <p>At each sample the controller combines state feedback with a planned correction and holds that input until the next sample. The nominal predictions depend affinely on future corrections, and separate uncertainty sets account for bounded disturbances and measurement errors. With bounds on the evolution between samples, AROC can choose the corrections and enforce the state and input limits in a single linear program.</p>
 <p>During the online solve, the first correction stays fixed at its current value so the active plan can run for one more sample. The candidate plan uses the remaining corrections to reach the terminal region under a contraction constraint.</p>
-<h3 id="core-equations">Core equations</h3>
+<h3 id="core-equations">Sampled feedback and the first correction</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">

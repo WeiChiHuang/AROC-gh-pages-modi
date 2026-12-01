@@ -12,7 +12,7 @@
 <div class="method-index-links">
 <ul aria-label="Theory and methods" class="list-inline mb-0">
 <li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
-<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+<li class="list-inline-item"><a href="#core-equations">Fallback target and containment check</a></li>
 </ul>
 <ul aria-label="Examples" class="list-inline example-index mb-0">
 <li class="list-inline-item"><a href="#animation">Car right turn</a></li>
@@ -23,7 +23,7 @@
 <h2 id="method-theory-title">When the fallback takes over</h2>
 <p>The safety controller is designed in advance by working backward from the target set. This gives a set of states at each switching time from which the fallback can complete the maneuver within the modeled limits.</p>
 <p>During operation, AROC accounts for how far the system could move while it checks the comfort controller. The comfort controller acts over the next interval only if the predicted inputs and states respect their limits and the possible end states lie inside the next safety set. The fallback takes over when a check fails or when an enforced computation deadline is missed.</p>
-<h3 id="core-equations">Core equations</h3>
+<h3 id="core-equations">Fallback target and containment check</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">

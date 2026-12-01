@@ -38,7 +38,7 @@
 <div class="method-index-links">
 <ul aria-label="Theory and methods" class="list-inline mb-0">
 <li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
-<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+<li class="list-inline-item"><a href="#core-equations">Set containment for transitions</a></li>
 </ul>
 <ul aria-label="Examples" class="list-inline example-index mb-0">
 <li class="list-inline-item"><a href="#animation">Car planning</a></li>
@@ -50,7 +50,7 @@
 <h2 id="method-theory-title">What makes two maneuvers compatible</h2>
 <p>Each motion primitive describes a short maneuver and pairs its controller with the sets it can reach. To connect two maneuvers, AROC aligns the second primitive with the first one’s nominal endpoint. It creates a transition if the second primitive’s initial set contains the entire final reachable set of the first.</p>
 <p>For vehicle models with translation and rotation symmetry, the same primitive can be placed at different road positions and headings. AROC transforms the set of space occupied by the vehicle along with the primitive, so the planner can check the composed route against obstacles.</p>
-<h3 id="core-equations">Core equations</h3>
+<h3 id="core-equations">Set containment for transitions</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">

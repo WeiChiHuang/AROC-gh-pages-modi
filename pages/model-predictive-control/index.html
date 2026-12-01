@@ -44,7 +44,7 @@
 <div class="method-index-links">
 <ul aria-label="Theory and methods" class="list-inline mb-0">
 <li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
-<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+<li class="list-inline-item"><a href="#core-equations">Tracking law and reachable-set checks</a></li>
 </ul>
 <ul aria-label="Examples" class="list-inline example-index mb-0">
 <li class="list-inline-item"><a href="#animation">Nonlinear system</a></li>
@@ -56,7 +56,7 @@
 <h2 id="method-theory-title">Online verification of a tracking controller</h2>
 <p>Starting from a measured state, AROC predicts where the system can be at the end of the computation period under the active controller. It plans a piecewise constant reference input with tightened state and input constraints. Linear quadratic regulation along the reference trajectory supplies the tracking feedback.</p>
 <p>AROC propagates reachable sets from the predicted states to check the candidate against the original constraints and verify arrival in the terminal region. A contraction condition ensures progress toward that region. AROC continues with the active plan if a candidate fails these checks or, in real-time mode, misses the computation deadline.</p>
-<h3 id="core-equations">Core equations</h3>
+<h3 id="core-equations">Tracking law and reachable-set checks</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
