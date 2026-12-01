@@ -19,7 +19,10 @@
  src:url("fonts/latinmodern-math.otf") format("opentype");
  font-display:swap;
 }
-:root { --aroc-blue:#0d6efd; }
+:root {
+ --aroc-blue:#0d6efd;
+ --aroc-math-font:"Latin Modern Math","Cambria Math",math;
+}
 html { scroll-behavior:auto!important; }
 body { color:#212529; font-size:16px; line-height:1.5; padding-top:100px; padding-bottom:64px; }
 h1,h2,h3,h4,h5,h6,.card { font-family:Newsreader,Georgia,serif; font-weight:700; letter-spacing:normal; color:#212529; line-height:1.2; }
@@ -100,7 +103,7 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .method-theory h3 { margin:20px 0 10px; }
 .method-theory p { margin-bottom:.75rem; }
 .method-sources { color:#53606d; font-size:.9375rem; }
-.method-page math { font-family:"Latin Modern Math","Cambria Math",math; }
+.method-page math,.featured-example-description math { font-family:var(--aroc-math-font); }
 .method-equation { margin:0 0 1.125rem; }
 .equation-display {
  overflow-x:auto;
@@ -304,6 +307,9 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .result-animation>img[hidden],.feature-animation-link>img[hidden] { display:none; }
 .animation-panel[hidden],.animation-controls[hidden] { display:none; }
 .animation-panel svg { fill:#212529; color:#212529; font-size:21px; }
+.animation-axis-label { white-space:pre; }
+.animation-axis-math { font-family:var(--aroc-math-font); font-weight:400; }
+.animation-axis-subscript { font-size:.73em; baseline-shift:-.3em; }
 .animation-caption { color:#212529; }
 .animation-controls button,.animation-controls select { border-radius:3px; min-height:36px; }
 .animation-controls input[type=range] { cursor:pointer; }

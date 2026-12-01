@@ -2,6 +2,34 @@
 (() => {
   const ns='http://www.w3.org/2000/svg';
   const svgNode=(tag,attrs={})=>{const n=document.createElementNS(ns,tag); for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v); return n;};
+  const axisNotation = /(^| )([A-Za-z])(?:_([A-Za-z]|\d+)|([₀-₉]+))?( (?:−|\+) \d+(?:\.\d+)?)?(?= |$)/;
+  function mathItalic(letter) {
+    if (letter === 'h') return 'ℎ';
+    const code = letter.charCodeAt(0);
+    return String.fromCodePoint(code >= 97 ? 0x1d44e + code - 97 : 0x1d434 + code - 65);
+  }
+  function axisLabel(label, attrs) {
+    const axis = svgNode('text', {class:'animation-axis-label', 'text-anchor':'middle', 'aria-label':label, ...attrs});
+    const match = axisNotation.exec(label);
+    if (!match) {
+      axis.textContent = label;
+      return axis;
+    }
+    const [notation, space, variable, explicitIndex, subdigits, offset] = match;
+    const math = svgNode('tspan', {class:'animation-axis-math'});
+    math.append(document.createTextNode(mathItalic(variable)));
+    const indexText = subdigits?.replace(/[₀-₉]/g, digit => String(digit.charCodeAt(0) - 0x2080))
+      ?? explicitIndex?.replace(/[A-Za-z]/g, mathItalic);
+    if (indexText) {
+      const index = svgNode('tspan', {class:'animation-axis-subscript'});
+      index.textContent = indexText;
+      math.append(index);
+    }
+    if (offset) math.append(document.createTextNode(offset));
+    axis.append(document.createTextNode(label.slice(0, match.index) + space), math,
+      document.createTextNode(label.slice(match.index + notation.length)));
+    return axis;
+  }
   // Saved samples and reachable sets are ordered by time.
   function countThroughTime(entries, time) {
     let first = 0;
@@ -142,6 +170,9 @@
           };
         }else{
           const svg=svgNode('svg',{viewBox:`0 0 ${chartWidth} ${chartHeight}`,role:'img','aria-label':data.title});
+          const description=svgNode('desc');
+          description.textContent=`Horizontal axis ${data.xLabel}. Vertical axis ${data.yLabel}.`;
+          svg.append(description);
           const [xmin,xmax,ymin,ymax]=data.bounds;
           const X=x=>plot.left+(x-xmin)/(xmax-xmin)*(plot.right-plot.left);
           const Y=y=>plot.bottom-(y-ymin)/(ymax-ymin)*(plot.bottom-plot.top);
@@ -170,12 +201,8 @@
             svg.append(xTick,yTick);
           }
           const xCenter=(plot.left+plot.right)/2, yCenter=(plot.top+plot.bottom)/2;
-          const xlabel=svgNode('text',{class:'animation-axis-label',x:xCenter,y:431,'text-anchor':'middle'});
-          const ylabel=svgNode('text',{
-            class:'animation-axis-label',x:42,y:yCenter,transform:`rotate(-90 42 ${yCenter})`,'text-anchor':'middle'
-          });
-          xlabel.textContent=data.xLabel;
-          ylabel.textContent=data.yLabel;
+          const xlabel=axisLabel(data.xLabel,{x:xCenter,y:431});
+          const ylabel=axisLabel(data.yLabel,{x:42,y:yCenter,transform:`rotate(-90 42 ${yCenter})`});
           svg.append(xlabel,ylabel);
           for (const shape of data.staticSets || []) {
             svg.append(svgNode('polygon', {
