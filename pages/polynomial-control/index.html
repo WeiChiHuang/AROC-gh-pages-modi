@@ -19,7 +19,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5a68c1d669" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=502b65edc0" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#polynomial-control">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -31,11 +31,17 @@
 <div class="method-intro">
 <div class="feature-intro">
 <h1>Polynomial Control</h1>
-<p>Extend generator space control with polynomial control laws. Dependency-preserving reachability analysis with polynomial zonotopes relates control parameters to reachable states and supports the selection of parameters that reduce the final reachable set.</p>
-<p>See <a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=17">Section 2.1.4 of the AROC manual</a> for the method and its options.</p></div>
-</div><section aria-labelledby="example-title" class="method-example" id="animation">
+<p>Use a polynomial of the measured state to choose the inputs for a motion primitive.</p></div>
+</div>
+<section aria-labelledby="method-theory-title" class="method-theory">
+<h2 id="method-theory-title">How control coefficients shape the reachable set</h2>
+<p>At each sampling instant, the controller evaluates a polynomial of the measured state to choose a sequence of inputs. Each input is held constant over a short interval. Higher polynomial degrees allow a more flexible response to the sampled state.</p>
+<p>AROC uses polynomial zonotopes to keep track of how the possible outcomes depend on the control coefficients. It chooses coefficients that keep the resulting inputs within their limits and narrow the reachable set around the reference. It then computes the reachable set with the chosen controller and checks the state limits using the specified disturbance and measurement error bounds.</p>
+<p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=17">AROC Manual §2.1.4</a> · <a href="https://doi.org/10.1016/j.ifacol.2021.08.479">Gaßmann and Althoff on polynomial controller synthesis</a></p>
+</section>
+<section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Car control with a polynomial controller</h2>
-<p>This example uses a polynomial control law to steer a car through a motion primitive. The animation shows zonotopic enclosures of the projected reachable sets.</p>
+<p>The controller steers the car through a right turn using a degree-one polynomial. In this example the input law is affine in the sampled state. The animation shows sample paths and enclosures of the reachable sets in the road plane.</p>
 <div class="example-content"><div class="example-visual"><h3 class="example-visual-heading">Animation</h3><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_polyContr_car.json?v=ea8e40e2ad7b"><img alt="Car control with a polynomial controller" loading="lazy" src="../../data/results/full-suite/example_polyContr_car/figure-01.png?v=43f74ed37a65"/></div></div><div class="example-code"><div class="example-code-header"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><button aria-controls="matlab-code-animation" aria-expanded="false" class="btn btn-sm btn-outline-secondary expand-matlab-code" hidden="" type="button">Expand code</button><p class="example-source"><a download="example_polyContr_car.m" href="../../data/results/full-suite/example_polyContr_car/source.m?v=f10f90ab4a1a">Download .m</a></p></div></div><span class="copy-status" role="status"></span></div><pre aria-label="MATLAB source code" id="matlab-code-animation" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrates the controller synthesis algorithm using a</span></span>
 <span class="matlab-line" data-line="2"><span class="matlab-comment">% polynomial control law on the turn right maneuver of a car</span></span>
 <span class="matlab-line" data-line="3"></span>

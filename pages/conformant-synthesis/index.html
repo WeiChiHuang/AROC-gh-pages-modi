@@ -20,7 +20,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5a68c1d669" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=502b65edc0" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#conformant-synthesis">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -32,9 +32,15 @@
 <div class="method-intro">
 <div class="feature-intro">
 <h1>Conformant Synthesis</h1>
-<p>Identify disturbance and measurement-error bounds from measured trajectories. AROC fits an over-approximative model to the supplied data. Applying its verification results to a real system additionally requires that the selected model and uncertainty bounds remain valid for the intended operating conditions.</p>
-<p>See <a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=40">Section 5 of the AROC manual</a> for the method and its options.</p></div>
+<p>Fit uncertainty bounds around a given dynamical model using recorded trajectories and inputs. The resulting set-valued model is intended to account for disturbances and measurement errors in a reachability analysis.</p>
 </div>
+</div>
+<section aria-labelledby="method-theory-title" class="method-theory">
+<h2 id="method-theory-title">Reachset conformance from measurements</h2>
+<p>A model is consistent with a recorded experiment when its reachable measurement sets contain the observations at their sampling times under the recorded inputs. AROC estimates sequences of process disturbances and, if enabled, measurement errors that reconcile each trajectory with the model. The fitting objective weights the two contributions, and the estimated values are then bounded by uncertainty sets.</p>
+<p>Intervals describe a range for each uncertainty component. Zonotopes use generator directions to represent variation across components. The fitted sets describe the supplied data, and transferring a verification result to a physical system depends on whether the model and uncertainty bounds cover behavior in the intended operating conditions.</p>
+<p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=40">AROC Manual §5 and Eq. (22)</a> · <a href="https://doi.org/10.1109/ACC.2012.6314777">Vehicle-model background by Althoff and Dolan (2012)</a></p>
+</section>
 <nav aria-labelledby="example-index-title" class="example-index">
 <p class="example-index-label" id="example-index-title">Examples on this page</p>
 <ul class="list-inline mb-0">
@@ -44,7 +50,7 @@
 </nav>
 <section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Vehicle platoon example</h2>
-<p>The animation compares the lead vehicle's position and velocity in the first fitting trajectory with reachable sets from the fitted interval model.</p>
+<p>The horizontal axis is the lead vehicle's position, and the vertical axis is its velocity. The animation shows one trajectory used in the fit and the reachable sets computed with the fitted interval bounds at the recorded times.</p>
 <div class="example-content"><div class="example-visual"><h3 class="example-visual-heading">Animation</h3><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_conformantSynthesis_platoon.json?v=e18ed45bd362"><img alt="Vehicle platoon example" loading="lazy" src="../../data/results/full-suite/example_conformantSynthesis_platoon/figure-01.png?v=8a24b745dd5f"/></div></div><div class="example-code"><div class="example-code-header"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><button aria-controls="matlab-code-animation" aria-expanded="false" class="btn btn-sm btn-outline-secondary expand-matlab-code" hidden="" type="button">Expand code</button><p class="example-source"><a download="example_conformantSynthesis_platoon.m" href="../../data/results/full-suite/example_conformantSynthesis_platoon/source.m?v=9cee5eb29a80">Download .m</a></p></div></div><span class="copy-status" role="status"></span></div><pre aria-label="MATLAB source code" id="matlab-code-animation" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrates conformance checking using measurements from a</span></span>
 <span class="matlab-line" data-line="2"><span class="matlab-comment">% platoon and compared different set representations for the model</span></span>
 <span class="matlab-line" data-line="3"><span class="matlab-comment">% uncertainties</span></span>
@@ -91,7 +97,7 @@
 </code></pre></div></div></section>
 <section aria-labelledby="car-example-title" class="method-example" id="car-example">
 <h2 id="car-example-title">Car example</h2>
-<p>The example fits interval and zonotope uncertainty bounds to measurements from a car. The animation overlays the first fitting trajectory and reachable sets from the fitted interval model in the position plane.</p>
+<p>The car example fits both interval and zonotope bounds. The animation shows the first trajectory used in the fit and the corresponding reachable sets from the interval model in the planar position coordinates.</p>
 <div class="example-content"><div class="example-visual"><h3 class="example-visual-heading">Animation</h3><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_conformantSynthesis_car.json?v=41e31753b5c9">
 <img alt="Measured car trajectory and fitted reachable sets in the plane" loading="lazy" src="../../data/results/full-suite/example_conformantSynthesis_car/figure-01.png?v=7f36cfaf193e"/>
 </div></div><div class="example-code"><div class="example-code-header"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><button aria-controls="matlab-code-car-example" aria-expanded="false" class="btn btn-sm btn-outline-secondary expand-matlab-code" hidden="" type="button">Expand code</button><p class="example-source"><a download="example_conformantSynthesis_car.m" href="../../data/results/full-suite/example_conformantSynthesis_car/source.m?v=4df6e67abd10">Download .m</a></p></div></div><span class="copy-status" role="status"></span></div><pre aria-label="MATLAB source code" id="matlab-code-car-example" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrates conformance checking using measurements from an</span></span>

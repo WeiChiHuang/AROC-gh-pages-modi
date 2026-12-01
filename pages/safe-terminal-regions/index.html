@@ -20,7 +20,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5a68c1d669" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=502b65edc0" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#safe-terminal-regions">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -32,9 +32,15 @@
 <div class="method-intro">
 <div class="feature-intro">
 <h1>Safe Terminal Regions</h1>
-<p>Compute a terminal region and a feedback controller for linear or nonlinear systems under bounded disturbances. These regions support the terminal condition used by AROC’s MPC methods.</p>
-<!-- MathJax/KaTeX block equation suggestion -->
-<details class="method-formulation"><summary>Method and mathematical formulation</summary><p style="text-align: center;">
+<p>A safe terminal region is a set of states that a terminal controller can drive back into the region in finite time while respecting state and input limits under the modeled uncertainty. AROC’s MPC methods use these regions as targets for finite-horizon predictions.</p>
+</div>
+</div>
+<section aria-labelledby="method-theory-title" class="method-theory">
+<h2 id="method-theory-title">Computing a region and its terminal controller</h2>
+<p><strong>Subpaving.</strong> Starting with a known safe neighborhood of an equilibrium, AROC subdivides a search domain into boxes. A box is accepted when reachability analysis shows that its states can reach the known safe set under the chosen feedback while respecting the constraints.</p>
+<p><strong>Linear systems.</strong> The fixed method assumes exact state measurements. It computes an invariant target set and then optimizes a larger zonotopic region whose states can reach that target. The implicit method optimizes the region and its correction inputs together, supports zonotopes and ellipsoids, and can account for measurement errors.</p>
+<p><strong>Nonlinear systems.</strong> The optimization-based methods jointly search for a zonotope around an equilibrium and a feedback law that returns the reachable set to the zonotope at the next sampling instant. One method bounds the nonlinear dynamics by linearization and the other through a higher-order polynomial approximation. The linearization method also supports discrete-time systems.</p>
+<details class="method-formulation"><summary>Mathematical condition</summary><p style="text-align: center;">
 <em>
                     𝒯 = { x | ∃ t<sub>f</sub> ∈ ℝ<sup>+</sup> :
                     ∀ w(·) ∈ 𝒲, ∀ v(·) ∈ 𝒱 :
@@ -47,12 +53,9 @@
                     ξ(t, x, u<sub>c</sub>(·), w(·), v(·)) ∈ 𝒳 }
                 </em>
 <br/><em>(14)</em>
-</p></details><details class="method-formulation"><summary>Method and mathematical formulation</summary><p>
-                The terminal region is defined as a set <em>𝒯 ⊂ ℝ<sup>n</sup></em> for which the terminal controller steers all
-                points inside the set in finite time back into the set, while satisfying input and state constraints and
-                considering disturbances acting on the system:
-            </p></details><p>See <a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=33">Section 4 of the AROC manual</a> for the method and its options.</p></div>
-</div>
+</p></details>
+<p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=33">AROC Manual §4</a> · <a href="https://doi.org/10.23919/ACC.2017.7963126">Subpaving (El-Guindy et al., 2017)</a> · <a href="https://doi.org/10.1109/LCSYS.2020.3002476">Fixed linear sets (Gruber and Althoff, 2021)</a> · <a href="https://doi.org/10.1109/TAC.2025.3583624">Implicit linear sets (Kulmburg et al., 2025)</a> · <a href="https://doi.org/10.1109/TAC.2023.3275305">Linearization (Schäfer et al., 2024)</a> · <a href="https://doi.org/10.23919/ACC60939.2024.10644939">Polynomialization (Schäfer and Althoff, 2024)</a></p>
+</section>
 <nav aria-labelledby="example-index-title" class="example-index">
 <p class="example-index-label" id="example-index-title">Examples on this page</p>
 <ul class="list-inline mb-0">
@@ -66,7 +69,7 @@
 </nav>
 <section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Double-integrator example</h2>
-<p>The green outline is the fixed zonotopic terminal region. Hollow circles mark the initial states, and filled dots track the current states. All ten trajectories reach the blue target set by 1 s.</p>
+<p>The green outline is the fixed zonotopic terminal region and the blue outline is its invariant target. Hollow circles mark where the ten simulated trajectories start. At 1 s, all ten end in the blue set.</p>
 <div class="example-content"><div class="example-visual"><h3 class="example-visual-heading">Animation</h3><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_termReg_linSys_doubleIntegrator.json?v=7819b2701847"><img alt="Fixed zonotopic terminal region, target set, and ten simulated double-integrator trajectories" loading="lazy" src="../../data/animations/example_termReg_linSys_doubleIntegrator-poster.png?v=ebabf1ce24c2"/></div></div><div class="example-code"><div class="example-code-header"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><button aria-controls="matlab-code-animation" aria-expanded="false" class="btn btn-sm btn-outline-secondary expand-matlab-code" hidden="" type="button">Expand code</button><p class="example-source"><a download="example_termReg_linSys_doubleIntegrator.m" href="../../data/results/full-suite/example_termReg_linSys_doubleIntegrator/source.m?v=8788b8b6ad84">Download .m</a></p></div></div><span class="copy-status" role="status"></span></div><pre aria-label="MATLAB source code" id="matlab-code-animation" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrates how to compute a terminal region for the</span></span>
 <span class="matlab-line" data-line="2"><span class="matlab-comment">% random double integrator benchmark using the linSys method</span></span>
 <span class="matlab-line" data-line="3"></span>
@@ -349,7 +352,7 @@
 </section>
 <section aria-labelledby="subpaving-title" class="method-example" id="subpaving">
 <h2 id="subpaving-title">Subpaving</h2>
-<p>This example computes a terminal region for a nonlinear system by subdividing the state space into smaller sets.</p>
+<p>The green region comes from the box search for a nonlinear benchmark. The orange trajectories show simulated closed-loop motion from states in that region.</p>
 <div class="example-content"><div class="example-visual"><h3 class="example-visual-heading">Animation</h3><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_termReg_subpaving_artificialSystem.json?v=0d8075aa19a5">
 <img alt="Terminal region computed by subpaving with trajectories for the nonlinear system" loading="lazy" src="../../data/results/full-suite/example_termReg_subpaving_artificialSystem/figure-01.png?v=b2cb7b4add06"/>
 </div></div><div class="example-code"><div class="example-code-header"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><button aria-controls="matlab-code-subpaving" aria-expanded="false" class="btn btn-sm btn-outline-secondary expand-matlab-code" hidden="" type="button">Expand code</button><p class="example-source"><a download="example_termReg_subpaving_artificialSystem.m" href="../../data/results/full-suite/example_termReg_subpaving_artificialSystem/source.m?v=1e1fa9e83a5c">Download .m</a></p></div></div><span class="copy-status" role="status"></span></div><pre aria-label="MATLAB source code" id="matlab-code-subpaving" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrate how to compute a terminal region for the</span></span>
