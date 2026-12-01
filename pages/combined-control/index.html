@@ -19,7 +19,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5cebde3a5c" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=c9cb374649" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#combined-control">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -33,11 +33,23 @@
 <h1>Combined Control</h1>
 <p>Pair a reference motion tailored to each starting state with continuous feedback to correct deviations.</p></div>
 </div>
+<nav aria-labelledby="example-index-title" class="method-index">
+<p class="example-index-label" id="example-index-title">On this page</p>
+<div class="method-index-links">
+<ul aria-label="Theory and methods" class="list-inline mb-0">
+<li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
+<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+</ul>
+<ul aria-label="Examples" class="list-inline example-index mb-0">
+<li class="list-inline-item"><a href="#animation">Car right turn</a></li>
+</ul>
+</div>
+</nav>
 <section aria-labelledby="method-theory-title" class="method-theory">
 <h2 id="method-theory-title">A reference for each starting state</h2>
 <p>The feedforward controller supplies a nominal motion for each starting state in the initial set. It uses a tightened input range to leave room for feedback. Continuous feedback then corrects deviations from the selected reference motion as the system moves.</p>
 <p>AROC chooses the feedback gain using the reachable set of the combined controller. The design aims to bring the possible final states close to the target while keeping the total input and the possible states within their limits under the modeled disturbances and measurement errors.</p>
-<h3>Core equations</h3>
+<h3 id="core-equations">Core equations</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">

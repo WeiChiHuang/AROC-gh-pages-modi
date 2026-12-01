@@ -20,7 +20,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5cebde3a5c" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=c9cb374649" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#conformant-synthesis">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -35,11 +35,24 @@
 <p>Fit uncertainty bounds around a given dynamical model using recorded trajectories and inputs. The resulting set-valued model is intended to account for disturbances and measurement errors in a reachability analysis.</p>
 </div>
 </div>
+<nav aria-labelledby="example-index-title" class="method-index">
+<p class="example-index-label" id="example-index-title">On this page</p>
+<div class="method-index-links">
+<ul aria-label="Theory and methods" class="list-inline mb-0">
+<li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
+<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+</ul>
+<ul aria-label="Examples" class="list-inline example-index mb-0">
+<li class="list-inline-item"><a href="#animation">Vehicle platoon</a></li>
+<li class="list-inline-item"><a href="#car-example">Car</a></li>
+</ul>
+</div>
+</nav>
 <section aria-labelledby="method-theory-title" class="method-theory">
 <h2 id="method-theory-title">Reachset conformance from measurements</h2>
 <p>A model is consistent with a recorded experiment when its reachable measurement sets contain the observations at their sampling times under the recorded inputs. AROC estimates sequences of process disturbances and, if enabled, measurement errors that reconcile each trajectory with the model. The fitting objective weights the two contributions, and the estimated values are then bounded by uncertainty sets.</p>
 <p>Intervals describe a range for each uncertainty component. Zonotopes use generator directions to represent variation across components. The fitted sets describe the supplied data, and transferring a verification result to a physical system depends on whether the model and uncertainty bounds cover behavior in the intended operating conditions.</p>
-<h3>Core equations</h3>
+<h3 id="core-equations">Core equations</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
@@ -55,27 +68,29 @@
 </div>
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=40">AROC Manual, Eq. (22)</a> · fitting objective in norm notation</figcaption>
 </figure>
+<p><strong>Symbols.</strong> <var>t<sub>i</sub></var> is a sampling time and <var>K</var> is the index of the last sample. <var>w</var> is the process disturbance, <var>v</var> is the measurement error, and <var>μ</var> controls how the fitting objective weights them. The optimization also enforces the model dynamics with the recorded inputs.</p>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
+<mtable>
+<mtr><mtd>
 <mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo>
 <mo>=</mo><mi>x</mi><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo>
 <mo>+</mo><mi>v</mi><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo>
+</mtd></mtr>
+<mtr><mtd>
+<mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo>
+<mo>∈</mo><mi>ℛ</mi><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo><mo>⊕</mo><mi>𝒱</mi>
+</mtd></mtr>
+</mtable>
 </math>
 </div>
-<figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=40">AROC Manual, Eq. (22)</a> · measurement equation</figcaption>
+<figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=40">AROC Manual, Eq. (22)</a> · measurement equation and its reachset inclusion</figcaption>
 </figure>
-<p><strong>Symbols.</strong> <var>t<sub>i</sub></var> is a sampling time and <var>K</var> is the index of the last sample. <var>w</var> is the process disturbance, <var>v</var> is the measurement error, and <var>μ</var> controls how the fitting objective weights them. The measured state <var>x̂</var> is the model state <var>x</var> plus the measurement error. The optimization also enforces the model dynamics with the recorded inputs.</p>
-<p><strong>In the animation.</strong> The orange curves connect measurements <var>x̂</var> from one trajectory used in the fit. The blue sets show the possible measurements computed with the fitted interval bounds for <var>w</var> and <var>v</var>, projected onto the plotted coordinates.</p>
+<p><strong>Symbols.</strong> The measured state <var>x̂</var> is the model state <var>x</var> plus the measurement error. ℛ(<var>t</var><sub>i</sub>) is the state set reachable at the sampling time under the recorded inputs and fitted disturbances. The Minkowski sum ⊕ adds every admissible measurement error from 𝒱 to that set. <a href="https://tumcps.github.io/CORA/pages/geometric-sets/index.html">Set operations in CORA</a></p>
+<p><strong>In the animation.</strong> The platoon uses linear dynamics, and the car uses nonlinear dynamics. In each example, the orange curve connects measurements <var>x̂</var> from one trajectory used in the fit. The blue sets are the projected sums ℛ(<var>t</var><sub>i</sub>) ⊕ 𝒱 computed with the fitted interval bounds.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=40">AROC Manual §5 and Eq. (22)</a> · <a href="https://doi.org/10.1109/ACC.2012.6314777">Vehicle-model background by Althoff and Dolan (2012)</a></p>
 </section>
-<nav aria-labelledby="example-index-title" class="example-index">
-<p class="example-index-label" id="example-index-title">Examples on this page</p>
-<ul class="list-inline mb-0">
-<li class="list-inline-item"><a href="#animation">Vehicle platoon</a></li>
-<li class="list-inline-item"><a href="#car-example">Car</a></li>
-</ul>
-</nav>
 <section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Vehicle platoon example</h2>
 <p>The horizontal axis is the lead vehicle's position, and the vertical axis is its velocity. The animation shows one trajectory used in the fit and the reachable sets computed with the fitted interval bounds at the recorded times.</p>

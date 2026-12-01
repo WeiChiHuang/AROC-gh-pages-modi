@@ -19,7 +19,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5cebde3a5c" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=c9cb374649" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#maneuver-automaton">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -33,11 +33,24 @@
 <h1>Maneuver Automaton</h1>
 <p>Build a graph of reusable maneuvers using the sets of states each controller can reach.</p></div>
 </div>
+<nav aria-labelledby="example-index-title" class="method-index">
+<p class="example-index-label" id="example-index-title">On this page</p>
+<div class="method-index-links">
+<ul aria-label="Theory and methods" class="list-inline mb-0">
+<li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
+<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+</ul>
+<ul aria-label="Examples" class="list-inline example-index mb-0">
+<li class="list-inline-item"><a href="#animation">Car planning</a></li>
+<li class="list-inline-item"><a href="#truck-example">Truck</a></li>
+</ul>
+</div>
+</nav>
 <section aria-labelledby="method-theory-title" class="method-theory">
 <h2 id="method-theory-title">What makes two maneuvers compatible</h2>
 <p>Each motion primitive describes a short maneuver and pairs its controller with the sets it can reach. To connect two maneuvers, AROC aligns the second primitive with the first one’s nominal endpoint. It creates a transition if the second primitive’s initial set contains the entire final reachable set of the first.</p>
 <p>For vehicle models with translation and rotation symmetry, the same primitive can be placed at different road positions and headings. AROC transforms the set of space occupied by the vehicle along with the primitive, so the planner can check the composed route against obstacles.</p>
-<h3>Core equations</h3>
+<h3 id="core-equations">Core equations</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
@@ -53,13 +66,6 @@
 <p><strong>In the animation.</strong> The displayed car route is a sequence of primitives joined by these transitions. The snapshots show the occupancy of the composed route in the CommonRoad scenario.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=28">AROC Manual §3.1–3.4</a> · <a href="https://archive.air.cit.tum.de/Main/Publications/Hess2014.pdf">Heß, Althoff, and Sattel on verifying maneuver transitions</a></p>
 </section>
-<nav aria-labelledby="example-index-title" class="example-index">
-<p class="example-index-label" id="example-index-title">Examples on this page</p>
-<ul class="list-inline mb-0">
-<li class="list-inline-item"><a href="#animation">Car planning</a></li>
-<li class="list-inline-item"><a href="#truck-example">Truck</a></li>
-</ul>
-</nav>
 <section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Car planning example</h2>
 <p>The car example builds compatible maneuvers with generator space control and selects a sequence in a CommonRoad scenario. The snapshots show how the car’s planned occupancy changes in the presence of a moving obstacle.</p>

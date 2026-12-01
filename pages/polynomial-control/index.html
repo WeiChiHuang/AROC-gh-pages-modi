@@ -19,7 +19,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5cebde3a5c" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=c9cb374649" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#polynomial-control">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -33,11 +33,23 @@
 <h1>Polynomial Control</h1>
 <p>Use a polynomial of the measured state to choose the inputs for a motion primitive.</p></div>
 </div>
+<nav aria-labelledby="example-index-title" class="method-index">
+<p class="example-index-label" id="example-index-title">On this page</p>
+<div class="method-index-links">
+<ul aria-label="Theory and methods" class="list-inline mb-0">
+<li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
+<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+</ul>
+<ul aria-label="Examples" class="list-inline example-index mb-0">
+<li class="list-inline-item"><a href="#animation">Car right turn</a></li>
+</ul>
+</div>
+</nav>
 <section aria-labelledby="method-theory-title" class="method-theory">
 <h2 id="method-theory-title">How control coefficients shape the reachable set</h2>
 <p>At each sampling instant, the controller evaluates a polynomial of the measured state to choose a sequence of inputs. Each input is held constant over a short interval. Higher polynomial degrees allow a more flexible response to the sampled state.</p>
 <p>AROC uses polynomial zonotopes to keep track of how the possible outcomes depend on the control coefficients. It chooses coefficients that keep the resulting inputs within their limits and narrow the reachable set around the reference. It then computes the reachable set with the chosen controller and checks the state limits using the specified disturbance and measurement error bounds.</p>
-<h3>Core equations</h3>
+<h3 id="core-equations">Core equations</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">

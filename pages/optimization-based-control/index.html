@@ -19,7 +19,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5cebde3a5c" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=c9cb374649" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#optimization-based-control">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -34,11 +34,24 @@
 <p>Design a tracking controller that brings a set of possible initial states close to a given target.</p>
 </div>
 </div>
+<nav aria-labelledby="example-index-title" class="method-index">
+<p class="example-index-label" id="example-index-title">On this page</p>
+<div class="method-index-links">
+<ul aria-label="Theory and methods" class="list-inline mb-0">
+<li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
+<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+</ul>
+<ul aria-label="Examples" class="list-inline example-index mb-0">
+<li class="list-inline-item"><a href="#animation">Car turning maneuver</a></li>
+<li class="list-inline-item"><a href="#cart-example">Cart</a></li>
+</ul>
+</div>
+</nav>
 <section aria-labelledby="method-theory-title" class="method-theory">
 <h2 id="method-theory-title">Tracking under uncertainty</h2>
 <p>A nominal trajectory and its input provide the reference motion. A time-varying gain adjusts the input according to the difference between the measured and reference states. AROC tunes the weights of linear quadratic regulators to bring the final reachable set closer to the target.</p>
 <p>Reachability analysis bounds the trajectories from the specified initial set under the given disturbance bounds. The state and input checks also account for the modeled measurement errors. The search repeats this analysis as the tracking gains change, which can make offline synthesis more demanding for nonlinear models.</p>
-<h3>Core equations</h3>
+<h3 id="core-equations">Core equations</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
@@ -63,13 +76,6 @@
 <p><strong>In the animation.</strong> The orange paths show the car's response to the tracking correction over the right turn. The final blue outline projects the full-state set scored by the objective onto the two position coordinates.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=13">AROC Manual §2.1.1</a> · <a href="https://archive.air.cit.tum.de/Main/Publications/Schuermann2017b.pdf">Schürmann and Althoff, ACC 2017</a></p>
 </section>
-<nav aria-labelledby="example-index-title" class="example-index">
-<p class="example-index-label" id="example-index-title">Examples on this page</p>
-<ul class="list-inline mb-0">
-<li class="list-inline-item"><a href="#animation">Car turning maneuver</a></li>
-<li class="list-inline-item"><a href="#cart-example">Cart</a></li>
-</ul>
-</nav>
 <section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Car turning maneuver</h2>
 <p>The orange trajectories track the right turn from different initial states. The blue outlines bound the possible car positions at the displayed times under the tracking controller and modeled uncertainty.</p>

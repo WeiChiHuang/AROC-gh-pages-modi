@@ -23,7 +23,7 @@
 <!-- MathJax -->
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
 </script>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5cebde3a5c" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=c9cb374649" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#model-predictive-control">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -39,11 +39,24 @@
 <p><a href="../lin-sys-mpc/index.html">Model predictive control for linear systems</a></p>
 </div>
 </div>
+<nav aria-labelledby="example-index-title" class="method-index">
+<p class="example-index-label" id="example-index-title">On this page</p>
+<div class="method-index-links">
+<ul aria-label="Theory and methods" class="list-inline mb-0">
+<li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
+<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+</ul>
+<ul aria-label="Examples" class="list-inline example-index mb-0">
+<li class="list-inline-item"><a href="#animation">Nonlinear system</a></li>
+<li class="list-inline-item"><a href="#stirredtankreactor">Stirred tank reactor</a></li>
+</ul>
+</div>
+</nav>
 <section aria-labelledby="method-theory-title" class="method-theory">
 <h2 id="method-theory-title">Online verification of a tracking controller</h2>
 <p>Starting from a measured state, AROC predicts where the system can be at the end of the computation period under the active controller. It plans a piecewise constant reference input with tightened state and input constraints. Linear quadratic regulation along the reference trajectory supplies the tracking feedback.</p>
 <p>AROC propagates reachable sets from the predicted states to check the candidate against the original constraints and verify arrival in the terminal region. A contraction condition ensures progress toward that region. AROC continues with the active plan if a candidate fails these checks or, in real-time mode, misses the computation deadline.</p>
-<h3>Core equations</h3>
+<h3 id="core-equations">Core equations</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
@@ -69,15 +82,9 @@
 <p><strong>In the animation.</strong> The orange curves are simulations under the applied tracking law, and the blue sets are saved reachable sets along those runs. The reactor view uses concentration and temperature offsets as its two coordinates. The green set marks the benchmark’s terminal region.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=24">AROC Manual §2.2.1</a> · <a href="https://doi.org/10.1109/CDC.2018.8619781">Schürmann, Kochdumper, and Althoff (2018)</a></p>
 </section>
-<nav aria-labelledby="example-index-title" class="example-index">
-<p class="example-index-label" id="example-index-title">Examples on this page</p>
-<ul class="list-inline mb-0">
-<li class="list-inline-item"><a href="#animation">Nonlinear system</a></li>
-<li class="list-inline-item"><a href="#stirredtankreactor">Stirred tank reactor</a></li>
-</ul>
-</nav>
 <section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Nonlinear system example</h2>
+<p>The benchmark has two states and one input. A cubic term <math><mo>−</mo><mn>0.25</mn><msubsup><mi>x</mi><mn>2</mn><mn>3</mn></msubsup></math> appears in the second differential equation, which also includes a bounded additive disturbance. The MATLAB benchmark converts the rates from minutes to seconds for simulation. <a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=44">AROC Manual §6.5</a></p>
 <p>The blue sets bound the states that the two-state nonlinear system can reach. The orange curve shows one simulated trajectory approaching the green terminal region.</p>
 <div class="example-content"><div class="example-visual"><h3 class="example-visual-heading">Animation</h3><div class="result-animation example-player" data-autoplay="true" data-source="../../data/animations/example_reachsetMPC_artificialSystem1.json?v=13b07a6c2a33"><img alt="Nonlinear system example" loading="lazy" src="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/figure-01.png?v=48d5af141e5d"/></div></div><div class="example-code"><div class="example-code-header"><div class="example-code-toolbar"><h3>MATLAB code</h3><div class="example-code-actions"><button class="btn btn-sm btn-outline-secondary copy-matlab-code" hidden="" type="button">Copy code</button><button aria-controls="matlab-code-animation" aria-expanded="false" class="btn btn-sm btn-outline-secondary expand-matlab-code" hidden="" type="button">Expand code</button><p class="example-source"><a download="example_reachsetMPC_artificialSystem1.m" href="../../data/results/full-suite/example_reachsetMPC_artificialSystem1/source.m?v=aa25447767be">Download .m</a></p></div></div><span class="copy-status" role="status"></span></div><pre aria-label="MATLAB source code" id="matlab-code-animation" tabindex="0"><code><span class="matlab-line" data-line="1"><span class="matlab-comment">% This script demonstrates the Reachset Model Predictive Control algorithm</span></span>
 <span class="matlab-line" data-line="2"><span class="matlab-comment">% for the artificial system benchmark</span></span>

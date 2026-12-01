@@ -20,7 +20,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5cebde3a5c" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=c9cb374649" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#safe-terminal-regions">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -35,12 +35,34 @@
 <p>A safe terminal region is a set of states that a terminal controller can drive back into the region in finite time while respecting state and input limits under the modeled uncertainty. AROC’s MPC methods use these regions as targets for finite-horizon predictions.</p>
 </div>
 </div>
+<nav aria-labelledby="example-index-title" class="method-index">
+<p class="example-index-label" id="example-index-title">On this page</p>
+<div class="method-index-links">
+<ul aria-label="Theory and methods" class="list-inline mb-0">
+<li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
+<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+</ul>
+<ul aria-label="Examples" class="list-inline example-index mb-0">
+<li class="list-inline-item"><a href="#animation">Double integrator</a></li>
+<li class="list-inline-item"><a href="#cart-comparison">Cart comparison</a></li>
+<li class="list-inline-item"><a href="#discrete-time-cart">Discrete-time cart</a></li>
+<li class="list-inline-item"><a href="#robot-arm">Robot arm</a></li>
+<li class="list-inline-item"><a href="#cart-pole">Cart-pole</a></li>
+<li class="list-inline-item"><a href="#subpaving">Subpaving</a></li>
+</ul>
+</div>
+</nav>
 <section aria-labelledby="method-theory-title" class="method-theory">
 <h2 id="method-theory-title">Computing a region and its terminal controller</h2>
-<p><strong>Subpaving.</strong> Starting with a known safe neighborhood of an equilibrium, AROC subdivides a search domain into boxes. A box is accepted when reachability analysis shows that its states can reach the known safe set under the chosen feedback while respecting the constraints.</p>
-<p><strong>Linear systems.</strong> The fixed method assumes exact state measurements. It computes an invariant target set and then optimizes a larger zonotopic region whose states can reach that target. The implicit method optimizes the region and its correction inputs together, supports zonotopes and ellipsoids, and can account for measurement errors.</p>
-<p><strong>Nonlinear systems.</strong> The optimization-based methods jointly search for a zonotope around an equilibrium and a feedback law that returns the reachable set to the zonotope at the next sampling instant. One method bounds the nonlinear dynamics by linearization and the other through a higher-order polynomial approximation. The linearization method also supports discrete-time systems.</p>
-<h3>Core equations</h3>
+<nav aria-label="Terminal-region methods" class="method-variant-nav">
+<ul class="list-inline mb-0">
+<li class="list-inline-item"><a href="#subpaving-theory">Subpaving</a></li>
+<li class="list-inline-item"><a href="#fixed-terminal-theory">Fixed linear</a></li>
+<li class="list-inline-item"><a href="#implicit-terminal-theory">Implicit linear</a></li>
+<li class="list-inline-item"><a href="#nonlinear-terminal-theory">Linearization and polynomialization</a></li>
+</ul>
+</nav>
+<h3 id="core-equations">Finite-time return condition</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
@@ -57,6 +79,28 @@
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=33">AROC Manual, Eq. (14), simplified notation</a></figcaption>
 </figure>
 <p><strong>Symbols.</strong> For each initial state in the terminal region <math><mi>𝒯</mi></math>, there is a positive return time <math><msub><mi>t</mi><mi>f</mi></msub></math> that works for all admissible disturbances and measurement errors. The state trajectory <math><mi>ξ</mi></math> under the terminal controller <math><msub><mi>u</mi><mi>c</mi></msub></math> stays in the allowed state set <math><mi>𝒳</mi></math> until that return. The input stays in the allowed input set <math><mi>𝒰</mi></math> for every measured state <math><mover accent="true"><mi>x</mi><mo>^</mo></mover></math> consistent with the reachable states and admissible errors.</p>
+<h3 id="subpaving-theory">Subpaving</h3>
+<p>Starting with a known safe neighborhood of an equilibrium, AROC subdivides a search domain into boxes. It accepts a box if all trajectories from it can reach the known safe set while satisfying the state and input limits throughout.</p>
+<figure class="method-equation">
+<div class="equation-display">
+<math display="block">
+<msub><mi>u</mi><mi>c</mi></msub><mo>(</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo><mo>,</mo><mi>t</mi><mo>)</mo>
+<mo>=</mo><msub><mi>u</mi><mi>eq</mi></msub><mo>+</mo><mi>K</mi><mo>(</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo><mo>−</mo><msub><mi>x</mi><mi>eq</mi></msub><mo>)</mo>
+</math>
+</div>
+<figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=33">AROC Manual, Eq. (15)</a></figcaption>
+</figure>
+<figure class="method-equation">
+<div class="equation-display">
+<math display="block">
+<msub><mi>ℛ</mi><msub><mi>u</mi><mi>c</mi></msub></msub><mo>(</mo><msub><mi>t</mi><mi>B</mi></msub><mo>∣</mo><mi>B</mi><mo>)</mo><mo>⊆</mo><msub><mi>𝒯</mi><mi>init</mi></msub>
+</math>
+</div>
+<figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=34">AROC Manual §4.1</a> · endpoint test in set notation</figcaption>
+</figure>
+<p><strong>Symbols.</strong> The controller uses the equilibrium state and input <math><msub><mi>x</mi><mi>eq</mi></msub><mo>,</mo><msub><mi>u</mi><mi>eq</mi></msub></math> and feedback gain <math><mi>K</mi></math>. The endpoint test compares the reachable set from box <math><mi>B</mi></math> at time <math><msub><mi>t</mi><mi>B</mi></msub></math> with the known safe set <math><msub><mi>𝒯</mi><mi>init</mi></msub></math>. The green region in the <a href="#subpaving">subpaving example</a> is the inner polytope computed from the accepted boxes.</p>
+<h3 id="fixed-terminal-theory">Linear systems with a fixed target</h3>
+<p>The fixed method assumes exact state measurements. It computes an invariant target set and then optimizes a larger zonotopic region whose states can reach that target.</p>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
@@ -68,20 +112,61 @@
 <figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=35">AROC Manual §4.2.1</a> · fixed terminal region in set notation</figcaption>
 </figure>
 <p><strong>Symbols.</strong> For the fixed method, ℛ<sub><var>u</var><sub>c</sub></sub>(<var>t</var><sub>f</sub> ∣ 𝒯) is the set of possible endpoints under the controller from the larger region 𝒯. At the end of the chosen number of sampling steps, every endpoint is required to lie in the invariant target 𝒯<sub>fin</sub>.</p>
-<p><strong>In the animation.</strong> The double-integrator example shows ten simulated trajectories from the green terminal region ending inside its blue invariant target. The cart-pole animation shows a two-coordinate projection of the computed region through a zonotopic outer approximation.</p>
+<p><strong>In the animation.</strong> The <a href="#animation">double-integrator example</a> shows ten simulated trajectories from the green terminal region ending inside the blue invariant target.</p>
+<h3 id="implicit-terminal-theory">Linear systems with an implicit region</h3>
+<p>The implicit method optimizes a zonotope or ellipsoid together with the correction inputs. It checks the return condition for the region being optimized and can account for measurement errors.</p>
+<figure class="method-equation">
+<div class="equation-display">
+<math display="block">
+<mtable columnalign="left">
+<mtr><mtd>
+<msub><mi>u</mi><mi>c</mi></msub><mo>(</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo><mo>,</mo><mi>t</mi><mo>)</mo>
+<mo>=</mo><mi>K</mi><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo>
+<mo>+</mo><msub><mi>c</mi><mrow><mi>u</mi><mo>,</mo><mi>i</mi></mrow></msub>
+<mo>+</mo><msub><mi>G</mi><mrow><mi>u</mi><mo>,</mo><mi>X</mi><mo>,</mo><mi>i</mi></mrow></msub><mi>β</mi>
+<mo>+</mo><msub><mi>G</mi><mrow><mi>u</mi><mo>,</mo><mi>V</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>β</mi><mi>V</mi></msub>
+</mtd></mtr>
+<mtr><mtd><mi>t</mi><mo>∈</mo><mo>(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>,</mo><msub><mi>t</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>]</mo></mtd></mtr>
+</mtable>
+</math>
+</div>
+<figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=36">AROC Manual, Eq. (19)</a></figcaption>
+</figure>
+<p><strong>Symbols.</strong> <math><mi>K</mi></math> is the stabilizing feedback gain and <math><msub><mi>c</mi><mrow><mi>u</mi><mo>,</mo><mi>i</mi></mrow></msub></math> is the correction offset for sample <math><mi>i</mi></math>. The coefficients <math><mi>β</mi></math> and <math><msub><mi>β</mi><mi>V</mi></msub></math> describe the initial measured state in terms of the region and measurement-error sets. The corresponding <math><mi>G</mi></math> matrices map them to input corrections. The <a href="#animation">double-integrator MATLAB example</a> computes both implicit shapes alongside the fixed region used in the animation.</p>
+<h3 id="nonlinear-terminal-theory">Nonlinear systems by linearization or polynomialization</h3>
+<p>Both methods seek a larger zonotopic region around an equilibrium and a controller that returns all reachable states to the region at the next sample. The linearization method bounds the nonlinear remainder and solves a sequence of convex approximations. The polynomialization method uses higher-order dynamics approximations and solves a sequence of polynomial programs.</p>
+<figure class="method-equation">
+<div class="equation-display">
+<math display="block">
+<mtable columnalign="right left">
+<mtr><mtd><munder><mo>max</mo><mrow><mi>𝒯</mi><mo>,</mo><msub><mi>u</mi><mi>c</mi></msub></mrow></munder></mtd><mtd><mi>Volume</mi><mo>(</mo><mi>𝒯</mi><mo>)</mo></mtd></mtr>
+<mtr><mtd><mtext>subject to</mtext></mtd><mtd>
+<mover accent="true"><mi>ℛ</mi><mo>^</mo></mover><mo>(</mo><mi>Δ</mi><mi>t</mi><mo>,</mo><mi>𝒯</mi><mo>,</mo><msub><mi>u</mi><mi>c</mi></msub><mo>)</mo><mo>⊆</mo><mi>𝒯</mi>
+</mtd></mtr>
+<mtr><mtd></mtd><mtd>
+<mover accent="true"><mi>ℛ</mi><mo>^</mo></mover><mo>(</mo><mo>[</mo><mn>0</mn><mo>,</mo><mi>Δ</mi><mi>t</mi><mo>]</mo><mo>,</mo><mi>𝒯</mi><mo>,</mo><msub><mi>u</mi><mi>c</mi></msub><mo>)</mo><mo>⊆</mo><mi>𝒳</mi>
+</mtd></mtr>
+<mtr><mtd></mtd><mtd><mo>∀</mo><mi>x</mi><mo>∈</mo><mi>𝒯</mi><mo>,</mo><mspace width="0.5em"></mspace><msub><mi>u</mi><mi>c</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>∈</mo><mi>𝒰</mi></mtd></mtr>
+</mtable>
+</math>
+</div>
+<figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=38">AROC Manual, Eqs. (20a–d)</a></figcaption>
+</figure>
+<p><strong>Symbols.</strong> <math><mi>Δ</mi><mi>t</mi></math> is one sampling interval and <math><mover accent="true"><mi>ℛ</mi><mo>^</mo></mover></math> is an outer bound on the reachable set under the candidate controller. The first inclusion checks return at the next sample. The other conditions bound the states between samples and the control applied from any state in the region.</p>
+<figure class="method-equation">
+<div class="equation-display">
+<math display="block">
+<msub><mi>u</mi><mi>c</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo>
+<msub><mi>u</mi><mi>eq</mi></msub><mo>+</mo><msub><mi>c</mi><mi>u</mi></msub>
+<mo>+</mo><msub><mi>G</mi><mi>u</mi></msub><mi>α</mi><mo>(</mo><mi>x</mi><mo>)</mo>
+</math>
+</div>
+<figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=38">AROC Manual, Eq. (21)</a> · feedback law shared by both methods</figcaption>
+</figure>
+<p><strong>Symbols.</strong> <var>u<sub>eq</sub></var> is the equilibrium input and <var>α</var>(<var>x</var>) gives the generator coordinates of state <var>x</var> in 𝒯. The offset <var>c<sub>u</sub></var> and matrix <var>G<sub>u</sub></var> are optimized along with the size of the zonotope. The two approaches use this same feedback structure and differ in how they bound the nonlinear dynamics.</p>
+<p><strong>In the animation.</strong> The <a href="#cart-comparison">cart comparison</a> shows the two regions for the same sampled-data model. The linearization method also supports the <a href="#discrete-time-cart">discrete-time cart</a>. The <a href="#cart-pole">cart-pole view</a> shows a zonotopic outer approximation of a two-coordinate projection.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=33">AROC Manual §4</a> · <a href="https://doi.org/10.23919/ACC.2017.7963126">Subpaving (El-Guindy et al., 2017)</a> · <a href="https://doi.org/10.1109/LCSYS.2020.3002476">Fixed linear sets (Gruber and Althoff, 2021)</a> · <a href="https://doi.org/10.1109/TAC.2025.3583624">Implicit linear sets (Kulmburg et al., 2025)</a> · <a href="https://doi.org/10.1109/TAC.2023.3275305">Linearization (Schäfer et al., 2024)</a> · <a href="https://doi.org/10.23919/ACC60939.2024.10644939">Polynomialization (Schäfer and Althoff, 2024)</a></p>
 </section>
-<nav aria-labelledby="example-index-title" class="example-index">
-<p class="example-index-label" id="example-index-title">Examples on this page</p>
-<ul class="list-inline mb-0">
-<li class="list-inline-item"><a href="#animation">Double integrator</a></li>
-<li class="list-inline-item"><a href="#cart-comparison">Cart comparison</a></li>
-<li class="list-inline-item"><a href="#discrete-time-cart">Discrete-time cart</a></li>
-<li class="list-inline-item"><a href="#robot-arm">Robot arm</a></li>
-<li class="list-inline-item"><a href="#cart-pole">Cart-pole</a></li>
-<li class="list-inline-item"><a href="#subpaving">Subpaving</a></li>
-</ul>
-</nav>
 <section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Double-integrator example</h2>
 <p>The green outline is the fixed zonotopic terminal region and the blue outline is its invariant target. Hollow circles mark where the ten simulated trajectories start. At 1 s, all ten end in the blue set.</p>

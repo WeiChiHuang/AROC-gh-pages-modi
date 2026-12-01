@@ -75,11 +75,12 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
 .feature-row .animation-caption,.featured-example .animation-caption { display:none; }
 .featured-example .animation-controls { margin-top:0; }
 .featured-example-link { margin:auto 0 0; padding-top:10px; }
-.example-resources,.example-index .list-inline { display:flex; flex-wrap:wrap; gap:8px 20px; }
+.example-resources,.method-index-links,.method-index .list-inline,.method-variant-nav .list-inline { display:flex; flex-wrap:wrap; gap:8px 20px; }
 .example-resources { margin:26px 0 0; }
-.example-resources .list-inline-item,.example-index .list-inline-item { margin-right:0; }
-.example-index { margin:22px 0; padding:12px 0; border-block:1px solid #dee2e6; }
+.example-resources .list-inline-item,.method-index .list-inline-item,.method-variant-nav .list-inline-item { margin-right:0; }
+.method-index { margin:22px 0; padding:12px 0; border-block:1px solid #dee2e6; }
 .example-index-label { margin:0 0 8px; color:#343a40; font-weight:600; }
+.method-index a:is([href="#method-theory-title"],[href="#core-equations"]) { font-weight:600; }
 .method-trail { margin-bottom:18px; font-size:.875rem; }
 .method-trail .breadcrumb { margin:0; row-gap:4px; }
 .method-intro { max-width:58rem; }
@@ -89,6 +90,7 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
  padding-block-start:18px;
  border-top:1px solid #dee2e6;
 }
+.method-index + .method-theory { border-top:0; padding-block-start:0; }
 .method-theory h2 { margin-bottom:12px; }
 .method-theory h3 { margin:20px 0 10px; }
 .method-theory p { margin-bottom:.75rem; }
@@ -307,7 +309,7 @@ mjx-container.MathJax { display:inline-block!important; max-width:100%; overflow
  .animation-controls button,.animation-controls select { min-height:42px; }
  .copy-matlab-code,.expand-matlab-code,.example-source a { min-height:42px; }
  .example-source a { display:inline-flex; align-items:center; }
- .example-index .list-inline a { display:inline-flex; min-height:40px; align-items:center; }
+ .method-index .list-inline a { display:inline-flex; min-height:40px; align-items:center; }
  .animation-loop { min-height:42px; }
  .animation-controls input[type=range] { min-height:32px; margin:0; }
  .animation-legend { font-size:.75rem; }

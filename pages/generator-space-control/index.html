@@ -19,7 +19,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
 <!-- Timeline -->
 <link href="../../styles/timeline.css" rel="stylesheet"/>
-<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=5cebde3a5c" rel="stylesheet"/></head>
+<link href="../../styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="../../styles/cora-theme.css?v=c9cb374649" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#generator-space-control">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="../../index.html"><img alt="AROC" decoding="async" height="61" loading="lazy" src="../../data/images/ArocLogo-icon.png" width="63"/></a>
@@ -34,32 +34,49 @@
 <p>Use the generator directions of a reachable set bound to construct a controller for a motion primitive.</p>
 </div>
 </div>
+<nav aria-labelledby="example-index-title" class="method-index">
+<p class="example-index-label" id="example-index-title">On this page</p>
+<div class="method-index-links">
+<ul aria-label="Theory and methods" class="list-inline mb-0">
+<li class="list-inline-item"><a href="#method-theory-title">Theory</a></li>
+<li class="list-inline-item"><a href="#core-equations">Core equations</a></li>
+</ul>
+<ul aria-label="Examples" class="list-inline example-index mb-0">
+<li class="list-inline-item"><a href="#animation">Car maneuver</a></li>
+<li class="list-inline-item"><a href="#ship-example">Ship</a></li>
+</ul>
+</div>
+</nav>
 <section aria-labelledby="method-theory-title" class="method-theory">
 <h2 id="method-theory-title">Feedback in generator coordinates</h2>
 <p>For each control step, AROC uses a parallelotope to bound the possible measured states. The measured state is described by its coordinates along the generators relative to the center. These coordinates determine how the input contributions for the individual generators are combined over the next step.</p>
 <p>AROC optimizes the input contributions for the center and each generator together under the input constraints. An <i>n</i>-dimensional parallelotope has <i>n</i> generator directions and 2<sup><i>n</i></sup> vertices, so the number of directions in the design grows linearly with dimension. Reachability analysis then bounds the nonlinear motion under that law and the specified uncertainty.</p>
-<h3>Core equations</h3>
+<h3 id="core-equations">Core equations</h3>
 <figure class="method-equation">
 <div class="equation-display">
 <math display="block">
-<msub><mi>u</mi><mi>k</mi></msub><mo>=</mo><msub><mi>c</mi><mi>u</mi></msub><mo>+</mo><msub><mi>G</mi><mi>u</mi></msub><mo>(</mo>
-<msub><mi>α</mi><mrow><mi>c</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>+</mo>
-<msub><mi>α</mi><mrow><mi>g</mi><mo>,</mo><mi>k</mi></mrow></msub><msub><mi>β</mi><mi>ℓ</mi></msub><mo>)</mo>
+<msub><mi>G</mi><mi>ℓ</mi></msub><msub><mi>β</mi><mi>ℓ</mi></msub>
+<mo>=</mo><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mi>ℓ</mi></msub>
+<mo>−</mo><msub><mi>c</mi><mi>ℓ</mi></msub>
+</math>
+</div>
+<figcaption><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=17">AROC Manual §2.1.3</a> · generator coordinates in matrix notation</figcaption>
+</figure>
+<p><strong>Symbols.</strong> At control step <var>ℓ</var>, <var>c<sub>ℓ</sub></var> and <var>G<sub>ℓ</sub></var> are the center and generator matrix of the state parallelotope. Solving this equation gives the coordinates <var>β<sub>ℓ</sub></var> of the measured state <var>x̂<sub>ℓ</sub></var> relative to that center.</p>
+<figure class="method-equation">
+<div class="equation-display">
+<math display="block">
+<msub><mi>u</mi><mrow><mi>ℓ</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><msub><mi>c</mi><mi>u</mi></msub><mo>+</mo><msub><mi>G</mi><mi>u</mi></msub><mo>(</mo>
+<msub><mi>α</mi><mrow><mi>c</mi><mo>,</mo><mi>ℓ</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>+</mo>
+<msub><mi>α</mi><mrow><mi>g</mi><mo>,</mo><mi>ℓ</mi><mo>,</mo><mi>k</mi></mrow></msub><msub><mi>β</mi><mi>ℓ</mi></msub><mo>)</mo>
 </math>
 </div>
 <figcaption><a href="https://archive.air.cit.tum.de/Main/Publications/Schuermann2017c.pdf#page=5">Schürmann and Althoff, Eq. (15) in compact form</a></figcaption>
 </figure>
-<p><strong>Symbols.</strong> The input <var>u<sub>k</sub></var> is applied at substep <var>k</var> of control step <var>ℓ</var>. The center and generator matrix of the admissible input set are <var>c<sub>u</sub></var> and <var>G<sub>u</sub></var>. The vector <var>α<sub>c,k</sub></var> and matrix <var>α<sub>g,k</sub></var> capture the contributions of the center and generators. The vector <var>β<sub>ℓ</sub></var> gives the measured state's coordinates relative to the center of the state parallelotope along its generator directions.</p>
+<p><strong>Symbols.</strong> The input <var>u<sub>ℓ,k</sub></var> is held during substep <var>k</var> of control step <var>ℓ</var>. The center and generator matrix of the admissible input set are <var>c<sub>u</sub></var> and <var>G<sub>u</sub></var>. The vector <var>α<sub>c,ℓ,k</sub></var> and matrix <var>α<sub>g,ℓ,k</sub></var> encode the input contributions for the center and generator directions at that substep.</p>
 <p><strong>In the animation.</strong> A new measurement supplies <var>β<sub>ℓ</sub></var> at each of the five control steps. The blue outlines show the initial positions and the reachable positions at 0.2-second intervals as those inputs take effect.</p>
 <p class="method-sources"><a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=16">AROC Manual §2.1.3</a> · <a href="https://archive.air.cit.tum.de/Main/Publications/Schuermann2017c.pdf">Schürmann and Althoff, IFAC 2017</a></p>
 </section>
-<nav aria-labelledby="example-index-title" class="example-index">
-<p class="example-index-label" id="example-index-title">Examples on this page</p>
-<ul class="list-inline mb-0">
-<li class="list-inline-item"><a href="#animation">Car maneuver</a></li>
-<li class="list-inline-item"><a href="#ship-example">Ship</a></li>
-</ul>
-</nav>
 <section aria-labelledby="example-title" class="method-example" id="animation">
 <h2 id="example-title">Car control in generator space</h2>
 <p>The generator-space controller updates its input profile over five steps of the right turn. The animation shows the resulting reachable positions and sampled car trajectories.</p>
