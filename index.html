@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Reachset Optimal Control | AROC</title><meta content="AROC team, Technische Universität München" name="author"/><meta content="AROC is a MATLAB toolbox for Reachset Optimal Control using reachability analysis." name="description"/><link href="data/images/ArocLogo-icon.png" rel="icon"/><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/><link href="styles/css.css" rel="stylesheet"/><link href="styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@4.5.10/index.min.css" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/><link href="styles/cora-theme.css?v=6f17c2203c" rel="stylesheet"/></head><body><a class="skip-link" href="#main-content">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Reachset Optimal Control | AROC</title><meta content="AROC team, Technische Universität München" name="author"/><meta content="AROC is a MATLAB toolbox for Reachset Optimal Control using reachability analysis." name="description"/><link href="data/images/ArocLogo-icon.png" rel="icon"/><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/><link href="styles/css.css" rel="stylesheet"/><link href="styles/refresh.css?v=8177facb20" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@4.5.10/index.min.css" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/><link href="styles/cora-theme.css?v=5a68c1d669" rel="stylesheet"/></head><body><a class="skip-link" href="#main-content">Skip to main content</a><nav aria-label="Main navigation" class="navbar bg-dark navbar-expand-lg fixed-top" data-bs-theme="dark"><div class="container-fluid">
 <a aria-label="AROC home" class="navbar-brand" href="index.html"><img alt="AROC" height="61" src="data/images/ArocLogo-icon.png" width="63"/></a>
 <button aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarToggler" data-bs-toggle="collapse" type="button"><span class="navbar-toggler-icon"></span></button>
 <div class="collapse navbar-collapse" id="navbarToggler"><ul class="navbar-nav me-auto"><li class="nav-item dropdown"><a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Features</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="#features">Features overview</a></li><li><hr class="dropdown-divider"/></li><li><a class="dropdown-item" href="pages/motion-primitive-based-control/index.html">Motion Primitive Based Control</a></li><li><a class="dropdown-item" href="pages/model-predictive-control/index.html">Model Predictive Control</a></li><li><a class="dropdown-item" href="pages/motion-planning/index.html">Motion Planning</a></li><li><a class="dropdown-item" href="pages/safe-terminal-regions/index.html">Safe Terminal Regions</a></li><li><a class="dropdown-item" href="pages/conformant-synthesis/index.html">Conformant Synthesis</a></li></ul></li>
@@ -49,27 +49,27 @@ checkAROCdependencies</code></pre>
 <p>Each featured animation links to its method page and the MATLAB script used for the example.</p>
 <div class="featured-examples" id="animations">
 <article class="featured-example">
-<header class="preview-heading"><h3>Car turning maneuver</h3><div class="preview-playback"></div></header>
-<p>Simulated car trajectories and reachable sets for an optimization-based right turn.</p>
 <div class="result-animation animation-compact" data-autoplay="true" data-preview="true" data-source="data/animations/example_optBasedContr_car.json?v=4bf01cc03a3b">
 <a aria-label="Open the car turning maneuver example and MATLAB code" class="feature-animation-link" href="pages/optimization-based-control/index.html#animation"><img alt="Car right-turn trajectories and reachable sets" loading="lazy" src="data/results/full-suite/example_optBasedContr_car/figure-01.png?v=463fa448040f"/></a>
 </div>
+<header class="preview-heading"><h3>Car turning maneuver</h3><div class="preview-playback"></div></header>
+<p class="featured-example-description">Simulated car trajectories and reachable sets for an optimization-based right turn.</p>
 <p class="featured-example-link"><a aria-label="View the car turning maneuver example and MATLAB script" href="pages/optimization-based-control/index.html#animation">View example and MATLAB script</a></p>
 </article>
 <article class="featured-example">
-<header class="preview-heading"><h3>Stirred tank reactor</h3><div class="preview-playback"></div></header>
-<p>Track concentration and temperature relative to equilibrium under nonlinear reachset MPC.</p>
 <div class="result-animation animation-compact" data-autoplay="true" data-preview="true" data-source="data/animations/example_reachsetMPC_stirredTankReactor1.json?v=f5576d6f2c02">
 <a aria-label="Open the stirred tank reactor example and MATLAB code" class="feature-animation-link" href="pages/model-predictive-control/index.html#stirredtankreactor"><img alt="Stirred tank reactor trajectory in concentration and temperature coordinates" loading="lazy" src="data/results/full-suite/example_reachsetMPC_stirredTankReactor1/figure-01.png?v=a16d10e72aba"/></a>
 </div>
+<header class="preview-heading"><h3>Stirred tank reactor</h3><div class="preview-playback"></div></header>
+<p class="featured-example-description">Track concentration and temperature relative to equilibrium under nonlinear reachset MPC.</p>
 <p class="featured-example-link"><a aria-label="View the stirred tank reactor example and MATLAB script" href="pages/model-predictive-control/index.html#stirredtankreactor">View example and MATLAB script</a></p>
 </article>
 <article class="featured-example">
-<header class="preview-heading"><h3>Vehicle platoon</h3><div class="preview-playback"></div></header>
-<p>Compare the first trajectory used to fit the interval model with its reachable sets.</p>
 <div class="result-animation animation-compact" data-autoplay="true" data-preview="true" data-source="data/animations/example_conformantSynthesis_platoon.json?v=e18ed45bd362">
 <a aria-label="Open the vehicle platoon example and MATLAB code" class="feature-animation-link" href="pages/conformant-synthesis/index.html#animation"><img alt="Lead-vehicle measurement trajectory and fitted-model reachable sets" loading="lazy" src="data/results/full-suite/example_conformantSynthesis_platoon/figure-01.png?v=8a24b745dd5f"/></a>
 </div>
+<header class="preview-heading"><h3>Vehicle platoon</h3><div class="preview-playback"></div></header>
+<p class="featured-example-description">Compare the first trajectory used to fit the interval model with its reachable sets.</p>
 <p class="featured-example-link"><a aria-label="View the vehicle platoon example and MATLAB script" href="pages/conformant-synthesis/index.html#animation">View example and MATLAB script</a></p>
 </article>
 </div><ul class="example-resources list-inline">

@@ -141,15 +141,27 @@ main>.home-section { border-top:1px solid #dee2e6; padding:36px 0; margin:0; }
  .hero-abstract p+p { margin-top:.875rem; }
  .site-features .feature-row { grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); }
  .site-features .feature-row h3 { font-size:1.425rem; }
- .preview-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; min-block-size:36px; }
- .preview-playback { flex:none; }
+ .preview-heading {
+  --preview-button-width:3.75rem;
+  display:grid;
+  grid-template-columns:var(--preview-button-width) minmax(0,1fr) var(--preview-button-width);
+  align-items:center;
+  column-gap:8px;
+  min-block-size:36px;
+  margin-block-start:8px;
+  text-align:center;
+ }
+ .preview-heading > :first-child { grid-column:2; grid-row:1; text-wrap:balance; }
+ .preview-playback { grid-column:3; grid-row:1; justify-self:end; }
  .preview-playback .animation-controls { margin:0; }
- .site-features .feature-row figcaption { text-align:left; margin-top:8px; }
+ .preview-playback button { min-inline-size:var(--preview-button-width); }
+ .site-features .feature-row figcaption { margin-top:8px; }
  .preview-heading > span {
   color:#212529;
-  font:700 1.125rem/1.2 Newsreader,Georgia,serif;
+  font:700 1.0625rem/1.2 Newsreader,Georgia,serif;
  }
- .featured-example .preview-heading h3 { margin:0; }
+ .featured-example .preview-heading h3 { font-size:1.0625rem; margin:0; }
+ .featured-example-description { margin-top:8px; }
  .result-animation .animation-panel svg { font-family:var(--bs-body-font-family); }
  .animation-panel .animation-axis-tick { font-size:calc(13px * var(--axis-size-scale,1.8)); font-weight:550; }
  .animation-panel .animation-axis-label { font-size:calc(14px * var(--axis-size-scale,1.8)); font-weight:600; }
@@ -259,6 +271,8 @@ mjx-container.MathJax { display:inline-block!important; max-width:100%; overflow
 @media(max-width:991px) {
  .feature-row { grid-template-columns:1fr 1fr; }
  .featured-examples { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .featured-example > .preview-heading { order:-2; }
+ .featured-example-description { order:-1; }
 }
 @media(max-width:767px) {
  body { padding-top:80px; padding-bottom:40px; }
