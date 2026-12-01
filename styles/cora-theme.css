@@ -224,7 +224,7 @@ mjx-container.MathJax { display:inline-block!important; max-width:100%; overflow
 .site-footer { color:#6c757d; border-color:#dee2e6; }
 @media(min-width:1200px) { .container { max-width:1140px; } }
 @media(min-width:1400px) { .container { max-width:1320px; } }
-@media(max-width:1199px) { .navbar-collapse { max-height:calc(100dvh - 62px); overflow:auto; } }
+@media(max-width:991.98px) { .navbar-collapse { max-height:calc(100dvh - 62px); overflow:auto; } }
 @media(max-width:991px) {
  .feature-row { grid-template-columns:1fr 1fr; }
  .featured-examples { grid-template-columns:repeat(2,minmax(0,1fr)); }

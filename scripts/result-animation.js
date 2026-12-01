@@ -19,6 +19,7 @@
     envelope.setAttribute('stroke-width', active ? '1.8' : '1.1');
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const normalPlaybackMs=10000;
   document.querySelectorAll('.result-animation').forEach(host=>{
     const poster=host.querySelector('img');
     const plotContainer=host.querySelector('.feature-animation-link')||host;
@@ -36,6 +37,7 @@
     const reset=document.createElement('button'); reset.type='button'; reset.className='btn btn-outline-primary'; reset.textContent='Reset';
     const seek=document.createElement('input'); seek.type='range'; seek.min=0; seek.max=1000; seek.step=1; seek.value=0; seek.setAttribute('aria-label','Animation position');
     const speed=document.createElement('select'); speed.setAttribute('aria-label','Playback speed');
+    speed.setAttribute('title',`At 1×, the animation runs for ${normalPlaybackMs / 1000} seconds before the final pause.`);
     for(const rate of [.5,1,2]){const option=document.createElement('option'); option.value=rate;option.textContent=rate+'×';option.selected=rate===1;speed.append(option);}
     const output=document.createElement('output'); output.className='animation-time';
     output.setAttribute('aria-live','off');
@@ -62,7 +64,7 @@
     const tick=now=>{
       if(!playing)return;
       const rate=preview?previewRate:Number(speed.value);
-      if(!loopDeadline)paint(origin+(now-start)/10000*rate);
+      if(!loopDeadline)paint(origin+(now-start)/normalPlaybackMs*rate);
       if(progress>=1){
         if(!loop.checked){playRequested=false;pause();return;}
         // Show the final set and trajectory before starting a new loop.
@@ -216,7 +218,8 @@
         }
         const legend=document.createElement('div');legend.className='animation-legend';
         for(const item of data.legend||[]){const label=document.createElement('span');const swatch=document.createElement('i');swatch.style.background=item.color;label.append(swatch,document.createTextNode(item.label));legend.append(label);}
-        paint(0);
+        // Show the complete result when autoplay is disabled by the motion preference.
+        paint(reduced.matches ? 1 : 0);
         host.append(heading,controls);
         plotContainer.append(panel);
         host.append(legend);
