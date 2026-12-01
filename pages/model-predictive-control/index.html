@@ -36,7 +36,7 @@
 <div class="feature-intro">
 <h1>Model Predictive Control</h1>
 <p>Reachset model predictive control (MPC) steers nonlinear systems toward a predefined terminal region under bounded disturbances and measurement errors. AROC uses reachability analysis to check each candidate controller against the specified state and input constraints. It adopts a candidate that also satisfies the contraction condition and, in real-time mode, meets the computation deadline. If a candidate fails these checks, AROC continues to use the previous verified plan.</p>
-<p><a href="../lin-sys-mpc/index.html">Model predictive control for linear systems</a></p><p>See <a href="../../data/archive/manual/Aroc2026Manual.pdf?v=2726e60a2eea#page=24">Section 2.2.1 of the AROC manual</a> for the method and its options.</p></div>
+<p><a href="../lin-sys-mpc/index.html">Model predictive control for linear systems</a></p><p>See <a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=24">Section 2.2.1 of the AROC manual</a> for the method and its options.</p></div>
 </div>
 <nav aria-labelledby="example-index-title" class="example-index">
 <p class="example-index-label" id="example-index-title">Examples on this page</p>
@@ -140,7 +140,7 @@
 <img alt="Visualization of the stirred tank reactor benchmark system" decoding="async" height="925" loading="lazy" src="../../data/images/SirredTankReactor.png" style="width:50%;" width="1225"/>
 <figcaption>Schematic of the stirred tank reactor benchmark.</figcaption>
 </figure>
-<p>The stirred tank reactor dynamics follow <a href="../../data/archive/manual/Aroc2026Manual.pdf?v=2726e60a2eea#page=43">Section 6.4 of the AROC manual</a>.</p>
+<p>The stirred tank reactor dynamics follow <a href="../../data/archive/manual/Aroc2026Manual.pdf?v=dd390ecb5e25#page=43">Section 6.4 of the AROC manual</a>.</p>
 <p style="text-align: center;">
                 \( \dot{x}_1 = \frac{q}{V}(C_{Af} - (x_1 + C_A^{eq})) - k_0 \cdot e^{-E/(R(x_2 + T^{eq}))} \cdot (x_1 + C_A^{eq}) + w_1 \)<br/><br/>
                 \( \dot{x}_2 = \frac{q}{V}(T_f - (x_2 + T^{eq})) - \frac{\Delta H}{\rho \cdot C_p} k_0 \cdot e^{-E/(R(x_2 + T^{eq}))} \cdot (x_1 + C_A^{eq}) + \frac{UA}{V \cdot \rho \cdot C_p} (u + T_c^{eq} - (x_2 + T^{eq})) + w_2 \)
