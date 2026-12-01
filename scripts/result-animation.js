@@ -20,6 +20,17 @@
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const desktop=matchMedia('(min-width: 992px)');
+  const chartWidth=760, chartHeight=450;
+  const plot={left:152,right:712,top:34,bottom:348};
+  // SVG coordinates scale with the panel. Keep desktop axis text readable in
+  // both full-width plots and the narrower example previews.
+  const axisObserver=typeof ResizeObserver==='function' ? new ResizeObserver(entries=>{
+    for (const {target} of entries) {
+      const {width,height}=target.getBoundingClientRect();
+      const scale=Math.min(width/chartWidth,height/chartHeight);
+      if (scale>0) target.style.setProperty('--axis-size-scale',Math.min(1/scale,2.6));
+    }
+  }) : null;
   const normalPlaybackMs=10000;
   const previewLoaders=new WeakMap();
   let previewObserver;
@@ -130,19 +141,42 @@
             }
           };
         }else{
-          const svg=svgNode('svg',{viewBox:'0 0 760 450',role:'img','aria-label':data.title});
+          const svg=svgNode('svg',{viewBox:`0 0 ${chartWidth} ${chartHeight}`,role:'img','aria-label':data.title});
           const [xmin,xmax,ymin,ymax]=data.bounds;
-          const X=x=>110+(x-xmin)/(xmax-xmin)*624,Y=y=>386-(y-ymin)/(ymax-ymin)*352;
+          const X=x=>plot.left+(x-xmin)/(xmax-xmin)*(plot.right-plot.left);
+          const Y=y=>plot.bottom-(y-ymin)/(ymax-ymin)*(plot.bottom-plot.top);
           const points=pts=>pts.map(p=>`${X(p[0])},${Y(p[1])}`).join(' ');
-          svg.append(svgNode('rect',{x:110,y:34,width:624,height:352,fill:'#fff',stroke:'#9baec2'}));
+          svg.append(svgNode('rect',{
+            x:plot.left,y:plot.top,width:plot.right-plot.left,height:plot.bottom-plot.top,
+            fill:'#fff',stroke:'#9baec2'
+          }));
           const number=n=>Math.abs(n)<1e-10?'0':Number(n.toPrecision(2)).toString();
           for(let i=0;i<=4;i++){
             const x=xmin+(xmax-xmin)*i/4,y=ymin+(ymax-ymin)*i/4;
-            svg.append(svgNode('line',{x1:X(x),x2:X(x),y1:34,y2:386,stroke:'#e8edf3'}),svgNode('line',{x1:110,x2:734,y1:Y(y),y2:Y(y),stroke:'#e8edf3'}));
-            for(const [text,attrs] of [[number(x),{x:X(x),y:413,'text-anchor':'middle'}],[number(y),{x:96,y:Y(y)+6,'text-anchor':'end'}]]){const label=svgNode('text',attrs);label.textContent=text;svg.append(label);}
+            svg.append(
+              svgNode('line',{x1:X(x),x2:X(x),y1:plot.top,y2:plot.bottom,stroke:'#e8edf3'}),
+              svgNode('line',{x1:plot.left,x2:plot.right,y1:Y(y),y2:Y(y),stroke:'#e8edf3'})
+            );
+            const xTick=svgNode('text',{
+              class:'animation-axis-tick',x:X(x),y:382,
+              'text-anchor':i===0 ? 'start' : i===4 ? 'end' : 'middle'
+            });
+            const yTick=svgNode('text',{
+              class:'animation-axis-tick',x:plot.left-12,y:Y(y),
+              'text-anchor':'end','dominant-baseline':'central'
+            });
+            xTick.textContent=number(x);
+            yTick.textContent=number(y);
+            svg.append(xTick,yTick);
           }
-          const xlabel=svgNode('text',{class:'animation-axis-label',x:422,y:442,'text-anchor':'middle'});xlabel.textContent=data.xLabel;
-          const ylabel=svgNode('text',{class:'animation-axis-label',x:24,y:212,transform:'rotate(-90 24 212)','text-anchor':'middle'});ylabel.textContent=data.yLabel;svg.append(xlabel,ylabel);
+          const xCenter=(plot.left+plot.right)/2, yCenter=(plot.top+plot.bottom)/2;
+          const xlabel=svgNode('text',{class:'animation-axis-label',x:xCenter,y:431,'text-anchor':'middle'});
+          const ylabel=svgNode('text',{
+            class:'animation-axis-label',x:42,y:yCenter,transform:`rotate(-90 42 ${yCenter})`,'text-anchor':'middle'
+          });
+          xlabel.textContent=data.xLabel;
+          ylabel.textContent=data.yLabel;
+          svg.append(xlabel,ylabel);
           for (const shape of data.staticSets || []) {
             svg.append(svgNode('polygon', {
               points: points(shape.points), fill: shape.color || '#91c58b', 'fill-opacity': shape.dashed ? '.08' : '.2',
@@ -185,7 +219,7 @@
           let endpointLabel;
           if (data.endFrameLabel) {
             endpointLabel = svgNode('text', {
-              x: 734, y: 24, 'text-anchor': 'end', fill: '#245a9a',
+              x: plot.right, y: 24, 'text-anchor': 'end', fill: '#245a9a',
               'font-size': 20, 'font-weight': 600, class: 'animation-end-label', visibility: 'hidden'
             });
             endpointLabel.textContent = data.endFrameLabel;
@@ -193,6 +227,7 @@
           }
           let shownEnvelopes = 0;
           panel.append(svg);
+          axisObserver?.observe(svg);
           draw = p => {
             if (endpointLabel) {
               const visibility = p === 1 ? 'visible' : 'hidden';
@@ -235,6 +270,14 @@
         // Show the complete result when autoplay is disabled by the motion preference.
         paint(reduced.matches ? 1 : 0);
         host.append(heading,controls);
+        const playbackSlot=preview && host.closest?.('article')?.querySelector('.preview-playback');
+        if(playbackSlot){
+          playbackSlot.setAttribute('role','group');
+          playbackSlot.setAttribute('aria-label',data.title+' playback controls');
+          const placeControls=()=>desktop.matches ? playbackSlot.append(controls) : heading.after(controls);
+          placeControls();
+          desktop.addEventListener('change',placeControls);
+        }
         plotContainer.append(panel);
         host.append(legend);
         if(poster)poster.hidden=true;host.dataset.state='ready';host.setAttribute('aria-busy','false');ready=true;play.disabled=false;seek.disabled=false;reset.disabled=false;
